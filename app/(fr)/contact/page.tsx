@@ -67,7 +67,7 @@ export default function ContactPage() {
         title="Parlons de votre projet."
         highlight="projet."
         sub="Que vous ayez un projet précis ou juste une question, je suis disponible pour en discuter. La meilleure façon de commencer reste l&apos;audit gratuit de 30 minutes : pas de commercial, juste de l&apos;utile."
-        actions={<BannerCta href="/audit-gratuit">Réserver l&apos;audit gratuit</BannerCta>}
+        actions={<BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>}
       />
 
       {/* Moyens de contact */}

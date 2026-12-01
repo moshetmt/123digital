@@ -186,6 +186,6 @@ export const page: PageProbleme = {
     { label: 'Consultant ou agence : comment choisir', href: '/blog/consultant-digital-ou-agence-lyon' },
     { label: 'Le guide de la fiche Google pour une PME', href: '/blog/google-business-profile-guide-pme' },
     { label: 'Publicité en ligne : comment je gère un compte', href: '/services/publicite-en-ligne' },
-    { label: 'Demander un audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

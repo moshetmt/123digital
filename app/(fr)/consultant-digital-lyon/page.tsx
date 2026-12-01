@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
+import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 
 export const metadata: Metadata = {
@@ -88,7 +89,7 @@ export default function ConsultantDigitalLyonPage() {
         sub="Vous dirigez une PME ou une TPE à Lyon et vous voulez attirer plus de clients en ligne ? Site web, SEO, publicité, branding et automatisation, sous un seul expert."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services">Voir les services</BannerCtaLine>
           </>
         }
@@ -134,6 +135,8 @@ export default function ConsultantDigitalLyonPage() {
           </Link>
         </div>
       </section>
+
+      <Consultations niveau="h2" />
 
       {/* Stratégie et marketing digital */}
       <section className="bg-background" style={{ padding: '0 1.5rem 6rem' }}>

@@ -126,7 +126,7 @@ export default function ServicesPage() {
         sub="SEO, site web, publicité, branding, réseaux, automatisation. Pas besoin de coordonner six prestataires : tout est pensé ensemble, par quelqu&apos;un qui connaît votre activité de A à Z."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/realisations">Voir les réalisations</BannerCtaLine>
           </>
         }
@@ -241,7 +241,7 @@ export default function ServicesPage() {
                             textTransform: 'uppercase',
                           }}
                         >
-                          Audit gratuit
+                          Appel de 15 min offert
                         </Link>
                       </div>
                     </div>

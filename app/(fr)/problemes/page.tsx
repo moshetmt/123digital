@@ -46,7 +46,7 @@ export default function ProblemesPage() {
         title="Vous avez un problème précis. Voici par où commencer."
         highlight="Voici par où commencer."
         sub="Chaque page part de ce que vous tapez dans Google le jour où ça coince, vous donne le diagnostic à faire vous-même, puis ce que je fais si vous préférez confier."
-        actions={<BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>}
+        actions={<BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>}
       />
 
       <section

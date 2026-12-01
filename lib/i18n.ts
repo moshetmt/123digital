@@ -11,7 +11,7 @@ export const dict = {
       blog:         'Blog',
       contact:      'Contact',
       home:         'Accueil',
-      cta:          'Audit gratuit',
+      cta:          'Appel de 15 min offert',
       lang:         'EN',
       langHref:     '/en',
     },
@@ -33,8 +33,8 @@ export const dict = {
       // Libelles courts : sur telephone, les deux boutons ne tiennent cote a
       // cote qu a cette longueur. Au-dela de 640 px on revient aux longs.
       ctaCallShort:    'Appeler',
-      ctaQuote:        'Demander un devis gratuit',
-      ctaQuoteShort:   'Devis gratuit',
+      ctaQuote:        'Voir les consultations à prix fixe',
+      ctaQuoteShort:   'Consultations',
       check1:          'Un seul interlocuteur, zéro sous-traitance',
       check2:          'Devis clair avant tout engagement',
       check3:          'Résultats mesurés chaque mois',

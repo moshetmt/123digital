@@ -129,7 +129,7 @@ export default function ConsultantIaLyonPage() {
         sub="Projets d’intelligence artificielle, automatisation de vos tâches et formation de votre équipe. Un seul interlocuteur, Maurice Timsit, qui construit lui-même les outils."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/realisations">Voir les réalisations</BannerCtaLine>
           </>
         }

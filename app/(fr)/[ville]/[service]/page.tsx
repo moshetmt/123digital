@@ -341,7 +341,7 @@ export default async function VilleServicePage({ params }: PageProps) {
         sub={content.intro(ville.nom)}
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href={`/${ville.slug}`}>Retour {ville.nom}</BannerCtaLine>
           </>
         }

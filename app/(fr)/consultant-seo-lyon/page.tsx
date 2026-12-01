@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
+import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 import Image from 'next/image'
 import { NoteGoogle } from '@/components/sections/NoteGoogle'
@@ -106,7 +107,7 @@ export default function ConsultantSeoLyonPage() {
         sub="Maurice Timsit, consultant SEO indépendant à Lyon. J’aide les artisans, commerces et PME de la Métropole à être trouvés sur Google, et je fais le travail moi-même."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/seo">Formules et tarifs</BannerCtaLine>
           </>
         }
@@ -212,6 +213,8 @@ export default function ConsultantSeoLyonPage() {
           </p>
         </div>
       </section>
+
+      <Consultations niveau="h2" />
 
       <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 8rem' }}>
         <div className="mx-auto max-w-3xl">

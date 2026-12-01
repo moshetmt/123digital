@@ -199,7 +199,7 @@ export function RenderSection({ section }: { section: BlogSection }) {
               textTransform: 'uppercase',
             }}
           >
-            Audit gratuit 30 min
+            Appel de 15 min offert
           </Link>
         </div>
       )

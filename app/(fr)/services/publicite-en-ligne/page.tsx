@@ -6,6 +6,7 @@ import { GrilleCartes, GrilleEtapes, GrilleTarifs } from '@/components/sections/
 import { JsonLd } from '@/components/seo/JsonLd'
 import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
+import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 
 export const metadata: Metadata = {
@@ -132,7 +133,7 @@ export default function PubliciteEnLignePage() {
         sub="Google Ads et Meta Ads pilotés par la donnée. Chaque euro investi est tracé, optimisé et justifié. Fini les campagnes qui brûlent le budget sans résultat."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit campagnes gratuit</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/seo">Voir aussi le SEO</BannerCtaLine>
           </>
         }
@@ -148,6 +149,8 @@ export default function PubliciteEnLignePage() {
           <GrilleCartes icones={[Search, Users, Repeat, Crosshair]} items={platforms.map((p) => ({ titre: p.name, texte: p.desc }))} />
         </div>
       </section>
+
+      <Consultations niveau="h2" />
 
       {/* Méthodologie */}
       <section className="bg-background" style={sectionStyle}>

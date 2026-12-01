@@ -20,7 +20,7 @@ import { ProchainCreneau } from '@/components/sections/ProchainCreneau'
 const PATH = '/consultant-seo-lyon'
 const TITLE = 'Consultant SEO à Lyon, indépendant | 123 Digital'
 const DESCRIPTION =
-  'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Audit gratuit 30 min.'
+  'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant SEO à Lyon ?',
-    a: 'L’audit de 30 minutes est gratuit. Un audit SEO complet démarre à 500 €, l’accompagnement mensuel à 450 € par mois avec un engagement de 3 mois. Le détail est sur la page du service SEO.',
+    a: 'Le premier appel de 15 minutes est offert. Une heure de conseil coûte 150 €. Un audit SEO complet démarre à 500 €, l’accompagnement mensuel à 450 € par mois avec un engagement de 3 mois. Le détail est sur la page du service SEO.',
   },
   {
     q: 'En combien de temps mon entreprise apparaît-elle sur Google à Lyon ?',
@@ -185,7 +185,7 @@ export default function ConsultantSeoLyonPage() {
             Prix et engagement
           </h2>
           <p className={pClass} style={pStyle}>
-            Le premier échange est un audit gratuit de 30 minutes. Un audit SEO complet démarre à 500 €.
+            Le premier échange est un appel de 15 minutes, offert. Un audit SEO complet démarre à 500 €.
             L’accompagnement mensuel démarre à 450 € par mois, avec un engagement de 3 mois. Chaque
             mois vous recevez un rapport tiré de Search Console : positions, clics, demandes reçues, et ce que je
             fais le mois suivant. Les formules sont détaillées sur la page{' '}

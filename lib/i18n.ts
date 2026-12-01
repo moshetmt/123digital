@@ -127,9 +127,9 @@ export const dict = {
       results:     'Résultats',
       tags:        'Tags',
       yourProject: 'Votre projet ici',
-      auditCta:    'Audit gratuit 30 min →',
+      auditCta:    'Appel de 15 min offert →',
       ctaHeading:  'Votre entreprise pourrait être dans cette liste.',
-      ctaBody:     "Un audit gratuit de 30 minutes pour commencer. Pas de jargon, pas de promesses irréalistes : juste un plan d'action adapté à votre situation.",
+      ctaBody:     "Un appel de 15 minutes, offert, pour commencer. Pas de jargon, pas de promesses irréalistes : je vous dis quelle consultation convient à votre situation.",
       ctaBtn:      'Démarrer mon projet',
       stats: [
         { chiffre: '60+',  label: 'Projets réalisés' },
@@ -147,7 +147,7 @@ export const dict = {
     },
     // ── Audit ──
     audit: {
-      badge:   'Audit gratuit',
+      badge:   'Appel offert',
       heading: 'Analysons votre présence digitale.',
       callBtn: 'Appeler maintenant',
     },
@@ -157,7 +157,7 @@ export const dict = {
       sectionSub:     "Chaque résultat est vérifiable en ligne, sur le site du client.",
       sameResultCta:  'Obtenir le même résultat',
       finalHeading:   'Votre entreprise pourrait être la prochaine.',
-      finalBody:      "Un audit gratuit de 30 minutes pour commencer. Pas de jargon, pas de promesses irréalistes, juste un plan d'action adapté à votre situation.",
+      finalBody:      "Un appel de 15 minutes, offert, pour commencer. Pas de jargon, pas de promesses irréalistes : je vous dis quelle consultation convient à votre situation.",
       finalCtaBtn:    'Démarrer mon projet',
     },
     // ── Portfolio / Fondateur (refonte 18/08) ──

@@ -8,7 +8,7 @@ import { CTA } from '@/components/sections/CTA'
 export const metadata: Metadata = {
   title: 'Consultant IA Lyon · Projets IA, automatisation, formation PME | 123 Digital',
   description:
-    'Maurice Timsit, consultant IA à Lyon pour artisans et PME : projets d’intelligence artificielle, automatisation des tâches et formation des équipes. Audit gratuit 30 min.',
+    'Maurice Timsit, consultant IA à Lyon pour artisans et PME : projets d’intelligence artificielle, automatisation des tâches et formation des équipes. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/consultant-ia-lyon` },
   openGraph: {
     title: 'Consultant IA à Lyon · 123 Digital',
@@ -63,7 +63,7 @@ const preuves = [
 ]
 
 const etapes = [
-  { num: '1', title: 'Audit gratuit de 30 minutes', desc: 'Vous me racontez votre semaine. On repère les tâches qui reviennent et celles qui vous coûtent des clients.' },
+  { num: '1', title: 'Appel de 15 minutes, offert', desc: 'Vous me racontez votre semaine. On repère les tâches qui reviennent et celles qui vous coûtent des clients.' },
   { num: '2', title: 'Un cas d’usage, pas dix', desc: 'On choisit la tâche qui rapporte le plus une fois automatisée. Je vous dis ce que ça coûte et ce que ça enlève de votre semaine.' },
   { num: '3', title: 'Construction en quelques semaines', desc: 'Je construis l’outil avec vos vraies données, vous le testez, on corrige. Vous restez propriétaire du code et des comptes.' },
   { num: '4', title: 'Prise en main de l’équipe', desc: 'Une session sur vos dossiers, un mode d’emploi court, et je reste joignable après la livraison.' },
@@ -80,7 +80,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant IA à Lyon ?',
-    a: 'L’audit de 30 minutes est gratuit. Ensuite, chaque projet est chiffré à l’avance pour une tâche précise, sans abonnement obligatoire. Vous payez un outil livré, pas des heures de réunion.',
+    a: 'Le premier appel de 15 minutes est offert. Ensuite, chaque projet est chiffré à l’avance pour une tâche précise, sans abonnement obligatoire. Vous payez un outil livré, pas des heures de réunion.',
   },
   {
     q: 'Formez-vous les équipes à ChatGPT, Claude ou Gemini ?',

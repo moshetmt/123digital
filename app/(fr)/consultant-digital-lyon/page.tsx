@@ -9,7 +9,7 @@ import { CTA } from '@/components/sections/CTA'
 export const metadata: Metadata = {
   title: { absolute: 'Consultant marketing digital à Lyon | 123 Digital' },
   description:
-    'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur. Audit offert en 30 min.',
+    'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/consultant-digital-lyon` },
   openGraph: {
     title: 'Consultant marketing digital à Lyon | 123 Digital',
@@ -163,7 +163,7 @@ export default function ConsultantDigitalLyonPage() {
             <p>
               Ce travail de consulting digital s&apos;adresse aux artisans, commerces et PME de la métropole lyonnaise qui
               n&apos;ont pas besoin d&apos;une équipe de vingt personnes, mais d&apos;un interlocuteur qui connaît leur dossier
-              et fait le travail lui-même. Le premier rendez-vous est un audit offert de 30 minutes, sur votre site.
+              et fait le travail lui-même. Le premier rendez-vous est un appel de 15 minutes, offert.
             </p>
           </div>
         </div>

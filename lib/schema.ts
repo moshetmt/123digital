@@ -93,7 +93,6 @@ export function localBusinessSchema(): JsonLdObject {
     founder: { '@id': `${BASE_URL}/#person` },
     foundingDate: '2017',
     telephone: '+33652092301',
-    email: 'contact@123digital.fr',
     // Pas de rue ni de code postal : adresse non confirmée sur la fiche Google.
     address: {
       '@type': 'PostalAddress',
@@ -138,7 +137,6 @@ export function localBusinessSchema(): JsonLdObject {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       telephone: '+33652092301',
-      email: 'contact@123digital.fr',
       availableLanguage: 'French',
       url: `${BASE_URL}/contact`,
     },

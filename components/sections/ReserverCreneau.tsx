@@ -87,12 +87,16 @@ export function ReserverCreneau({ children, className, style }: Props) {
   const [erreur, setErreur] = useState('')
   const [fait, setFait] = useState<{ jour: string; heure: string; tel: string } | null>(null)
   const panneau = useRef<HTMLDivElement>(null)
+  // Anti-spam : jeton signé reçu à l'affichage (gardé tel quel : c'est son horodatage qui compte) et champ piège.
+  const jetonRef = useRef('')
+  const [hp, setHp] = useState('')
   const telephone = useSyncExternalStore(ecouterTelephone, () => window.matchMedia(TELEPHONE).matches, () => false)
 
   function charger() {
     return fetch('/api/rdv', { cache: 'no-store' })
       .then((r) => r.json())
-      .then((d: { creneaux: Creneau[] }) => {
+      .then((d: { creneaux: Creneau[]; jeton?: string }) => {
+        if (!jetonRef.current && d.jeton) jetonRef.current = d.jeton
         setCreneaux(d.creneaux)
         setChoix((c) => (d.creneaux.some((x) => x.iso === c) ? c : d.creneaux[0]?.iso ?? ''))
         return d.creneaux
@@ -129,12 +133,12 @@ export function ReserverCreneau({ children, className, style }: Props) {
     const res = await fetch('/api/rdv', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ debut: choix, prenom, tel, email, page: window.location.pathname, landing, source }),
+      body: JSON.stringify({ debut: choix, prenom, tel, email, hp, jeton: jetonRef.current, page: window.location.pathname, landing, source }),
     }).catch(() => null)
     const d = res ? await res.json().catch(() => ({})) : {}
     setEnvoi(false)
     if (res?.ok && d.ok) {
-      window.gtag?.('event', 'generate_lead', { method: 'rendez_vous' })
+      if (d.suivi !== false) window.gtag?.('event', 'generate_lead', { method: 'rendez_vous' })
       setFait({ jour: d.jour, heure: d.heure, tel: d.tel })
       return
     }
@@ -225,6 +229,11 @@ export function ReserverCreneau({ children, className, style }: Props) {
               <div>
                 <label htmlFor="rdv-email" style={etiquetteStyle}>Email <span style={{ fontWeight: 500, opacity: 0.75 }}>(facultatif, pour la confirmation)</span></label>
                 <input id="rdv-email" name="email" type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} style={champStyle} />
+              </div>
+
+              {/* Champ piège anti-spam : hors écran, hors tabulation, jamais rempli par un humain. */}
+              <div aria-hidden style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                <input type="text" name="hp_field" tabIndex={-1} autoComplete="off" aria-hidden="true" value={hp} onChange={(e) => setHp(e.target.value)} />
               </div>
 
               {erreur && (

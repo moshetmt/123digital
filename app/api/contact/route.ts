@@ -1,5 +1,10 @@
 import { NextResponse, after } from 'next/server'
 import { leadEmailHtml, leadEmailSubject, leadEmailText } from '@/lib/lead-email'
+import {
+  creerJeton, evaluer, ipDeLaRequete, libelleQuarantaine, secretAntispam, verifierTurnstile,
+} from '@/lib/antispam'
+
+export const dynamic = 'force-dynamic'
 
 /**
  * Réception du formulaire d'audit (composant CTA, présent sur toutes les pages
@@ -48,6 +53,14 @@ interface Lead {
   source: string
 }
 
+/** Jeton horodaté signé : le formulaire le demande à l'affichage, le POST le renvoie. */
+export async function GET() {
+  return NextResponse.json(
+    { jeton: creerJeton(secretAntispam(), Date.now()) },
+    { headers: { 'Cache-Control': 'no-store' } },
+  )
+}
+
 export async function POST(req: Request) {
   let body: Record<string, unknown>
   try {
@@ -56,12 +69,30 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
 
-  // Honeypot : un humain ne remplit jamais ce champ. On journalise quand même
-  // la tentative dans le Sheet (besoin = "REJETÉ anti-spam", aucun email
-  // envoyé) pour distinguer un bot d'un vrai lead perdu, puis on répond "ok"
-  // pour ne pas signaler au bot que sa soumission est écartée. Si l'écriture
-  // échoue, rien de plus : appendToSheet avale déjà ses propres erreurs.
-  if (clean(body.hp)) {
+  // Filtre anti-spam (lib/antispam.ts) : champ piège, jeton horodaté signé
+  // (délai mini 3 s), liens, démarchage, numéro étranger, limite par IP,
+  // Turnstile si activé. Un envoi suspect n'est jamais jeté : il part en
+  // quarantaine (ligne « SPAM PROBABLE » dans le Sheet, aucun mail). On répond
+  // "ok" pour ne rien apprendre au robot, avec suivi:false pour que le
+  // navigateur n'envoie pas de conversion GA4.
+  const ip = ipDeLaRequete(req)
+  const filtre = evaluer({
+    champs: {
+      prenom: clean(body.prenom),
+      email: clean(body.email),
+      tel: clean(body.tel),
+      besoin: clean(body.besoin),
+      message: clean(body.message),
+      site: clean(body.site),
+    },
+    hp: clean(body.hp),
+    jeton: body.jeton,
+    secret: secretAntispam(),
+    now: Date.now(),
+    ip,
+    turnstileOk: await verifierTurnstile(body.turnstile, ip),
+  })
+  if (filtre.verdict === 'quarantaine') {
     const spamLead: Lead = {
       prenom: clean(body.prenom),
       nom: clean(body.nom),
@@ -69,16 +100,17 @@ export async function POST(req: Request) {
       tel: clean(body.tel),
       site: clean(body.site),
       besoin: clean(body.besoin) || 'spam',
-      besoinLabel: 'REJETÉ anti-spam',
+      besoinLabel: libelleQuarantaine(filtre.raisons),
       message: clean(body.message),
       page: clean(body.page) || '/',
       landing: clean(body.landing),
       source: clean(body.source) || 'direct',
     }
+    console.warn(`[contact] quarantaine : ${filtre.raisons.join(', ')}`)
     after(async () => {
       await appendToSheet(spamLead)
     })
-    return NextResponse.json({ ok: true })
+    return NextResponse.json({ ok: true, suivi: false })
   }
 
   const prenom = clean(body.prenom)

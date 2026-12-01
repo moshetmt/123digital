@@ -1,8 +1,9 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Check } from 'lucide-react'
 import { t, type Locale } from '@/lib/i18n'
 import { readLeadSource } from '@/lib/lead-source'
@@ -189,11 +190,45 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
 
   const [form, setForm] = useState<FormState>({ prenom: '', email: '', tel: '', besoin: '' })
   const [hp, setHp] = useState('')
+  // Anti-spam : jeton horodaté signé demandé à l'affichage (le serveur refuse un
+  // envoi en moins de 3 s ou sans jeton valide), Turnstile seulement si la clé
+  // publique NEXT_PUBLIC_TURNSTILE_SITE_KEY est posée.
+  const jetonRef = useRef('')
+  const turnstileRef = useRef<HTMLDivElement>(null)
+  const turnstileToken = useRef('')
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [sendError, setSendError] = useState(false)
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({})
   const [btnFocusVisible, setBtnFocusVisible] = useState(false)
+
+  useEffect(() => {
+    fetch('/api/contact', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((d: { jeton?: string }) => { jetonRef.current = d.jeton ?? '' })
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    if (!siteKey || !turnstileRef.current) return
+    const w = window as unknown as { turnstile?: { render: (el: HTMLElement, o: object) => void } }
+    const monter = () => {
+      if (turnstileRef.current && w.turnstile) {
+        w.turnstile.render(turnstileRef.current, {
+          sitekey: siteKey,
+          callback: (jeton: string) => { turnstileToken.current = jeton },
+          'expired-callback': () => { turnstileToken.current = '' },
+        })
+      }
+    }
+    if (w.turnstile) { monter(); return }
+    const script = document.createElement('script')
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    script.async = true
+    script.onload = monter
+    document.head.appendChild(script)
+  }, [siteKey])
 
   const set = (k: keyof FormState) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -232,6 +267,8 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
         body: JSON.stringify({
           ...form,
           hp,
+          jeton: jetonRef.current,
+          turnstile: turnstileToken.current,
           page: window.location.pathname,
           landing,
           source,
@@ -239,7 +276,9 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
         }),
       })
       if (!res.ok) throw new Error('send_failed')
-      window.gtag?.('event', 'generate_lead', { method: 'formulaire_audit' })
+      // Envoi mis en quarantaine par le serveur (suivi:false) : pas de conversion GA4.
+      const retour = await res.json().catch(() => ({}))
+      if (retour.suivi !== false) window.gtag?.('event', 'generate_lead', { method: 'formulaire_audit' })
       setSubmitted(true)
     } catch {
       setSendError(true)
@@ -414,6 +453,8 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                   />
                 </div>
 
+                {siteKey && <div ref={turnstileRef} />}
+
                 <AnimatePresence>
                   {sendError && (
                     <motion.p
@@ -455,6 +496,12 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 >
                   {loading ? d.sending : d.submit}
                 </motion.button>
+                <p style={{ color: 'var(--ink-2)', fontSize: '0.75rem', lineHeight: 1.4, margin: 0 }}>
+                  {isEN
+                    ? 'Your details are only used to call you back about your request. '
+                    : 'Vos coordonnées servent uniquement à vous rappeler au sujet de votre demande. '}
+                  <Link href="/mentions-legales" style={{ textDecoration: 'underline' }}>{isEN ? 'Legal notice' : 'Mentions légales'}</Link>
+                </p>
               </motion.form>
             ) : (
               <motion.div

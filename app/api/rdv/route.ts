@@ -3,6 +3,7 @@ import {
   creerRendezVous, creneauxLibres, jetonAcces, libelleCreneau, libelleHeure, libelleJour,
   listerOccupes, normaliserTelephone,
 } from '@/lib/agenda-google'
+import { creerJeton, evaluer, ipDeLaRequete, libelleQuarantaine, secretAntispam, verifierTurnstile } from '@/lib/antispam'
 import {
   rdvBesoin, rdvHtmlOperateur, rdvHtmlVisiteur, rdvSujetOperateur, rdvSujetVisiteur,
   rdvTexteOperateur, rdvTexteVisiteur, type RdvEmail,
@@ -31,8 +32,12 @@ function clean(value: unknown): string {
   return typeof value === 'string' ? value.trim().slice(0, 300) : ''
 }
 
+function jetonAntispam(): string {
+  return creerJeton(secretAntispam(), Date.now())
+}
+
 function reponseCreneaux(dates: Date[]) {
-  return NextResponse.json({ creneaux: dates.map((d) => ({ iso: d.toISOString(), libelle: libelleCreneau(d) })) })
+  return NextResponse.json({ creneaux: dates.map((d) => ({ iso: d.toISOString(), libelle: libelleCreneau(d) })), jeton: jetonAntispam() })
 }
 
 export async function GET() {
@@ -40,12 +45,12 @@ export async function GET() {
   if (process.env.RDV_DEMO === '1') return reponseCreneaux(creneauxLibres(maintenant, []).slice(0, 3))
   try {
     const jeton = await jetonAcces()
-    if (!jeton) return NextResponse.json({ creneaux: [] })
+    if (!jeton) return NextResponse.json({ creneaux: [], jeton: jetonAntispam() })
     const occupes = await listerOccupes(maintenant, new Date(maintenant.getTime() + FENETRE_MS), jeton)
     return reponseCreneaux(creneauxLibres(maintenant, occupes))
   } catch (err) {
     console.error(`[rdv] agenda illisible : ${String(err).slice(0, 300)}`)
-    return NextResponse.json({ creneaux: [] })
+    return NextResponse.json({ creneaux: [], jeton: jetonAntispam() })
   }
 }
 
@@ -64,6 +69,35 @@ export async function POST(req: Request) {
   if (!prenom) return NextResponse.json({ ok: false, champ: 'prenom' }, { status: 400 })
   if (!tel) return NextResponse.json({ ok: false, champ: 'tel' }, { status: 400 })
   if (Number.isNaN(debut.getTime())) return NextResponse.json({ ok: false, champ: 'debut' }, { status: 400 })
+
+  // Filtre anti-spam (lib/antispam.ts). Un envoi suspect ne crée AUCUN événement
+  // d'agenda ni mail : il est écrit dans le Sheet en « SPAM PROBABLE » et le
+  // visiteur reçoit la même confirmation, sans suivi GA4.
+  const page0 = clean(body.page) || '/'
+  const ip = ipDeLaRequete(req)
+  const filtre = evaluer({
+    champs: { prenom, email, tel, besoin: '' },
+    sansBesoin: true,
+    hp: clean(body.hp),
+    jeton: body.jeton,
+    secret: secretAntispam(),
+    now: Date.now(),
+    ip,
+    turnstileOk: await verifierTurnstile(body.turnstile, ip),
+  })
+  if (filtre.verdict === 'quarantaine') {
+    console.warn(`[rdv] quarantaine : ${filtre.raisons.join(', ')}`)
+    const landing0 = clean(body.landing)
+    const suspect: RdvEmail = {
+      prenom, tel, email, debut, page: page0,
+      landing: landing0 && landing0 !== page0 ? landing0 : '',
+      source: clean(body.source) || 'direct',
+    }
+    after(async () => {
+      await appendToSheet(suspect, libelleQuarantaine(filtre.raisons))
+    })
+    return NextResponse.json({ ok: true, suivi: false, jour: libelleJour(debut), heure: libelleHeure(debut), tel })
+  }
 
   const jeton = await jetonAcces()
   if (!jeton) return NextResponse.json({ ok: false }, { status: 503 })
@@ -98,7 +132,7 @@ export async function POST(req: Request) {
 
 // ── Google Sheet (même webhook que /api/contact) ──────────────────────────────
 
-async function appendToSheet(rdv: RdvEmail): Promise<boolean> {
+async function appendToSheet(rdv: RdvEmail, besoin?: string): Promise<boolean> {
   const url = process.env.SHEETS_WEBHOOK_URL
   if (!url) {
     console.error('[rdv] SHEETS_WEBHOOK_URL absente : rendez-vous non enregistré dans le Sheet')
@@ -115,7 +149,7 @@ async function appendToSheet(rdv: RdvEmail): Promise<boolean> {
         email: rdv.email,
         tel: rdv.tel,
         site: '',
-        besoin: rdvBesoin(rdv.debut),
+        besoin: besoin ?? rdvBesoin(rdv.debut),
         message: '',
         page: rdv.page,
         landing: rdv.landing,

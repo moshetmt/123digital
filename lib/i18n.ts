@@ -11,7 +11,7 @@ export const dict = {
       blog:         'Blog',
       contact:      'Contact',
       home:         'Accueil',
-      cta:          'Appel de 15 min offert',
+      cta:          '15 min offertes',
       lang:         'EN',
       langHref:     '/en',
     },

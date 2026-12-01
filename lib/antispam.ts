@@ -81,10 +81,13 @@ export function ipDeLaRequete(req: Request): string {
 
 const LIEN = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|ru|xyz|top|info|biz|io|co|shop|online|site|link|click)\b)/gi
 
+// Un vrai prospect d'une agence SEO écrit « SEO », « ranking », « traffic », « réputation » :
+// ces mots ne sont pas des signaux. Seul le vocabulaire que seul un démarcheur emploie reste.
 const MOTS_DEMARCHAGE =
-  /\b(seo|backlinks?|guest ?post|first page|page ?one|ranking|rank|crypto|bitcoin|casino|viagra|cialis|loan|forex|escort|porn|traffic|link ?building|click here|buy now|free money|telegram|whatsapp me|reputation|reputaboost)\b/i
+  /\b(backlinks?|guest ?post|first page|page ?one|crypto|bitcoin|casino|viagra|cialis|forex|escort|porn|link ?building|click here|buy now|free money|whatsapp me|reputaboost)\b/i
 
-const FRAGMENTS_EMAIL = ['seo', 'agency', 'backlink', 'boost', 'traffic', 'rank', 'crypto', 'casino', 'bitcoin', 'forex']
+// Fragments longs et sans ambiguïté seulement : « rank » attrapait « franck », « boost » et « agency » de vraies entreprises.
+const FRAGMENTS_EMAIL = ['backlink', 'reputaboost', 'seoagency', 'seoexpert', 'guestpost', 'linkbuilding', 'crypto', 'casino', 'bitcoin', 'forex']
 
 const EMAILS_JETABLES = [
   'mailinator.com', 'yopmail.com', 'guerrillamail.com', 'tempmail.com', '10minutemail.com',
@@ -164,7 +167,9 @@ export function evaluer(entree: EntreeFiltre): Verdict {
     raisons.push('prénom invalide (chiffres, alphabet non latin ou trop long)')
   }
   if (compterLiens(prenom) > 0) raisons.push('lien dans le prénom')
-  if (compterLiens(message) + compterLiens(site) >= 2) raisons.push('plusieurs liens')
+  // Le champ « site » est fait pour recevoir une adresse : seuls les liens du message comptent.
+  const sansLeSite = site ? message.split(site.replace(/^https?:\/\//i, '').replace(/^www\./i, '')).join('') : message
+  if (compterLiens(sansLeSite) >= 2) raisons.push('plusieurs liens')
   if (MOTS_DEMARCHAGE.test(`${prenom} ${message} ${site}`)) raisons.push('vocabulaire de démarchage')
 
   const emailMin = email.toLowerCase()

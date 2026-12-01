@@ -103,6 +103,25 @@ test('besoin hors liste : quarantaine', () => {
   assert.ok(evaluer(entree({ champs: { ...humain, besoin: 'casino' } })).raisons.includes('besoin hors liste'))
 })
 
+test('vrais prospects qui ressemblent à du spam : passent', () => {
+  const cas = [
+    { ...humain, email: 'franck.dupont@gmail.com' },
+    { ...humain, email: 'contact@agency-lyon.fr' },
+    { ...humain, email: 'boostimmo.lyon@gmail.com' },
+    { ...humain, message: "J'ai besoin d'aide en SEO, mon ranking baisse et je veux plus de traffic. Ma e-reputation aussi." },
+    { ...humain, site: 'www.monsite.fr', message: 'Mon site actuel : https://monsite.fr' },
+  ]
+  for (const champs of cas) {
+    assert.deepEqual(evaluer(entree({ champs })), { verdict: 'ok', raisons: [] }, JSON.stringify(champs))
+  }
+})
+
+test('démarchage net : quarantaine', () => {
+  for (const message of ['We sell backlinks and guest post', 'Get on the first page with our link building']) {
+    assert.equal(evaluer(entree({ champs: { ...humain, message } })).verdict, 'quarantaine', message)
+  }
+})
+
 test('compterLiens', () => {
   assert.equal(compterLiens('bonjour'), 0)
   assert.equal(compterLiens('http://a.fr www.b.fr'), 2)

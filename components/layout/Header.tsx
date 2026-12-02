@@ -230,7 +230,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              className="flex items-center justify-center rounded transition-colors"
+              className="flex items-center justify-center rounded-full transition-colors"
               style={{ color: INK_DIM, minWidth: 44, minHeight: 44 }}
               aria-label="Ouvrir le menu de navigation"
             >
@@ -323,7 +323,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                 <Link
                   href={d.langHref}
                   onClick={() => setMobileOpen(false)}
-                  className="text-center text-sm py-2 rounded border transition-colors"
+                  className="text-center text-sm py-2 rounded-full border transition-colors"
                   style={{ borderColor: 'var(--line-strong)', color: INK_DIM }}
                 >
                   {d.lang === 'EN' ? '🇬🇧 English' : '🇫🇷 Français'}

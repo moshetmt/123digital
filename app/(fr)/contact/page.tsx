@@ -21,9 +21,9 @@ export const metadata: Metadata = {
 
 const moyensDeContact = [
   {
-    label: 'Email',
-    valeur: 'contact@123digital.fr',
-    href: 'mailto:contact@123digital.fr',
+    label: 'Message',
+    valeur: 'Écrire par le formulaire',
+    href: '#contact',
     desc: 'Réponse sous 24h en semaine',
   },
   {

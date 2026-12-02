@@ -56,7 +56,7 @@ const socialLinks = [
   { href: 'https://www.instagram.com/moshe.tmt2/',      icon: InstagramIcon,  label: 'Instagram' },
   { href: 'https://wa.me/33652092301',                  icon: WhatsAppIcon,   label: 'WhatsApp' },
   { href: 'tel:+33652092301',                           icon: PhoneIcon,      label: 'Téléphone' },
-  { href: 'mailto:contact@123digital.fr',               icon: MailIcon,       label: 'Email' },
+  { href: '/contact#contact',                          icon: MailIcon,       label: 'Écrire un message' },
 ]
 
 export function Footer({ lang = 'fr' }: { lang?: Locale }) {
@@ -176,7 +176,7 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
           </h3>
           <ul className="flex flex-col gap-2">
             <li><a href="tel:+33652092301" className="footer-link" style={{ color: 'var(--vert-1)', fontSize: '0.85rem' }}>06 52 09 23 01</a></li>
-            <li><a href="mailto:contact@123digital.fr" className="footer-link" style={{ color: 'var(--vert-1)', fontSize: '0.85rem' }}>contact@123digital.fr</a></li>
+            <li><Link href="/contact#contact" className="footer-link" style={{ color: 'var(--vert-1)', fontSize: '0.85rem' }}>Écrire un message</Link></li>
             <li style={{ color: 'var(--cream-2)', fontSize: '0.85rem' }}>Lyon, France</li>
           </ul>
         </div>

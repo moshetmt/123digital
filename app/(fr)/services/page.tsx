@@ -250,7 +250,7 @@ export default function ServicesPage() {
                         sur téléphone, à droite sur ordinateur (demande de Moshé du 27/10). */}
                     <div
                       className="relative order-first h-[170px] md:order-none md:h-[240px]"
-                      style={{ backgroundColor: 'var(--surface-3)', borderRadius: '1.375rem' }}
+                      style={{ backgroundColor: 'var(--surface-3)', borderRadius: 'max(calc(var(--radius) - var(--ecart, 1rem)), calc(var(--radius) / 2))' }}
                     >
                       <Image
                         src={`/images/illustrations/service-${service.id}.webp`}

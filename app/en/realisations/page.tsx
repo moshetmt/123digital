@@ -86,7 +86,7 @@ export default function CaseStudiesPage() {
                       raw capture (charte v2, section 6). */}
                   {project.screenshot && (
                     <div
-                      className="overflow-hidden rounded-[1.375rem]"
+                      className="overflow-hidden rounded-emboite"
                       style={{ marginBottom: '0.4rem' }}
                     >
                       <div

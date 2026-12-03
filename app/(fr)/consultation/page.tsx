@@ -13,7 +13,7 @@ import { BASE_URL, consultationSchema, faqPageSchema } from '@/lib/schema'
 import { consultations, formatPrix, reglesCommunes, APPEL_OFFERT } from '@/data/consultations'
 
 // Page « Consultation » (décision du 01/12/2026) : trois formules à prix fixe, lues dans
-// data/consultations.ts. Aucun chiffre de résultat, aucun témoignage, aucune garantie.
+// data/consultations.ts. Un seul cas réel anonyme (casReel), sans montant en euros ni garantie.
 // Fil d'Ariane : le composant Breadcrumb émet déjà son BreadcrumbList, pas de doublon ici.
 
 const PATH = '/consultation'
@@ -33,6 +33,12 @@ const etapes = [
   { num: '03', titre: 'Paiement qui réserve la date', desc: 'Le rendez-vous existe une fois le paiement fait. Je vous envoie ensuite 5 questions à remplir avant.' },
   { num: '04', titre: 'La consultation', desc: 'Visio ou téléphone, à la date réservée. Le document écrit de l’audit ou du plan est prêt avant la restitution.' },
   { num: '05', titre: 'Le compte rendu', desc: 'Pour l’heure de conseil, il arrive sous 48 h. L’audit et le plan arrivent dans le délai indiqué sur leur fiche.' },
+]
+
+const casReel = [
+  { valeur: '57 demandes', texte: 'appels et formulaires comptés par Google Ads du 18 octobre au 17 novembre 2026, sur deux campagnes (dépannage et installation).' },
+  { valeur: 'Position 1,1', texte: 'position moyenne sur Google, dans les résultats naturels, de la recherche « dépannage pompe à chaleur Lyon » du 4 novembre au 1er décembre 2026.' },
+  { valeur: 'Position 6,6', texte: 'position moyenne de « installation climatisation Lyon », même période.' },
 ]
 
 const faqs = [
@@ -211,6 +217,40 @@ export default function ConsultationPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section aria-labelledby="cas-reel-titre" className="bg-background" style={{ padding: 'clamp(2rem, 5vw, 3.5rem) 1.5rem 0' }}>
+        <div className="mx-auto max-w-3xl">
+          <div
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderRadius: 'var(--radius)',
+              boxShadow: 'var(--ombre-carte)',
+              padding: 'clamp(1.2rem, 4vw, 2rem)',
+            }}
+          >
+            <h2 id="cas-reel-titre" className="font-display font-extrabold" style={{ ...h2Style, marginBottom: '0.75rem' }}>
+              Un cas réel
+            </h2>
+            <p style={{ ...pStyle, marginBottom: '1.25rem' }}>
+              Un installateur de climatisation lyonnais m’a confié sa publicité sur Google. Il a accepté que son cas soit montré, sans être nommé.
+            </p>
+            <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {casReel.map((c) => (
+                <li key={c.valeur + c.texte}>
+                  <p style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 'clamp(2rem, 7vw, 2.6rem)', lineHeight: 1.05, color: 'var(--brand-strong)' }}>
+                    {c.valeur}
+                  </p>
+                  <p style={pStyle}>{c.texte}</p>
+                </li>
+              ))}
+            </ul>
+            <p style={{ ...pStyle, fontSize: '0.9rem' }}>
+              Les positions portent sur des recherches peu nombreuses (9 et 12 affichages sur la période). Chiffres relevés dans
+              Google Ads et la Search Console du client, avec son accord. Résultat propre à ce client : il ne vaut pas promesse pour le vôtre.
+            </p>
+          </div>
         </div>
       </section>
 

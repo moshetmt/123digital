@@ -13,7 +13,7 @@ import { languesPour } from '@/data/hreflang'
 export const metadata: Metadata = {
   title: 'Audit digital gratuit Lyon · 30 min sans engagement',
   description:
-    'Audit digital gratuit de 30 min avec Maurice Timsit. SEO, UX et publicité : pourquoi votre site PME ne convertit pas. Réservez votre créneau gratuit.',
+    'Audit digital gratuit de 30 min avec Maurice Timsit. SEO, UX et publicité : pourquoi votre site PME ne convertit pas. Laissez vos coordonnées, je vous rappelle sous 24 h.',
   alternates: { canonical: `${BASE_URL}/audit-gratuit`, ...languesPour('/audit-gratuit') },
   openGraph: {
     title: 'Audit digital gratuit 30 min | 123 Digital',
@@ -65,18 +65,18 @@ const ceQueJanalysee = [
 const etapes = [
   {
     num: '01',
-    titre: 'Vous réservez',
-    desc: 'Choisissez un créneau de 30 minutes dans le calendrier. Pas de formulaire long : juste votre nom, email et URL de site.',
+    titre: 'Vous laissez vos coordonnées',
+    desc: 'Trois lignes dans le formulaire en haut de cette page : votre prénom, un email ou un téléphone, votre besoin.',
   },
   {
     num: '02',
-    titre: 'Je prépare',
-    desc: 'Avant l\'appel, j\'analyse votre site, votre présence SEO et votre secteur. Vous n\'avez rien à préparer.',
+    titre: 'Je vous rappelle sous 24 h',
+    desc: 'Par téléphone, ou par email si c\'est ce que vous avez laissé. Vous me donnez l\'adresse de votre site et on fixe le moment de l\'audit.',
   },
   {
     num: '03',
-    titre: 'On se parle',
-    desc: 'Appel vidéo de 30 minutes. Je vous présente mes observations et vous pose des questions sur vos objectifs.',
+    titre: 'On se parle 30 minutes',
+    desc: 'Avant l\'appel, j\'ai regardé votre site, votre référencement et votre secteur. Je vous présente ce que j\'ai vu et je vous pose des questions sur vos objectifs.',
   },
   {
     num: '04',
@@ -86,6 +86,10 @@ const etapes = [
 ]
 
 const faqs = [
+  {
+    q: 'Comment se passe la prise de contact ?',
+    a: 'Il n\'y a pas d\'agenda à remplir. Vous laissez votre prénom et un email ou un téléphone dans le formulaire, je vous rappelle sous 24 h et on fixe ensemble le moment de l\'audit.',
+  },
   {
     q: 'L\'audit est-il vraiment gratuit et sans engagement ?',
     a: 'Oui, complètement. Pas de carte bancaire, pas de relance agressive. Si au bout de l\'appel vous souhaitez travailler ensemble, on en discute. Sinon, vous repartez avec vos insights et c\'est tout.',
@@ -223,7 +227,7 @@ export default function AuditGratuitPage() {
                   marginBottom: '1.5rem',
                 }}
               >
-                Pas encore prêt à réserver ?
+                Pas encore prêt à être rappelé ?
               </div>
               <h2
                 className="font-display font-extrabold mb-4"
@@ -264,7 +268,7 @@ export default function AuditGratuitPage() {
             className="font-display font-extrabold mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            De la réservation<br />
+            Du formulaire<br />
             <span style={{ color: 'var(--brand)' }}>au plan d&apos;action.</span>
           </h2>
 

@@ -62,7 +62,8 @@ const inputBase: React.CSSProperties = {
   borderRadius: 'var(--radius)',
   padding: '0.75rem 0.9rem',
   color: 'var(--ink)',
-  fontSize: '0.92rem',
+  // 16 px : en dessous, Safari sur iPhone zoome dès qu'on touche un champ (06/12).
+  fontSize: '1rem',
   fontFamily: 'inherit',
   transition: 'border-color 0.15s ease',
 }
@@ -354,6 +355,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 transition={{ duration: 0.2, ease: EASE }}
                 onSubmit={handleSubmit}
                 noValidate
+                data-formulaire
                 className="flex flex-col gap-2.5"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: 'clamp(1.1rem, 4vw, 1.6rem)' }}
               >

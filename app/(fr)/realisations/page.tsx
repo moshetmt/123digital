@@ -92,7 +92,7 @@ export default function PortfolioPage() {
                     <Link
                       href={`/realisations/${project.id}`}
                       aria-label={`Lire l'étude de cas ${project.title}`}
-                      className="block overflow-hidden rounded-[1.375rem]"
+                      className="block overflow-hidden rounded-emboite"
                       style={{ marginBottom: '0.4rem' }}
                     >
                       <div className="relative" style={{ aspectRatio: '16 / 10' }}>

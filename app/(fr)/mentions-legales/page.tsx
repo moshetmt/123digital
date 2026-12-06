@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { BASE_URL, breadcrumbSchema } from '@/lib/schema'
+import { MailMasque } from '@/components/ui/MailMasque'
 
 export const metadata: Metadata = {
   title: 'Mentions légales · 123 Digital',
@@ -54,7 +56,7 @@ export default function MentionsLegalesPage() {
                 <strong style={{ color: 'var(--ink)' }}>Maurice Timsit</strong><br />
                 Consultant en croissance digitale, Entrepreneur individuel<br />
                 Siège social : Lyon (69), France<br />
-                Email : <a href="mailto:contact@123digital.fr" style={{ color: 'var(--brand)' }}>contact@123digital.fr</a><br />
+                Email : <MailMasque style={{ color: 'var(--brand)' }} /><br />
                 SIRET : en cours d&apos;immatriculation
               </p>
             </section>
@@ -98,7 +100,7 @@ export default function MentionsLegalesPage() {
                 Les données collectées via les formulaires de contact (nom, email) sont utilisées uniquement pour répondre à vos demandes. Elles ne sont ni vendues ni transmises à des tiers. Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données.
               </p>
               <p style={{ marginTop: '0.75rem' }}>
-                Pour exercer ces droits : <a href="mailto:contact@123digital.fr" style={{ color: 'var(--brand)' }}>contact@123digital.fr</a>. Le détail est dans la <a href="/confidentialite" style={{ color: 'var(--brand)' }}>politique de confidentialité</a>.
+                Pour exercer ces droits : <MailMasque style={{ color: 'var(--brand)' }} />. Le détail est dans la <Link href="/confidentialite" style={{ color: 'var(--brand)' }}>politique de confidentialité</Link>.
               </p>
             </section>
 

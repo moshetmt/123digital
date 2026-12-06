@@ -219,8 +219,8 @@
      .btn-plein = action principale, .btn-contour = secondaire, .btn-contour-inverse = sur fond vert. */
   .btn-plein, .btn-contour, .btn-contour-inverse {
     display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content;
-    border-radius: 9999px; padding: 0.6rem 1.15rem;
-    font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    border-radius: 9999px; padding: 0.6rem 1.15rem; max-width: 100%; justify-content: center; text-align: center;
+    font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; white-space: normal;
     border: 1px solid var(--brand); transition: background-color 0.15s, color 0.15s;
   }
   .btn-plein { background-color: var(--brand); color: var(--on-brand); }
@@ -358,3 +358,7 @@
 
 /* Emoji (drapeaux, pastilles) : Apple sur iPhone et Mac, Noto Color Emoji ailleurs (Windows n'a pas de drapeaux). */
 .emoji { font-family: 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', sans-serif; font-style: normal; line-height: 1; }
+
+/* Coins emboîtés (règle du 01/12) : un élément arrondi posé dans une carte arrondie prend
+   le rayon de la carte moins l'écart qui les sépare, jamais sous la moitié du rayon de la carte. */
+@utility rounded-emboite { border-radius: max(calc(var(--radius) - var(--ecart, 1rem)), calc(var(--radius) / 2)); }

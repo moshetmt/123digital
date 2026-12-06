@@ -61,8 +61,8 @@ const ceQueJanalysee = [
 const etapes = [
   {
     num: '01',
-    titre: 'Vous réservez',
-    desc: 'Choisissez un créneau de 15 minutes dans le calendrier, ou laissez votre prénom et un moyen de vous joindre dans le formulaire.',
+    titre: 'Vous laissez vos coordonnées',
+    desc: 'Laissez votre prénom et un moyen de vous joindre dans le formulaire en haut de cette page. Je vous rappelle sous 24 h.',
   },
   {
     num: '02',
@@ -220,7 +220,7 @@ export default function AuditGratuitPage() {
                   marginBottom: '1.5rem',
                 }}
               >
-                Pas encore prêt à réserver ?
+                Pas encore prêt à être rappelé ?
               </div>
               <h2
                 className="font-display font-extrabold mb-4"
@@ -261,7 +261,7 @@ export default function AuditGratuitPage() {
             className="font-display font-extrabold mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            De la réservation<br />
+            Du formulaire<br />
             <span style={{ color: 'var(--brand)' }}>à la proposition.</span>
           </h2>
 

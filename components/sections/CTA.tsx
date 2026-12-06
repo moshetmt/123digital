@@ -393,7 +393,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.email}
                         onChange={set('email')}
-                        placeholder={isEN ? 'you@company.com' : 'vous@entreprise.fr'}
+                        placeholder="Email"
                         hasError={Boolean(errors.email)}
                         aria-describedby={errors.email ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.email)}
@@ -410,7 +410,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.tel}
                         onChange={set('tel')}
-                        placeholder="06 12 34 56 78"
+                        placeholder={d.phoneLabel}
                         hasError={Boolean(errors.tel)}
                         aria-describedby={errors.tel ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.tel)}

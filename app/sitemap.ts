@@ -24,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/realisations`, lastModified: d('/realisations'), changeFrequency: 'monthly', priority: 0.75 },
     { url: `${BASE_URL}/consultant-digital-lyon`, lastModified: d('/consultant-digital-lyon'), changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/consultant-seo-bourg-en-bresse`, lastModified: d('/consultant-seo-bourg-en-bresse'), changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE_URL}/consultant-seo-lyon`, lastModified: d('/consultant-seo-lyon'), changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/referencement-ia`, lastModified: d('/referencement-ia'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/consultant-ia-lyon`, lastModified: d('/consultant-ia-lyon'), changeFrequency: 'monthly', priority: 0.9 },
     ...etudesDeCas.map((e) => ({
@@ -75,9 +74,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((ville) => estIndexable(`/${ville.slug}`))
     .map((ville) => ({
       url: `${BASE_URL}/${ville.slug}`,
-      lastModified: d('ville'),
+      // /lyon est la page « Consultant SEO à Lyon » (fusion du 07/12/2026) : sa propre date, priorité des pages clés.
+      lastModified: ville.slug === 'lyon' ? d('/lyon') : d('ville'),
       changeFrequency: 'monthly' as const,
-      priority: ville.priority === 'high' ? 0.9 : ville.priority === 'medium' ? 0.8 : 0.7,
+      priority: ville.slug === 'lyon' ? 0.95 : ville.priority === 'high' ? 0.9 : ville.priority === 'medium' ? 0.8 : 0.7,
     }))
 
   // Pages ville + service — priorité selon ville

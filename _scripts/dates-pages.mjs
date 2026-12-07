@@ -17,7 +17,7 @@ const dates = {
   '/realisations': date(f('realisations/page.tsx'), 'data/etudes-de-cas.ts'),
   '/consultant-digital-lyon': date(f('consultant-digital-lyon')),
   '/consultant-seo-bourg-en-bresse': date(f('consultant-seo-bourg-en-bresse')),
-  '/consultant-seo-lyon': date(f('consultant-seo-lyon')),
+  '/lyon': date(f('lyon')),
   '/referencement-ia': date(f('referencement-ia')),
   '/consultant-ia-lyon': date(f('consultant-ia-lyon')),
   '/services': date(f('services/page.tsx'), 'data/services.ts'),

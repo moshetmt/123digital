@@ -33,10 +33,10 @@
 // 01/11/2026, go de l'operateur (rapport 06-reports/2026-11-01-pages-ville-a-valider.md d'ads-os) :
 // 19 pages sans preuve retirees ici et redirigees en 301 (next.config.mjs), Villeurbanne rouverte
 // (etude de cas, Mishpacha Tours, chantiers Clim69). /bourg-en-bresse, /oyonnax et /macon restent.
+// 07/12/2026 : /lyon/branding retiree aussi et redirigee en 301 vers /services/branding (next.config.mjs).
 export const PAGES_INDEXABLES: ReadonlySet<string> = new Set([
   '/bourg-en-bresse',
   '/lyon',
-  '/lyon/branding',
   '/macon',
   '/oyonnax',
   '/villeurbanne',

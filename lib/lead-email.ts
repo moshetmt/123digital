@@ -172,3 +172,66 @@ export function leadEmailText(lead: LeadEmail): string {
     .filter(Boolean)
     .join('\n')
 }
+
+// ── Accusé de réception au visiteur (décision du 01/12/2026) ──────────────────
+// Fonction pure : aucun accès réseau. Les formules et leurs prix sont passés en
+// paramètre (data/consultations.ts) pour qu'il n'existe qu'une source de prix.
+
+export interface FormuleAccuse {
+  nom: string
+  prix: number
+}
+
+export interface AccuseReception {
+  sujet: string
+  texte: string
+  html: string
+}
+
+const URL_CONSULTATION = 'https://123digital.fr/consultation'
+const URL_APPEL = 'https://123digital.fr/audit-gratuit'
+
+export function emailValide(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+}
+
+/** Construit l'accusé, ou null si le visiteur n'a pas laissé un email valide. */
+export function construireAccuse(
+  visiteur: { prenom: string; email: string },
+  formules: FormuleAccuse[],
+): AccuseReception | null {
+  if (!emailValide(visiteur.email)) return null
+
+  const prenom = visiteur.prenom.trim()
+  const bonjour = prenom ? `Bonjour ${prenom},` : 'Bonjour,'
+  const prix = (n: number) => `${n} €`
+  const lignesFormules = formules.map((f) => `${f.nom} : ${prix(f.prix)}`)
+
+  const paragraphes = [
+    bonjour,
+    'Bien reçu. Je vous réponds sous 24 h.',
+    'En attendant, voici comment je travaille : trois consultations à prix fixe, un livrable écrit à chaque fois.',
+    ...(lignesFormules.length ? [lignesFormules.join('\n')] : []),
+    `Le détail est ici : ${URL_CONSULTATION}`,
+    `Vous pouvez aussi réserver 15 min offertes pour choisir la bonne formule : ${URL_APPEL}`,
+    'Maurice Timsit\n123digital, Lyon',
+  ]
+
+  const texte = paragraphes.join('\n\n')
+
+  const p = (contenu: string) =>
+    `<p style="margin:0 0 14px;color:${INK};font-size:15px;line-height:22px;">${contenu}</p>`
+  const lien = (href: string, label: string) =>
+    `<a href="${esc(href)}" style="color:${BRAND};font-weight:bold;">${esc(label)}</a>`
+  const html = `<div style="padding:24px 12px;background:${SURFACE};font-family:Arial,Helvetica,sans-serif;"><div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid ${LINE};border-radius:4px;padding:24px;">
+${p(esc(bonjour))}
+${p('Bien reçu. Je vous réponds sous 24 h.')}
+${p('En attendant, voici comment je travaille : trois consultations à prix fixe, un livrable écrit à chaque fois.')}
+${lignesFormules.length ? p(lignesFormules.map(esc).join('<br>')) : ''}
+${p(`${lien(URL_CONSULTATION, 'Voir les trois consultations')}`)}
+${p(`Vous pouvez aussi ${lien(URL_APPEL, 'réserver 15 min offertes')} pour choisir la bonne formule.`)}
+${p('Maurice Timsit<br>123digital, Lyon')}
+</div></div>`
+
+  return { sujet: 'Bien reçu, je vous réponds sous 24 h', texte, html }
+}

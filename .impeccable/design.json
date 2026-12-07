@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T21:34:50.084Z",
+  "title": "Design System: 123digital",
+  "extensions": {
+    "colorMeta": {
+      "green-600": {
+        "role": "primary",
+        "displayName": "Vert du logo",
+        "canonical": "oklch(0.485 0.128 155)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.420 0.115 155)",
+          "oklch(0.485 0.128 155)",
+          "oklch(0.600 0.120 155)",
+          "oklch(0.720 0.090 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.960 0.012 155)"
+        ]
+      },
+      "green-700": {
+        "role": "primary",
+        "displayName": "Vert foncé de survol",
+        "canonical": "oklch(0.420 0.115 155)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.420 0.115 155)",
+          "oklch(0.485 0.128 155)",
+          "oklch(0.600 0.120 155)",
+          "oklch(0.720 0.090 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.960 0.012 155)"
+        ]
+      },
+      "green-500": {
+        "role": "secondary",
+        "displayName": "Vert moyen, bordure de champ",
+        "canonical": "oklch(0.600 0.120 155)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.420 0.115 155)",
+          "oklch(0.485 0.128 155)",
+          "oklch(0.600 0.120 155)",
+          "oklch(0.720 0.090 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.960 0.012 155)"
+        ]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Alerte d'audit",
+        "canonical": "#C9401C",
+        "tonalRamp": [
+          "#3A1307",
+          "#5E1E0C",
+          "#8A2D12",
+          "#C9401C",
+          "#DE6A47",
+          "#EC9578",
+          "#F6C4B3",
+          "#FBE6DE"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Blanc de page",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.600 0.120 155)",
+          "oklch(0.820 0.060 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.960 0.012 155)",
+          "oklch(0.985 0.006 155)",
+          "oklch(1 0 0)"
+        ]
+      },
+      "green-100": {
+        "role": "neutral",
+        "displayName": "Aplat de section",
+        "canonical": "oklch(0.960 0.012 155)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.485 0.128 155)",
+          "oklch(0.720 0.090 155)",
+          "oklch(0.820 0.060 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.960 0.012 155)",
+          "oklch(0.985 0.006 155)"
+        ]
+      },
+      "green-950": {
+        "role": "neutral",
+        "displayName": "Encre",
+        "canonical": "oklch(0.195 0.006 155)",
+        "tonalRamp": [
+          "oklch(0.195 0.006 155)",
+          "oklch(0.240 0.040 155)",
+          "oklch(0.320 0.080 155)",
+          "oklch(0.485 0.128 155)",
+          "oklch(0.720 0.090 155)",
+          "oklch(0.820 0.060 155)",
+          "oklch(0.900 0.040 155)",
+          "oklch(0.985 0.006 155)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titre de la bannière d'accueil, graisse 800."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "H1 des pages intérieures."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H2 de section."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "H3 des cartes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texte courant en vert 800."
+      },
+      "body-card": {
+        "displayName": "Body card",
+        "purpose": "Description dans une carte."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Titres de colonnes du pied de page et surtitres de cartes, en capitales."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Libellé des boutons pilule."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Pastille de mot-clé, une seule ligne."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ombre-carte",
+        "value": "0 1px 2px oklch(0.30 0.06 155 / 6%), 0 8px 24px oklch(0.30 0.06 155 / 9%)",
+        "purpose": "Seule ombre du site : détache une carte blanche d'une section vert 100."
+      }
+    ],
+    "motion": [
+      {
+        "name": "survol-bouton",
+        "value": "background-color 0.15s, color 0.15s",
+        "purpose": "Changement de couleur d'un bouton au survol."
+      },
+      {
+        "name": "rotation-fleche",
+        "value": "transform 0.2s",
+        "purpose": "La flèche du rond tourne de 45 degrés au survol d'un bouton."
+      },
+      {
+        "name": "appui-bouton",
+        "value": "scale(0.97) en 150 ms",
+        "purpose": "Le bouton rétrécit au toucher."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce)",
+        "purpose": "Le défilement doux et les transformations des cartes du CV sont coupés."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-etroit",
+        "value": "480px"
+      },
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale, une par écran : pilule verte 600 avec rond fléché.",
+      "html": "<a class=\"ds-btn-plein\" href=\"#\">Recevoir mon audit</a>",
+      "css": ".ds-btn-plein { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; border-radius: 9999px; padding: 0.6rem 1.15rem; font-family: inherit; font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; white-space: nowrap; background-color: oklch(0.485 0.128 155); color: oklch(1 0 0); border: 1px solid oklch(0.485 0.128 155); transition: background-color 0.15s, color 0.15s, transform 0.15s; } .ds-btn-plein::after { content: ''; flex: none; width: 1.75rem; height: 1.75rem; margin: -0.35rem -0.7rem -0.35rem 0.25rem; border-radius: 9999px; background-color: currentColor; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat exclude, linear-gradient(#000 0 0); transition: transform 0.2s; } .ds-btn-plein:hover { background-color: oklch(0.420 0.115 155); border-color: oklch(0.420 0.115 155); } .ds-btn-plein:hover::after { transform: rotate(45deg); } .ds-btn-plein:active { transform: scale(0.97); } .ds-btn-plein:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Action secondaire : pilule transparente, filet et texte vert 700, rond fléché.",
+      "html": "<a class=\"ds-btn-contour\" href=\"#\">Voir les réalisations</a>",
+      "css": ".ds-btn-contour { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; border-radius: 9999px; padding: 0.6rem 1.15rem; font-family: inherit; font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; white-space: nowrap; background-color: transparent; color: oklch(0.420 0.115 155); border: 1px solid oklch(0.420 0.115 155); transition: background-color 0.15s, color 0.15s, transform 0.15s; } .ds-btn-contour::after { content: ''; flex: none; width: 1.75rem; height: 1.75rem; margin: -0.35rem -0.7rem -0.35rem 0.25rem; border-radius: 9999px; background-color: currentColor; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat exclude, linear-gradient(#000 0 0); transition: transform 0.2s; } .ds-btn-contour:hover { background-color: oklch(0.985 0.006 155); } .ds-btn-contour:hover::after { transform: rotate(45deg); } .ds-btn-contour:active { transform: scale(0.97); } .ds-btn-contour:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; }"
+    },
+    {
+      "name": "Button on Green",
+      "kind": "button",
+      "refersTo": "button-on-green",
+      "description": "Bouton contour blanc posé sur une bannière verte.",
+      "html": "<div class=\"ds-bande-verte\"><a class=\"ds-btn-inverse\" href=\"#\">Être rappelé</a></div>",
+      "css": ".ds-bande-verte { background-color: oklch(0.485 0.128 155); padding: 1.25rem; } .ds-btn-inverse { display: inline-flex; align-items: center; gap: 0.4rem; width: fit-content; border-radius: 9999px; padding: 0.6rem 1.15rem; font-family: inherit; font-weight: 700; font-size: 0.85rem; line-height: 1.2; text-decoration: none; white-space: nowrap; background-color: transparent; color: oklch(1 0 0); border: 1px solid color-mix(in oklch, oklch(1 0 0) 70%, transparent); transition: background-color 0.15s, transform 0.15s; } .ds-btn-inverse::after { content: ''; flex: none; width: 1.75rem; height: 1.75rem; margin: -0.35rem -0.7rem -0.35rem 0.25rem; border-radius: 9999px; background-color: currentColor; -webkit-mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E\") center / 0.95rem no-repeat exclude, linear-gradient(#000 0 0); transition: transform 0.2s; } .ds-btn-inverse:hover { background-color: color-mix(in oklch, oklch(1 0 0) 12%, transparent); } .ds-btn-inverse:hover::after { transform: rotate(45deg); } .ds-btn-inverse:active { transform: scale(0.97); } .ds-btn-inverse:focus-visible { outline: 2px solid oklch(1 0 0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Encart",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Carte blanche à coins de 32 px et ombre verte douce, posée sur une section vert 100.",
+      "html": "<div class=\"ds-section-tint\"><article class=\"ds-encart\"><h3 class=\"ds-encart-titre\">Être trouvé sur Google</h3><p class=\"ds-encart-texte\">Je regarde ce que voit votre client quand il vous cherche, puis je corrige l'essentiel.</p></article></div>",
+      "css": ".ds-section-tint { background-color: oklch(0.960 0.012 155); padding: 1.5rem; } .ds-encart { background-color: oklch(1 0 0); border-radius: 2rem; box-shadow: 0 1px 2px oklch(0.30 0.06 155 / 6%), 0 8px 24px oklch(0.30 0.06 155 / 9%); padding: 1.6rem; max-width: 22rem; font-family: inherit; } .ds-encart-titre { margin: 0 0 0.35rem; font-weight: 800; font-size: 1.3rem; line-height: 1.15; letter-spacing: -0.01em; color: oklch(0.195 0.006 155); } .ds-encart-texte { margin: 0; font-weight: 500; font-size: 0.98rem; line-height: 1.35; color: oklch(0.320 0.080 155); }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pastille de mot-clé dans une carte, sur une seule ligne.",
+      "html": "<ul class=\"ds-chips\"><li class=\"ds-chip\">Google</li><li class=\"ds-chip\">Pages locales</li><li class=\"ds-chip\">Fiche Maps</li></ul>",
+      "css": ".ds-chips { display: flex; flex-wrap: nowrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; } .ds-chip { flex: none; white-space: nowrap; font-family: inherit; font-size: 0.72rem; font-weight: 600; color: oklch(0.420 0.115 155); background-color: oklch(0.960 0.012 155); border-radius: 9999px; padding: 0.2rem 0.6rem; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Champ du formulaire en trois lignes : fond blanc, bordure vert 500, anneau au clavier.",
+      "html": "<input class=\"ds-champ\" type=\"text\" placeholder=\"Votre prénom\" aria-label=\"Votre prénom\">",
+      "css": ".ds-champ { box-sizing: border-box; width: 100%; max-width: 22rem; min-height: 44px; background-color: oklch(1 0 0); border: 1px solid oklch(0.600 0.120 155); border-radius: 2rem; padding: 0.75rem 0.9rem; color: oklch(0.195 0.006 155); font-family: inherit; font-size: 0.92rem; transition: border-color 0.15s ease; } .ds-champ:hover { border-color: oklch(0.485 0.128 155); } .ds-champ:focus { border-color: oklch(0.485 0.128 155); } .ds-champ:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; } .ds-champ[aria-invalid='true'] { border-color: oklch(0.505 0.190 27); }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "En-tête collant : logotype à gauche, liens en 700, lien actif vert 600 sur fond vert 100, numéro en pilule verte.",
+      "html": "<header class=\"ds-entete\"><span class=\"ds-logo\"><svg width=\"26\" height=\"22\" viewBox=\"0 0 26 22\" aria-hidden=\"true\"><rect x=\"1\" y=\"12\" width=\"6\" height=\"9\" fill=\"currentColor\" opacity=\"0.45\"/><rect x=\"10\" y=\"7\" width=\"6\" height=\"14\" fill=\"currentColor\" opacity=\"0.7\"/><rect x=\"19\" y=\"1\" width=\"6\" height=\"20\" fill=\"currentColor\"/></svg>123digital</span><nav class=\"ds-nav\" aria-label=\"Navigation principale\"><a class=\"ds-lien ds-lien-actif\" href=\"#\">Accueil</a><a class=\"ds-lien\" href=\"#\">Services</a><a class=\"ds-lien\" href=\"#\">Réalisations</a><a class=\"ds-lien\" href=\"#\">Contact</a></nav><a class=\"ds-tel\" href=\"#\">06 52 09 23 01</a></header>",
+      "css": ".ds-entete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; padding: 0 1.5rem; background-color: oklch(1 0 0); border-bottom: 1px solid oklch(0.900 0.040 155); font-family: inherit; } .ds-logo { display: inline-flex; align-items: center; gap: 0.5rem; color: oklch(0.485 0.128 155); font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; } .ds-nav { display: flex; gap: 0.15rem; } .ds-lien { padding: 0.5rem 0.75rem; border-radius: 0.5rem; color: oklch(0.195 0.006 155); font-size: 0.875rem; font-weight: 700; text-decoration: none; transition: color 0.15s, background-color 0.15s; } .ds-lien:hover { color: oklch(0.485 0.128 155); } .ds-lien:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; } .ds-lien-actif { color: oklch(0.485 0.128 155); background-color: oklch(0.960 0.012 155); } .ds-tel { display: inline-flex; align-items: center; border-radius: 9999px; padding: 0.55rem 1.15rem; background-color: oklch(0.485 0.128 155); color: oklch(1 0 0); font-size: 0.875rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.15s; } .ds-tel:hover { background-color: oklch(0.420 0.115 155); } .ds-tel:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; }"
+    },
+    {
+      "name": "Round Call Button",
+      "kind": "custom",
+      "refersTo": "call-button",
+      "description": "Bouton rond fixe sur téléphone, 52 px : WhatsApp en vert 50 avec filet 200, pictogramme en vert 600 (jamais le vert WhatsApp). Le bouton d'appel jumeau est en vert 600 plein, texte blanc, avec l'icône Phone de Lucide (non inlinée ici).",
+      "html": "<div class=\"ds-appels\"><a class=\"ds-rond ds-rond-clair\" href=\"#\" aria-label=\"WhatsApp\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z\"/><path d=\"M12 0C5.373 0 0 5.373 0 12c0 2.122.556 4.112 1.528 5.836L.057 23.25a.75.75 0 0 0 .916.932l5.556-1.458A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 0 1-4.952-1.354l-.355-.212-3.681.966.984-3.595-.232-.37A9.712 9.712 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z\"/></svg></a></div>",
+      "css": ".ds-appels { display: flex; gap: 0.65rem; } .ds-rond { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 9999px; text-decoration: none; transition: transform 0.15s, background-color 0.15s; } .ds-rond:active { transform: scale(0.95); } .ds-rond:focus-visible { outline: 2px solid oklch(0.485 0.128 155); outline-offset: 2px; } .ds-rond-clair { background-color: oklch(0.985 0.006 155); color: oklch(0.485 0.128 155); border: 1px solid oklch(0.900 0.040 155); } .ds-rond-plein { background-color: oklch(0.485 0.128 155); color: oklch(1 0 0); border: 1px solid oklch(0.485 0.128 155); } .ds-rond-plein:hover { background-color: oklch(0.420 0.115 155); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Un consultant, un écran, un clic",
+    "overview": "123digital montre à une PME ce que son client voit quand il la cherche : un résultat Google, une fiche Maps, une annonce, un formulaire. Le curseur du logo clique dessus. La marque reste sobre parce que le sujet du site est l'écran du client, jamais 123digital. La personnalité est celle d'un artisan du web qui parle en « je », montre avant d'expliquer et ne vend pas de jargon. La cible est le dirigeant de TPE ou PME et l'artisan d'Auvergne-Rhône-Alpes, de 35 à 60 ans, qui juge un site en trois secondes sur téléphone.\n\nLe système tient en une teinte, le vert du logo (teinte oklch 155), déclinée du blanc à l'encre. Le fond est blanc. Les encarts sont des cartes blanches ombrées posées sur des sections vert 100 (« bento lisible », coins à 32 px). Les boutons sont des pilules terminées par un rond fléché. Une seule police, Rethink Sans, sert tout le site. Le registre visé est celui d'un cabinet de conseil.",
+    "keyCharacteristics": [
+      "Blanc comme fond de page, une seule famille de couleur (le vert du logo) du blanc à l'encre, plus une alerte réservée aux audits.",
+      "Aucun gris neutre, aucun noir pur : chaque neutre est une nuance du vert.",
+      "Rethink Sans en graisse 800 pour les titres, 400 pour le corps, aucune seconde police.",
+      "Encarts blancs à coins de 32 px avec une ombre verte très douce, sur sections vert 100.",
+      "Boutons en pilule avec un rond fléché qui tourne de 45° au survol.",
+      "Tout aligné à gauche, une seule zone sombre par page (le pied de page en vert 950).",
+      "Anti-références nommées par la charte : le look « agence digitale » (dégradés, verre dépoli, mascottes), le look « site généré », le crème et le beige, la SaaS américaine."
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "Toute couleur du site est une nuance de la teinte 155 ou l'alerte. Une couleur étrangère (orange, bleu, vert WhatsApp) n'entre pas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rare Green Rule",
+        "body": "Le vert 600 porte l'action et le mot clé. Si un écran a plus de 10 % de sa surface en 600, il faut retirer du vert.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark Footer Rule",
+        "body": "Une seule zone sombre par page : le pied de page en 950. Sur ce fond, texte en blanc, secondaire en 300, liens et titres en 400. Jamais 500 ni 600 (3:1 et moins).",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Greys Rule",
+        "body": "Sur blanc, titre en 950, corps en 800, légende en 800 à 14 px. Il n'existe pas de troisième gris.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Rethink Sans seule. Aucune seconde police, aucune italique de titre (les <em> des titres restent droits), aucune police d'écriture. Instrument Serif est exclue sur tous les visuels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Accent Line Rule",
+        "body": "Les titres ne descendent jamais sous un interligne de 1,05, pour que les accents des capitales ne touchent pas la ligne du dessus. Un seul mot par titre peut passer en vert 600, jamais deux, jamais une phrase.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Une seule ombre sur le site, teintée de vert et très douce. Elle sert à séparer une carte blanche de son fond vert 100, pas à décorer.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Halo Rule",
+        "body": "Aucun halo lumineux autour d'un texte, d'une carte ou d'une capture.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do garder le blanc comme fond de page et alterner avec des sections vert 100, une sur deux au maximum.",
+      "Do utiliser le vert 600 (oklch(0.485 0.128 155)) pour une seule action principale par écran, les liens et un mot par titre.",
+      "Do poser les encarts en blanc, coins 32 px, avec l'ombre de carte, sur fond vert 100.",
+      "Do faire de tout lien d'action un bouton pilule avec rond fléché, visible comme cliquable sans le toucher (flèche, soulignement ou forme de bouton).",
+      "Do mesurer le contraste de toute nouvelle paire avant de l'utiliser : texte courant à 4,5:1 au minimum, composants à 3:1.",
+      "Do afficher le logo à la taille maximale que la place permet et vérifier que sa signature se lit sur une capture téléphone.",
+      "Do écrire « 123digital.fr » dans les textes et rendre chaque logo cliquable vers https://123digital.fr.",
+      "Do écrire à la première personne (« je »), en phrases courtes, avec des boutons qui disent ce qui se passe (« Recevoir mon audit »).",
+      "Do vérifier sur téléphone puis sur ordinateur, avec le bandeau cookies affiché."
+    ],
+    "donts": [
+      "Don't utiliser Instrument Serif, ni aucune seconde police, ni une italique de titre.",
+      "Don't ajouter de glow ni de halo lumineux sur un texte, un encart ou une capture.",
+      "Don't réintroduire un fond crème, ivoire ou beige, ni un gris neutre, ni un noir pur.",
+      "Don't couvrir le titre ni le bouton du premier écran avec le bandeau cookies sur téléphone.",
+      "Don't colorer le logo WhatsApp en vert WhatsApp : il prend la couleur du texte ou de la marque.",
+      "Don't utiliser l'alerte #C9401C ailleurs que pour désigner un problème réel dans un audit.",
+      "Don't poser du vert 500 ou 600 en texte sur le pied de page 950 (3:1 et moins).",
+      "Don't mettre une icône dans un cercle coloré, un emoji en puce, un rail d'accent sur une carte ou un cercle décoratif.",
+      "Don't utiliser de dégradé, de verre dépoli, de fondu d'apparition au défilement, ni de compteur animé de chiffres.",
+      "Don't centrer un titre ou un paragraphe, hors du bouton d'appel isolé en fin de page.",
+      "Don't dire « nous », « notre équipe » ou « notre agence ».",
+      "Don't empiler les pastilles sur plusieurs lignes ni afficher une capture d'écran brute : un écran se montre redessiné aux couleurs de la charte.",
+      "Don't retirer le décor Pong des bannières ni rebrancher EcranReconstruit.tsx sans un mot explicite de Moshé.",
+      "Don't utiliser un tiret comme ornement : ni tiret cadratin en tête de légende ou de date, ni trait dessiné avant un mot."
+    ]
+  }
+}

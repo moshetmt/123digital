@@ -217,6 +217,6 @@ export const page: PageProbleme = {
     { label: 'Étude de cas : le site de Clim69', href: '/realisations/clim69' },
     { label: 'Combien coûte un site pour une PME', href: '/blog/site-web-pme-prix-guide' },
     { label: 'Je ne reçois plus les demandes de mon site', href: '/problemes/je-ne-recois-plus-les-demandes-de-mon-site' },
-    { label: 'Audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

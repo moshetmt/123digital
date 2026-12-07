@@ -63,7 +63,7 @@ export default function SecteursPage() {
         title="Votre secteur. Sa stratégie digitale."
         highlight="Sa stratégie digitale."
         sub="Chaque secteur a ses codes, ses clients et ses leviers de croissance. Pas de solution générique : j&apos;adapte chaque stratégie aux réalités de votre métier."
-        actions={<BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>}
+        actions={<BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>}
       />
 
       {/* Grille secteurs */}

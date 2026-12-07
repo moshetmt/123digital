@@ -187,7 +187,7 @@ export function ReserverCreneau({ children, className, style }: Props) {
             <form onSubmit={reserver} className="flex flex-col gap-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p style={{ fontWeight: 800, fontSize: '1.05rem', lineHeight: 1.25, margin: 0 }}>Appel de 15 min, offert</p>
+                  <p style={{ fontWeight: 800, fontSize: '1.05rem', lineHeight: 1.25, margin: 0 }}>Appel de 15 min offert</p>
                   <p style={{ fontSize: '0.88rem', color: 'var(--ink-2)', margin: '0.25rem 0 0' }}>
                     Choisissez l’heure, je vous appelle.
                   </p>

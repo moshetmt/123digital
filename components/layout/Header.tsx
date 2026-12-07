@@ -49,6 +49,8 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
   const base = lang === 'en' ? '/en' : ''
 
   const navLinks: NavLink[] = [
+    // Consultations à prix fixe (01/12/2026) : en français seulement, pas de version EN.
+    ...(lang === 'fr' ? [{ label: 'Consultation', href: '/consultation' }] : []),
     { label: d.services,     href: `${base}/services`, hasDropdown: true },
     { label: d.realisations, href: `${base}/realisations` },
     // Pages problème × métier : en français seulement, pas de version /en (décision opérateur 07/10).

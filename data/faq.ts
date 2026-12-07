@@ -4,7 +4,7 @@ export const homeFaqsFR: FAQ[] = [
   {
     question: 'Combien coûte un accompagnement digital avec 123 Digital ?',
     answer:
-      "Chaque projet est unique et les tarifs sont établis sur mesure lors de l'audit gratuit. Les missions démarrent généralement à partir de 500\u00a0€/mois pour un accompagnement ponctuel, jusqu'à des forfaits mensuels pour un suivi continu. L'audit de 30 minutes est entièrement gratuit et sans engagement.",
+      "Trois consultations à prix fixe : l'heure de conseil à 150 €, l'audit Google Ads à 450 €, le plan digital 90 jours à 790 €. Un accompagnement mensuel se chiffre ensuite au cas par cas. Le premier appel de 15 minutes est offert et sans engagement.",
   },
   {
     question: 'En combien de temps voit-on des résultats en SEO ?',
@@ -17,9 +17,9 @@ export const homeFaqsFR: FAQ[] = [
       "Non, et c'est une force : j'ai accompagné des clients dans plus de 12 secteurs différents (artisanat, B2B, e-commerce, professions libérales, restauration...). Chaque secteur a ses spécificités que j'intègre dès l'audit pour adapter la stratégie à votre marché réel.",
   },
   {
-    question: "Comment se déroule l'audit digital gratuit ?",
+    question: "Comment se déroule le premier appel, offert ?",
     answer:
-      "L'audit se passe en visioconférence, dure 30 minutes et analyse les points clés de votre présence digitale : site web (performance, SEO, UX), visibilité Google, réseaux sociaux, et opportunités de croissance rapide. Vous repartez avec un plan d'action concret, que vous travailliez avec moi ou non.",
+      "L'appel dure 15 minutes, au téléphone ou en visio. Vous m'expliquez votre situation, je vous dis quelle consultation convient, ou qu'aucune ne convient. Le conseil de fond et le plan d'action écrit font partie de la consultation.",
   },
   {
     question: "Travaillez-vous avec des entreprises en dehors de Lyon ?",

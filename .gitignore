@@ -13,3 +13,8 @@ out/
 
 # archives locales de worktrees supprimes
 _archives/
+
+# Cloudflare Workers (OpenNext)
+.open-next
+.wrangler
+.dev.vars

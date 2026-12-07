@@ -5,9 +5,10 @@ import { cvContent, type CvLocale } from '@/data/cv'
 import { AVIS_GOOGLE } from '@/lib/avis-google'
 import { CvAvatar } from './CvAvatar'
 import { CvParcours } from './CvParcours'
-import { CvPhone } from './CvPhone'
+import { CvApplis } from './CvApplis'
+import { CvCampagnes } from './CvCampagnes'
+import { CvSites } from './CvSites'
 import { CvStories } from './CvStories'
-import { designs, ecrans } from '@/data/telephone'
 
 /**
  * lucide-react 1.x ne fournit plus les logos de marque, d'ou ce glyphe local.
@@ -53,25 +54,20 @@ export function CvPage({ locale }: { locale: CvLocale }) {
   const c = cvContent[locale]
   const { identity } = c
 
-  // Pastilles = les services, nommes comme un client les cherche, chacune ouvre
-  // sa page (demande de Moshe du 26/10 : « on comprend pas ce que je fais »).
   const [metier] = identity.role.split(' · ')
-  const pastilles = locale === 'fr'
-    ? [
-        { emoji: '💻', label: 'Création de site', href: '/services/creation-site-web' },
-        { emoji: '🔎', label: 'Référencement', href: '/services/seo' },
-        { emoji: '📈', label: 'Google Ads', href: '/services/publicite-en-ligne' },
-        { emoji: '🤖', label: 'IA & automatisation', href: '/consultant-ia-lyon' },
-      ]
-    : [
-        { emoji: '💻', label: 'Websites', href: '/services/creation-site-web' },
-        { emoji: '🔎', label: 'Google SEO', href: '/services/seo' },
-        { emoji: '📈', label: 'Google Ads', href: '/services/publicite-en-ligne' },
-        { emoji: '🤖', label: 'AI automation', href: '/consultant-ia-lyon' },
-      ]
 
-  const avis = { titre: locale === 'fr' ? 'Avis Google' : 'Google reviews', valeur: AVIS_GOOGLE.note, unite: locale === 'fr' ? `${AVIS_GOOGLE.nombre} avis` : `${AVIS_GOOGLE.nombre} reviews`, href: c.proofs.reviewsHref }
-  const realisations = { titre: locale === 'fr' ? 'Réalisations' : 'Projects', valeur: String(ecrans.length + designs.length), unite: locale === 'fr' ? 'créations' : 'pieces', legende: locale === 'fr' ? 'À faire défiler' : 'Swipe through', href: '#realisations' }
+  // Sommaire en pastilles : une ancre par section, dans l'ordre de la page.
+  const sections = locale === 'fr'
+    ? { sites: 'Sites', ads: 'Google Ads', applis: 'Applis', designs: 'Design et vidéo' }
+    : { sites: 'Websites', ads: 'Google Ads', applis: 'Apps', designs: 'Design & video' }
+  const pastilles = [
+    { href: '#sites', label: sections.sites },
+    { href: '#google-ads', label: sections.ads },
+    { href: '#applis', label: sections.applis },
+    { href: '#designs', label: sections.designs },
+  ]
+
+  const avis = { unite: locale === 'fr' ? `${AVIS_GOOGLE.nombre} avis` : `${AVIS_GOOGLE.nombre} reviews` }
 
   const lignes = [
     { href: `mailto:${identity.email}`, libelle: 'Email', valeur: identity.email, icon: <Mail size={17} aria-hidden />, externe: false },
@@ -80,6 +76,7 @@ export function CvPage({ locale }: { locale: CvLocale }) {
   ]
 
   const rond = { width: '2.6rem', height: '2.6rem', borderRadius: '9999px', backgroundColor: 'rgba(0,0,0,0.22)' }
+  const rondProfil = { width: '2.75rem', height: '2.75rem', borderRadius: '9999px', backgroundColor: 'rgba(205, 230, 216, 0.1)', border: `1px solid ${C.filet}`, color: C.titre }
 
   // Titre de section : collant en haut sur telephone (comme le gabarit de
   // reference), simple intertitre sur ordinateur.
@@ -100,155 +97,117 @@ export function CvPage({ locale }: { locale: CvLocale }) {
         className="mx-auto"
         style={{ maxWidth: '38rem', padding: '0 clamp(1rem, 5vw, 2rem)' }}
       >
-        {/* Colonne de gauche */}
-        <header style={{ paddingTop: 'clamp(1rem, 3vh, 2rem)', paddingBottom: 'clamp(1.5rem, 5vh, 3.5rem)' }}>
-          {/* Logo 123digital en tete de page (demande de Moshe du 27/10). */}
-          <div className="flex justify-center" style={{ marginBottom: 'clamp(1rem, 3vh, 1.5rem)' }}>
+        {/* En-tete : logo, carte de profil resserree (tient dans le premier ecran d'un iPhone). */}
+        <header style={{ paddingTop: 'clamp(1rem, 3vh, 2rem)', paddingBottom: '1.5rem' }}>
+          <div className="flex justify-center" style={{ marginBottom: '1rem' }}>
             <Link href={c.nav.backHref} aria-label={c.nav.backToSite} className="transition-opacity hover:opacity-80">
-              <Image src="/images/logo-nuit.svg" alt="123digital" width={273} height={56} unoptimized priority style={{ width: 150, height: 'auto' }} />
+              <Image src="/images/logo-nuit.svg" alt="123digital" width={273} height={56} unoptimized priority style={{ width: 130, height: 'auto' }} />
             </Link>
           </div>
-          <div>
-            {/* En-tete de profil, calque sur la maquette « Isabella Castillo » envoyee
-                par Moshe le 26/10 : photo ronde, nom, metier, pastilles, deux chiffres. */}
-            <div
-              className="flex flex-col items-center text-center"
-              style={{ backgroundColor: '#0B0F0C', borderRadius: '2rem', padding: 'clamp(1.5rem, 3.5vh, 2rem) clamp(1rem, 3vw, 1.5rem) clamp(1rem, 2.5vh, 1.25rem)' }}
-            >
-              <CvAvatar alt={identity.portraitAlt} fermer={locale === 'fr' ? 'Fermer' : 'Close'} />
-              <h1 style={{ fontSize: 'clamp(1.9rem, 3.4vw, 2.4rem)', fontWeight: 800, color: C.titre, lineHeight: 1.05, letterSpacing: '-0.025em', marginTop: '1rem' }}>
-                {identity.name}
-              </h1>
-              <p style={{ fontSize: '0.92rem', color: C.discret, lineHeight: 1.4, marginTop: '0.4rem' }}>
-                {metier} · {identity.location}
-              </p>
-              {/* Pastilles sur une seule ligne qui defile en boucle (demande de Moshe du
-                  26/10) : la liste est doublee pour boucler sans saut, la copie est
-                  cachee aux lecteurs d'ecran. Le defilement s'arrete au survol. */}
-              <div
-                className="group w-full overflow-hidden"
-                style={{ marginTop: '1rem', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)', maskImage: 'linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent)' }}
-              >
-                <div className="flex w-max animate-[cv-defile_18s_linear_infinite] group-hover:[animation-play-state:paused] motion-reduce:animate-none">
-                  {[0, 1].map((copie) => (
-                    <ul key={copie} aria-hidden={copie === 1 || undefined} className="flex shrink-0" style={{ listStyle: 'none', padding: '0.15rem 0', margin: 0, gap: '0.45rem', paddingRight: '0.45rem' }}>
-                      {pastilles.map((p) => (
-                        <li key={p.href}>
-                          <Link
-                            href={p.href}
-                            tabIndex={copie === 1 ? -1 : undefined}
-                            className="inline-flex items-center gap-1 whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-[rgba(111,183,145,0.25)] active:scale-90 active:bg-[rgba(111,183,145,0.4)]"
-                            style={{ fontSize: '0.84rem', fontWeight: 600, color: C.titre, backgroundColor: 'rgba(205, 230, 216, 0.1)', border: `1px solid ${C.filet}`, borderRadius: '9999px', padding: '0.4rem 0.65rem 0.4rem 0.9rem' }}
-                          >
-                            <span aria-hidden className="emoji">{p.emoji}</span>
-                            {p.label}
-                            <ArrowUpRight size={14} aria-hidden style={{ color: C.accent }} />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ))}
-                </div>
-              </div>
-              <div className="grid w-full grid-cols-2" style={{ gap: '0.6rem', marginTop: '1.1rem' }}>
-                {/* Deux cases traitees differemment (demande de Moshe du 26/10) : les avis
-                    en sombre avec la note et cinq etoiles, les realisations en carte claire
-                    comme la case « Height » de la maquette. */}
-                <a
-                  href={avis.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex flex-col text-left transition-opacity hover:opacity-80"
-                  style={{ backgroundColor: C.carte, borderRadius: '1.4rem', padding: '0.95rem 1rem 0.9rem' }}
-                >
-                  <span className="flex items-start justify-between" style={{ fontSize: '0.84rem', color: C.texte }}>
-                    {avis.titre}
-                    <ArrowUpRight size={17} aria-hidden />
-                  </span>
-                  <span style={{ fontSize: '2.3rem', fontWeight: 800, color: C.accent, lineHeight: 1, letterSpacing: '-0.03em', marginTop: '1rem' }}>{avis.valeur}</span>
-                  <span className="flex items-center gap-0.5" style={{ color: C.accent, marginTop: '0.45rem' }} aria-hidden>
-                    {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={13} fill="currentColor" strokeWidth={0} />)}
-                  </span>
-                  <span style={{ fontSize: '0.78rem', color: C.discret, marginTop: '0.3rem' }}>{avis.unite}</span>
-                </a>
-                <a
-                  href={realisations.href}
-                  className="flex flex-col text-left transition-opacity hover:opacity-85"
-                  style={{ backgroundColor: C.titre, borderRadius: '1.4rem', padding: '0.95rem 1rem 0.9rem' }}
-                >
-                  <span className="flex items-start justify-between" style={{ fontSize: '0.84rem', fontWeight: 600, color: '#131814' }}>
-                    {realisations.titre}
-                    <ArrowUpRight size={17} aria-hidden />
-                  </span>
-                  <span className="flex items-baseline gap-1.5" style={{ marginTop: '1rem' }}>
-                    <span style={{ fontSize: '2.3rem', fontWeight: 800, color: C.bouton, lineHeight: 1, letterSpacing: '-0.03em' }}>{realisations.valeur}</span>
-                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: C.bouton }}>{realisations.unite}</span>
-                  </span>
-                  <span style={{ fontSize: '0.78rem', color: '#4A5A50', marginTop: 'auto', paddingTop: '0.5rem' }}>{realisations.legende}</span>
-                </a>
-              </div>
-            </div>
+          <div
+            className="flex flex-col items-center text-center"
+            style={{ backgroundColor: '#0B0F0C', borderRadius: '2rem', padding: '1.25rem clamp(0.9rem, 3vw, 1.25rem) 1rem' }}
+          >
+            <CvAvatar alt={identity.portraitAlt} fermer={locale === 'fr' ? 'Fermer' : 'Close'} />
+            <h1 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.3rem)', fontWeight: 800, color: C.titre, lineHeight: 1.05, letterSpacing: '-0.025em', marginTop: '0.8rem' }}>
+              {identity.name}
+            </h1>
+            <p style={{ fontSize: '0.88rem', color: C.discret, lineHeight: 1.35, marginTop: '0.3rem' }}>
+              {metier} · {identity.location}
+            </p>
+            <p style={{ fontSize: '0.92rem', color: C.texte, lineHeight: 1.45, marginTop: '0.6rem' }}>{identity.pitch}</p>
 
-          </div>
-
-          {/* Panneau des contacts : bord haut en vague qui monte vers la droite, une
-              ligne par contact (pastille, libelle, valeur, fleche ronde). */}
-          <div className="relative" style={{ marginTop: '1.5rem' }}>
-            <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden className="block w-full" style={{ height: '2.75rem' }}>
-              <path d="M0 44V40Q0 18 22 18H170C205 18 210 0 245 0H372Q400 0 400 28V44Z" fill={C.bouton} />
-            </svg>
-            <span aria-hidden className="absolute" style={{ left: 'calc(42% - 3rem)', top: '1.55rem', width: '2.2rem', height: '0.22rem', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.35)' }} />
-            <Link
-              href={c.nav.switchHref}
-              aria-label={c.nav.switchAria}
-              className="absolute flex items-center justify-center transition-opacity hover:opacity-75"
-              style={{ right: '0.9rem', top: '0.55rem', width: '2.6rem', height: '2.6rem', borderRadius: '9999px', backgroundColor: 'rgba(0,0,0,0.22)', fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.06em', color: '#FFFFFF' }}
-            >
-              {c.nav.switchLabel}
-            </Link>
-            <div style={{ marginTop: '-1px', background: `linear-gradient(180deg, ${C.bouton} 0%, #0A4A2A 100%)`, borderRadius: '0 0 1.9rem 1.9rem', padding: '0.4rem 1.1rem 1.1rem' }}>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 0.6rem 0.2rem' }}>
-                {locale === 'fr' ? 'Coordonnées' : 'Contact details'}
-              </h2>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                {lignes.map((l) => (
-                  <li key={l.href}>
+            {/* Sommaire : une ligne qui glisse au doigt si elle deborde, sans boucle. */}
+            <nav aria-label={c.nav.menuLabel} className="w-full">
+              <ul className="flex overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ listStyle: 'none', padding: '0.1rem 0', margin: '0.8rem 0 0', gap: '0.4rem' }}>
+                {pastilles.map((p) => (
+                  <li key={p.href} className="shrink-0">
                     <a
-                      href={l.href}
-                      {...(l.externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      className="flex items-center gap-3 transition-opacity hover:opacity-80"
-                      style={{ padding: '0.5rem 0', color: '#FFFFFF' }}
+                      href={p.href}
+                      className="inline-flex min-h-11 items-center whitespace-nowrap transition-[transform,background-color] duration-150 hover:bg-[rgba(111,183,145,0.25)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791]"
+                      style={{ fontSize: '0.86rem', fontWeight: 600, color: C.titre, backgroundColor: 'rgba(205, 230, 216, 0.1)', border: `1px solid ${C.filet}`, borderRadius: '9999px', padding: '0 1rem' }}
                     >
-                      <span className="flex shrink-0 items-center justify-center" style={rond}>{l.icon}</span>
-                      <span className="flex min-w-0 flex-1 flex-col text-left">
-                        <span style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.7)' }}>{l.libelle}</span>
-                        <span className="truncate" style={{ fontSize: '0.95rem', fontWeight: 600 }}>{l.valeur}</span>
-                      </span>
-                      <span className="flex shrink-0 items-center justify-center" style={rond}><ArrowUpRight size={17} aria-hidden /></span>
+                      {p.label}
                     </a>
                   </li>
                 ))}
               </ul>
-              <div className="flex items-center justify-between" style={{ marginTop: '0.8rem' }}>
-                <Link href={c.nav.backHref} aria-label={c.nav.backToSite} className="flex items-center" style={{ backgroundColor: 'rgba(0,0,0,0.22)', borderRadius: '9999px', padding: '0.7rem 1.1rem' }}>
-                  <Image src="/images/logo-nuit.svg" alt="123digital" width={273} height={56} unoptimized style={{ width: 104, height: 'auto' }} />
-                </Link>
+            </nav>
+
+            {/* Une rangee : note Google, trois contacts, CV en PDF, langue (passe a la ligne sur petit ecran). */}
+            <div className="flex flex-wrap items-center justify-center" style={{ gap: '0.45rem', marginTop: '0.7rem' }}>
+              <a
+                href={AVIS_GOOGLE.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${locale === 'fr' ? 'Avis Google' : 'Google reviews'} : ${AVIS_GOOGLE.note}, ${avis.unite}`}
+                className="inline-flex min-h-11 items-center gap-1.5 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791]"
+                style={{ ...rondProfil, width: 'auto', padding: '0 0.85rem', fontSize: '0.86rem', fontWeight: 700 }}
+              >
+                <Star size={14} fill="currentColor" strokeWidth={0} aria-hidden style={{ color: C.accent }} />
+                {AVIS_GOOGLE.note}
+                <span style={{ fontWeight: 500, color: C.discret }}>· {avis.unite}</span>
+              </a>
+              {lignes.map((l) => (
                 <a
-                  href={identity.cvFile}
-                  download
-                  className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
-                  style={{ backgroundColor: 'rgba(0,0,0,0.22)', borderRadius: '9999px', padding: '0.75rem 1.1rem', fontSize: '0.86rem', fontWeight: 700, color: '#FFFFFF' }}
+                  key={l.href}
+                  href={l.href}
+                  aria-label={`${l.libelle} : ${l.valeur}`}
+                  {...(l.externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="flex items-center justify-center transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791]"
+                  style={rondProfil}
                 >
-                  <Download size={17} aria-hidden />
-                  {locale === 'fr' ? 'CV en PDF' : 'PDF résumé'}
+                  {l.icon}
                 </a>
-              </div>
+              ))}
+              <a
+                href={identity.cvFile}
+                download
+                className="inline-flex min-h-11 items-center gap-1.5 transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791]"
+                style={{ ...rondProfil, width: 'auto', padding: '0 0.95rem', fontSize: '0.86rem', fontWeight: 700 }}
+              >
+                <Download size={15} aria-hidden />
+                {locale === 'fr' ? 'CV en PDF' : 'PDF résumé'}
+              </a>
+              <Link
+                href={c.nav.switchHref}
+                aria-label={c.nav.switchAria}
+                className="flex items-center justify-center transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791]"
+                style={{ ...rondProfil, fontSize: '0.74rem', fontWeight: 800, letterSpacing: '0.06em' }}
+              >
+                {c.nav.switchLabel}
+              </Link>
             </div>
           </div>
         </header>
 
-        {/* Colonne de droite */}
+
+        {/* Colonne unique : sites, Google Ads, applis, design, a propos, parcours, contact. */}
         <div style={{ paddingBottom: '4rem' }}>
+          <section id="sites" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
+            {titreSection(sections.sites)}
+            <CvSites locale={locale} label={sections.sites} voir={c.work.openSite} />
+          </section>
+
+          <section id="google-ads" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
+            {titreSection(sections.ads)}
+            <CvCampagnes locale={locale} />
+          </section>
+
+          <section id="applis" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
+            {titreSection(sections.applis)}
+            <CvApplis locale={locale} />
+          </section>
+
+          <section id="designs" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
+            {titreSection(sections.designs)}
+            <CvStories
+              intro={locale === 'fr' ? 'Affiches, stories et reels faits pour Habad Étudiants Lyon. Touchez une image.' : 'Posters, stories and reels made for Habad Étudiants Lyon. Tap an image.'}
+              voir={c.work.openInstagram}
+              fermer={locale === 'fr' ? 'Fermer' : 'Close'}
+            />
+          </section>
+
           <section id="a-propos" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }} aria-label={c.nav.about}>
             {titreSection(c.nav.about)}
             <p style={{ fontSize: '1rem', lineHeight: 1.75, color: C.texte }}>{c.intro.body}</p>
@@ -276,20 +235,6 @@ export function CvPage({ locale }: { locale: CvLocale }) {
             </div>
           </section>
 
-          <section id="realisations" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
-            {titreSection(c.work.heading)}
-            <CvPhone work={c.work} />
-          </section>
-
-          <section id="designs" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
-            {titreSection(locale === 'fr' ? 'Designs & vidéos' : 'Designs & videos')}
-            <CvStories
-              intro={locale === 'fr' ? 'Stories et reels faits pour Habad Étudiants Lyon. Touchez une bulle.' : 'Stories and reels made for Habad Étudiants Lyon. Tap a bubble.'}
-              voir={c.work.openInstagram}
-              fermer={locale === 'fr' ? 'Fermer' : 'Close'}
-            />
-          </section>
-
           <section id="parcours" className="scroll-mt-16" style={{ marginBottom: 'clamp(4rem, 10vh, 6rem)' }}>
             {titreSection(c.experience.heading)}
             <CvParcours c={c} sep={locale === 'fr' ? ' :' : ':'} />
@@ -302,35 +247,55 @@ export function CvPage({ locale }: { locale: CvLocale }) {
             </p>
             <p style={{ fontSize: '1rem', color: C.texte, lineHeight: 1.65, marginTop: '0.7rem' }}>{c.contact.body}</p>
 
-            <div className="flex flex-wrap" style={{ gap: '0.75rem', marginTop: '1.5rem' }}>
-              <a
-                href={`mailto:${identity.email}`}
-                className="inline-flex items-center gap-2 btn-rond rounded-full font-bold transition-[filter] hover:brightness-110"
-                style={{ backgroundColor: C.bouton, color: '#FFFFFF', padding: '0.8rem 1.35rem', fontSize: '0.92rem' }}
-              >
-                <Mail size={16} aria-hidden /> {c.contact.emailCta}
-              </a>
-              <a
-                href={identity.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 btn-rond rounded-full font-bold transition-colors hover:bg-[rgba(205,230,216,0.06)]"
-                style={{ border: `1px solid rgba(205, 230, 216, 0.35)`, color: C.titre, padding: '0.75rem 1.25rem', fontSize: '0.92rem' }}
-              >
-                <LinkedinGlyph /> {c.contact.linkedinCta}
-              </a>
-              <a
-                href={identity.cvFile}
-                download
-                className="inline-flex items-center gap-2 btn-rond rounded-full font-bold transition-colors hover:bg-[rgba(205,230,216,0.06)]"
-                style={{ border: `1px solid rgba(205, 230, 216, 0.35)`, color: C.titre, padding: '0.75rem 1.25rem', fontSize: '0.92rem' }}
-              >
-                <Download size={16} aria-hidden /> {c.contact.pdfCta}
-              </a>
+            {/* Panneau des contacts : bord haut en vague qui monte vers la droite, une
+                ligne par contact (pastille, libelle, valeur, fleche ronde). */}
+            <div className="relative" style={{ marginTop: '1.5rem' }}>
+              <svg viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden className="block w-full" style={{ height: '2.75rem' }}>
+                <path d="M0 44V40Q0 18 22 18H170C205 18 210 0 245 0H372Q400 0 400 28V44Z" fill={C.bouton} />
+              </svg>
+              <span aria-hidden className="absolute" style={{ left: 'calc(42% - 3rem)', top: '1.55rem', width: '2.2rem', height: '0.22rem', borderRadius: '9999px', backgroundColor: 'rgba(255,255,255,0.35)' }} />
+              <div style={{ marginTop: '-1px', background: `linear-gradient(180deg, ${C.bouton} 0%, #0A4A2A 100%)`, borderRadius: '0 0 1.9rem 1.9rem', padding: '0.4rem 1.1rem 1.1rem' }}>
+                <h2 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#FFFFFF', margin: '0 0 0.6rem 0.2rem' }}>
+                  {locale === 'fr' ? 'Coordonnées' : 'Contact details'}
+                </h2>
+                <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+                  {lignes.map((l) => (
+                    <li key={l.href}>
+                      <a
+                        href={l.href}
+                        {...(l.externe ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        className="flex items-center gap-3 transition-opacity hover:opacity-80"
+                        style={{ padding: '0.5rem 0', color: '#FFFFFF' }}
+                      >
+                        <span className="flex shrink-0 items-center justify-center" style={rond}>{l.icon}</span>
+                        <span className="flex min-w-0 flex-1 flex-col text-left">
+                          <span style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.7)' }}>{l.libelle}</span>
+                          <span className="truncate" style={{ fontSize: '0.95rem', fontWeight: 600 }}>{l.valeur}</span>
+                        </span>
+                        <span className="flex shrink-0 items-center justify-center" style={rond}><ArrowUpRight size={17} aria-hidden /></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex items-center justify-between" style={{ marginTop: '0.8rem' }}>
+                  <Link href={c.nav.backHref} aria-label={c.nav.backToSite} className="flex items-center" style={{ backgroundColor: 'rgba(0,0,0,0.22)', borderRadius: '9999px', padding: '0.7rem 1.1rem' }}>
+                    <Image src="/images/logo-nuit.svg" alt="123digital" width={273} height={56} unoptimized style={{ width: 104, height: 'auto' }} />
+                  </Link>
+                  <a
+                    href={identity.cvFile}
+                    download
+                    className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+                    style={{ backgroundColor: 'rgba(0,0,0,0.22)', borderRadius: '9999px', padding: '0.75rem 1.1rem', fontSize: '0.86rem', fontWeight: 700, color: '#FFFFFF' }}
+                  >
+                    <Download size={17} aria-hidden />
+                    {locale === 'fr' ? 'CV en PDF' : 'PDF résumé'}
+                  </a>
+                </div>
+              </div>
             </div>
 
             <p style={{ marginTop: '2.5rem', fontSize: '0.85rem' }}>
-              <Link href={c.nav.backHref} className="inline-flex items-center gap-1 underline underline-offset-4" style={{ color: C.accent, fontWeight: 700 }}>
+              <Link href={c.nav.backHref} className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4" style={{ color: C.accent, fontWeight: 700 }}>
                 {c.nav.backToSite} <ArrowUpRight size={14} aria-hidden />
               </Link>
             </p>

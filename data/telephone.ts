@@ -1,8 +1,7 @@
-import { projects } from '@/data/portfolio'
-
-// Ecrans de l'iPhone des realisations de /portfolio : les sites (captures
-// telephone du 26/10/2026) puis les stories et reels faits pour Habad
-// Etudiants Lyon (demande de Moshe du 27/10, « mes designs sur les iPhone »).
+// Designs, stories et reels faits pour Habad Etudiants Lyon, montres dans la
+// section « Design et video » de /portfolio (demande de Moshe du 27/10, puis
+// page v3 du 07/12/2026 : l'affiche Lunch and Learn passe en premier). Les
+// sites ont quitte ce fichier : ils vivent dans `data/cv-travaux.ts`.
 export type Ecran = {
   id: string
   titre: string
@@ -10,19 +9,14 @@ export type Ecran = {
   src: string
   video?: string
   href: string
-  lien: 'site' | 'instagram'
+  lien: 'instagram'
   court?: string
-}
-
-const SITES: Record<string, string> = {
-  'mishpacha-tours': '/images/realisations/mishpacha-tours-telephone.webp',
-  clim69: '/images/realisations/clim69-telephone.webp',
-  'aplus-audition': '/images/realisations/aplusaudition-telephone.webp',
 }
 
 const INSTA = 'https://www.instagram.com/chabadoncampuslyon/'
 const H = '/images/realisations/habad/'
 const HABAD: Omit<Ecran, 'href' | 'lien'>[] = [
+  { id: 'habad-lunch-and-learn', court: 'Lunch and Learn', titre: 'Affiche · Lunch and Learn', secteur: 'Habad Étudiants Lyon', src: `${H}lunch-and-learn.webp` },
   { id: 'habad-cours-lundi', court: 'Cours lundi', titre: 'Story · Cours du lundi', secteur: 'Habad Étudiants Lyon', src: `${H}cours-lundi.webp` },
   { id: 'habad-reel-critique', court: 'Reel resto', titre: 'Reel · Critique gastronomique', secteur: 'Habad Étudiants Lyon', src: `${H}critique.jpg`, video: `${H}critique.mp4` },
   { id: 'habad-farbrengen', court: 'Farbrengen', titre: 'Story · Farbrengen', secteur: 'Habad Étudiants Lyon', src: `${H}farbrengen.webp` },
@@ -34,11 +28,5 @@ const HABAD: Omit<Ecran, 'href' | 'lien'>[] = [
   { id: 'habad-soukka', court: 'Soukka', titre: 'Story · Soukka complet', secteur: 'Habad Étudiants Lyon', src: `${H}soukka.webp` },
   { id: 'habad-ohel', court: 'Chez le Rabbi', titre: 'Story · Chez le Rabbi', secteur: 'Habad Étudiants Lyon', src: `${H}ohel.webp` },
 ]
-
-// L'iPhone ne montre que les sites ; les designs Habad ont leur section en
-// stories facon Instagram (choix de Moshe du 27/10).
-export const ecrans: Ecran[] = projects
-  .filter((p) => p.url && SITES[p.id])
-  .map((p) => ({ id: p.id, titre: p.title, secteur: p.sector, src: SITES[p.id], href: p.url!, lien: 'site' as const }))
 
 export const designs: Ecran[] = HABAD.map((e) => ({ ...e, href: INSTA, lien: 'instagram' as const }))

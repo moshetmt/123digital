@@ -83,7 +83,7 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     url: BASE_URL,
     siteName: '123 Digital',
-    title: '123 Digital · Expert en croissance digitale pour PME',
+    title: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     description:
       'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding. Appel de 15 min offert.',
     images: [
@@ -101,7 +101,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: '123 Digital · Expert en croissance digitale pour PME',
+    title: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     description:
       'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding.',
     images: ['/images/og-image.png'],

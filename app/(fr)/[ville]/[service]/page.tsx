@@ -296,6 +296,9 @@ export default async function VilleServicePage({ params }: PageProps) {
     answer: a(ville.nom),
   }))
 
+  // /lyon est la page « Consultant SEO à Lyon » depuis la fusion du 07/12/2026.
+  const nomParent = ville.slug === 'lyon' ? 'Consultant SEO à Lyon' : `Consultant digital ${ville.nom}`
+
   const schemas = [
     localBusinessSchema(),
     serviceSchema({
@@ -305,7 +308,7 @@ export default async function VilleServicePage({ params }: PageProps) {
     }),
     breadcrumbSchema([
       { name: 'Accueil', path: '/' },
-      { name: `Consultant digital ${ville.nom}`, path: `/${ville.slug}` },
+      { name: nomParent, path: `/${ville.slug}` },
       { name: service.title, path: `/${ville.slug}/${service.id}` },
     ]),
     {
@@ -331,7 +334,7 @@ export default async function VilleServicePage({ params }: PageProps) {
             tone="vert"
             items={[
               { label: 'Accueil', href: '/' },
-              { label: `${ville.nom}`, href: `/${ville.slug}` },
+              { label: ville.slug === 'lyon' ? nomParent : `${ville.nom}`, href: `/${ville.slug}` },
               { label: service.title },
             ]}
           />

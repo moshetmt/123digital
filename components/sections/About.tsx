@@ -14,7 +14,7 @@ export function About({ lang = 'fr' }: { lang?: Locale }) {
         {/* Portrait a cote du texte des le telephone : empile, il ajoutait
             120 px de hauteur pour rien. */}
         <div
-          className="relative overflow-hidden rounded shrink-0 w-[76px] h-[76px] sm:w-[120px] sm:h-[120px]"
+          className="relative overflow-hidden rounded-emboite shrink-0 w-[76px] h-[76px] sm:w-[120px] sm:h-[120px]"
           style={{ border: '2px solid var(--line-strong)' }}
         >
           <Image

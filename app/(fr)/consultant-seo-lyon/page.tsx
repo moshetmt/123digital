@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
+import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 import Image from 'next/image'
 import { NoteGoogle } from '@/components/sections/NoteGoogle'
@@ -19,7 +20,7 @@ import { ProchainCreneau } from '@/components/sections/ProchainCreneau'
 const PATH = '/consultant-seo-lyon'
 const TITLE = 'Consultant SEO à Lyon, indépendant | 123 Digital'
 const DESCRIPTION =
-  'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Audit gratuit 30 min.'
+  'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,7 +36,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant SEO à Lyon ?',
-    a: 'L’audit de 30 minutes est gratuit. Un audit SEO complet démarre à 500 €, l’accompagnement mensuel à 450 € par mois avec un engagement de 3 mois. Le détail est sur la page du service SEO.',
+    a: 'Le premier appel de 15 minutes est offert. Une heure de conseil coûte 150 €. Un audit SEO complet démarre à 500 €, l’accompagnement mensuel à 450 € par mois avec un engagement de 3 mois. Le détail est sur la page du service SEO.',
   },
   {
     q: 'En combien de temps mon entreprise apparaît-elle sur Google à Lyon ?',
@@ -106,7 +107,7 @@ export default function ConsultantSeoLyonPage() {
         sub="Maurice Timsit, consultant SEO indépendant à Lyon. J’aide les artisans, commerces et PME de la Métropole à être trouvés sur Google, et je fais le travail moi-même."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/seo">Formules et tarifs</BannerCtaLine>
           </>
         }
@@ -184,7 +185,7 @@ export default function ConsultantSeoLyonPage() {
             Prix et engagement
           </h2>
           <p className={pClass} style={pStyle}>
-            Le premier échange est un audit gratuit de 30 minutes. Un audit SEO complet démarre à 500 €.
+            Le premier échange est un appel de 15 minutes, offert. Un audit SEO complet démarre à 500 €.
             L’accompagnement mensuel démarre à 450 € par mois, avec un engagement de 3 mois. Chaque
             mois vous recevez un rapport tiré de Search Console : positions, clics, demandes reçues, et ce que je
             fais le mois suivant. Les formules sont détaillées sur la page{' '}
@@ -212,6 +213,8 @@ export default function ConsultantSeoLyonPage() {
           </p>
         </div>
       </section>
+
+      <Consultations niveau="h2" />
 
       <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 8rem' }}>
         <div className="mx-auto max-w-3xl">

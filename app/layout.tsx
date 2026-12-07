@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    'Maurice Timsit, consultant digital à Lyon : SEO, création de site web, publicité en ligne et automatisation pour PME. Audit gratuit 30 min, sans engagement.',
+    'Maurice Timsit, consultant digital à Lyon : SEO, création de site web, publicité en ligne et automatisation pour PME. Consultations à prix fixe, appel de 15 min offert.',
 
   keywords: [
     'consultant digital Lyon',
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     siteName: '123 Digital',
     title: '123 Digital · Expert en croissance digitale pour PME',
     description:
-      'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding. Audit gratuit disponible.',
+      'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding. Appel de 15 min offert.',
     images: [
       {
         url: '/images/og-image.png',

@@ -148,6 +148,6 @@ export const page: PageProbleme = {
     { label: 'Mes Google Ads ne rapportent rien : les cinq causes', href: '/problemes/mes-google-ads-ne-rapportent-rien' },
     { label: 'Référencement naturel : comment je travaille', href: '/services/seo' },
     { label: 'Publicité en ligne : comment je gère un compte', href: '/services/publicite-en-ligne' },
-    { label: 'Demander un audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

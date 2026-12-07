@@ -12,6 +12,7 @@ const dates = {
   '/': date(f('page.tsx'), 'components/sections'),
   '/a-propos': date(f('a-propos')),
   '/audit-gratuit': date(f('audit-gratuit')),
+  '/consultation': date(f('consultation'), 'data/consultations.ts', 'components/sections/Consultations.tsx'),
   '/contact': date(f('contact')),
   '/realisations': date(f('realisations/page.tsx'), 'data/etudes-de-cas.ts'),
   '/consultant-digital-lyon': date(f('consultant-digital-lyon')),

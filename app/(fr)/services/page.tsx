@@ -126,7 +126,7 @@ export default function ServicesPage() {
         sub="SEO, site web, publicité, branding, réseaux, automatisation. Pas besoin de coordonner six prestataires : tout est pensé ensemble, par quelqu&apos;un qui connaît votre activité de A à Z."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/realisations">Voir les réalisations</BannerCtaLine>
           </>
         }
@@ -217,7 +217,7 @@ export default function ServicesPage() {
                           className="btn-rond inline-flex items-center gap-2 transition-colors duration-200"
                           style={{
                             padding: '0.65rem 1.5rem',
-                            borderRadius: 'var(--radius)',
+                            borderRadius: 9999,
                             backgroundColor: 'var(--brand)',
                             color: 'var(--on-brand)',
                             fontSize: '0.8rem',
@@ -232,7 +232,7 @@ export default function ServicesPage() {
                           href="/audit-gratuit"
                           className="btn-rond inline-flex items-center gap-2 transition-colors duration-200 hover:border-[var(--brand)] hover:text-[var(--brand)]"
                           style={{
-                            borderRadius: 'var(--radius)', padding: '0.65rem 1.5rem',
+                            borderRadius: 9999, padding: '0.65rem 1.5rem',
                             border: '1px solid var(--line)',
                             color: 'var(--ink-2)',
                             fontSize: '0.8rem',
@@ -241,7 +241,7 @@ export default function ServicesPage() {
                             textTransform: 'uppercase',
                           }}
                         >
-                          Audit gratuit
+                          Appel de 15 min offert
                         </Link>
                       </div>
                     </div>
@@ -250,7 +250,7 @@ export default function ServicesPage() {
                         sur téléphone, à droite sur ordinateur (demande de Moshé du 27/10). */}
                     <div
                       className="relative order-first h-[170px] md:order-none md:h-[240px]"
-                      style={{ backgroundColor: 'var(--surface-3)', borderRadius: '1.375rem' }}
+                      style={{ backgroundColor: 'var(--surface-3)', borderRadius: 'max(calc(var(--radius) - var(--ecart, 1rem)), calc(var(--radius) / 2))' }}
                     >
                       <Image
                         src={`/images/illustrations/service-${service.id}.webp`}

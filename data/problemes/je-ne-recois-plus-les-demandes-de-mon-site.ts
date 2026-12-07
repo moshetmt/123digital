@@ -182,6 +182,6 @@ export const page: PageProbleme = {
     { label: 'Mes Google Ads ne rapportent rien', href: '/problemes/mes-google-ads-ne-rapportent-rien' },
     { label: 'Automatisation marketing pour PME : par où commencer', href: '/blog/automatisation-marketing-pme-debutant' },
     { label: 'Création de site web', href: '/services/creation-site-web' },
-    { label: 'Audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

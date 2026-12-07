@@ -98,7 +98,7 @@ export default function ConsultantSeoBourgEnBressePage() {
         sub="Maurice Timsit, consultant SEO indépendant basé à Lyon. J’aide les artisans et PME de l’Ain à être trouvés sur Google, à distance et sur rendez-vous."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/seo">Le service SEO</BannerCtaLine>
           </>
         }

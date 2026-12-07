@@ -93,7 +93,6 @@ export function localBusinessSchema(): JsonLdObject {
     founder: { '@id': `${BASE_URL}/#person` },
     foundingDate: '2017',
     telephone: '+33652092301',
-    email: 'contact@123digital.fr',
     // Pas de rue ni de code postal : adresse non confirmée sur la fiche Google.
     address: {
       '@type': 'PostalAddress',
@@ -138,7 +137,6 @@ export function localBusinessSchema(): JsonLdObject {
       '@type': 'ContactPoint',
       contactType: 'customer service',
       telephone: '+33652092301',
-      email: 'contact@123digital.fr',
       availableLanguage: 'French',
       url: `${BASE_URL}/contact`,
     },
@@ -185,6 +183,46 @@ export function serviceSchema({ name, description, path }: ServiceSchemaParams):
       '@type': 'ServiceChannel',
       serviceUrl: `${BASE_URL}${path}`,
     },
+  }
+}
+
+// ─── Consultations à prix fixe (page /consultation) ───────────────────────────
+// Un Service, trois Offer. Prix nets en euros, lus dans data/consultations.ts.
+
+export interface OffreConsultation {
+  slug: string
+  nom: string
+  description: string
+  prix: number
+}
+
+export function consultationSchema(offres: OffreConsultation[]): JsonLdObject {
+  const url = `${BASE_URL}/consultation`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: 'Consultation digitale à Lyon',
+    serviceType: 'Conseil en marketing digital',
+    description:
+      'Trois consultations à prix fixe par Maurice Timsit : une heure de conseil, un audit Google Ads avec restitution, un plan digital sur 90 jours.',
+    url,
+    provider: [{ '@id': `${BASE_URL}/#business` }, { '@id': `${BASE_URL}/#person` }],
+    areaServed: [
+      { '@type': 'City', name: 'Lyon' },
+      { '@type': 'Country', name: 'France' },
+    ],
+    inLanguage: 'fr-FR',
+    offers: offres.map((o) => ({
+      '@type': 'Offer',
+      name: o.nom,
+      description: o.description,
+      url: `${url}#${o.slug}`,
+      price: String(o.prix),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+      seller: { '@id': `${BASE_URL}/#business` },
+    })),
   }
 }
 
@@ -297,10 +335,10 @@ export function auditPageSchema(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: 'Audit digital gratuit',
+    name: 'Appel de 15 min offert',
     url: `${BASE_URL}/audit-gratuit`,
     description:
-      'Audit digital gratuit de 30 minutes pour identifier pourquoi votre site ne génère pas de clients. Analyse SEO, UX, publicité et stratégie.',
+      'Appel de 15 minutes offert pour comprendre votre besoin et dire quelle consultation à prix fixe convient : heure de conseil, audit Google Ads ou plan digital 90 jours.',
     provider: {
       '@id': `${BASE_URL}/#business`,
     },

@@ -159,7 +159,7 @@ export default async function SecteurPage({ params }: PageProps) {
         sub={secteur.description}
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/secteurs">Tous les secteurs</BannerCtaLine>
           </>
         }
@@ -200,7 +200,7 @@ export default async function SecteurPage({ params }: PageProps) {
                     Autre chose ?
                   </span>
                   <span className="block mt-1" style={{ fontSize: '0.85rem', color: 'var(--ink-2)', lineHeight: 1.4 }}>
-                    Audit gratuit 30 min
+                    Appel de 15 min offert
                   </span>
                 </span>
                 <ArrowRight size={18} strokeWidth={2.5} aria-hidden style={{ color: 'var(--brand)' }} />

@@ -173,7 +173,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
                 textTransform: 'uppercase',
               }}
             >
-              Audit gratuit 30 min
+              Appel de 15 min offert
             </Link>
           </div>
 

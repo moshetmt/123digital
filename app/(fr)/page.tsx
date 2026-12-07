@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Hero }         from '@/components/sections/Hero'
+import { Consultations } from '@/components/sections/Consultations'
 import { Services }     from '@/components/sections/Services'
 import { Problemes }    from '@/components/sections/Problemes'
 import { About }        from '@/components/sections/About'
@@ -32,6 +33,9 @@ export default function HomePage() {
 
       {/* 1. Hero — fond blanc, écran reconstruit */}
       <Hero />
+
+      {/* 1b. Trois consultations à prix fixe (décision du 01/12/2026) : l'offre passe devant les services */}
+      <Consultations />
 
       {/* 2. Services — 6 cartes, 2 familles */}
       <Services />

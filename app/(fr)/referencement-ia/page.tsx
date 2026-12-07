@@ -87,7 +87,7 @@ export default function ReferencementIaPage() {
         sub="Vos clients posent la question à une IA avant d’ouvrir un site. Je mesure ce que les IA répondent sur votre métier, et je travaille pour que votre entreprise fasse partie de la réponse."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/consultant-seo-lyon">Le SEO d’abord</BannerCtaLine>
           </>
         }

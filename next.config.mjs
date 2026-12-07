@@ -57,6 +57,12 @@ const nextConfig = {
           { key: 'X-Content-Type-Options', value: 'nosniff' },
         ],
       },
+      // Adresse de test Cloudflare : jamais dans Google (copie du site).
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.workers\\.dev' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
       {
         source: '/espace/:path*',
         headers: [

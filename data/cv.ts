@@ -159,7 +159,7 @@ const fr: CvContent = {
     contact: 'Contact',
   },
   intro: {
-    body: 'Je suis consultant en marketing digital à Lyon et je travaille seul, du premier audit jusqu’aux résultats. Je construis des sites rapides sur téléphone, je les fais remonter sur Google et je pilote des campagnes Google Ads où chaque appel est compté. J’utilise l’IA chaque jour pour chercher, produire et automatiser, et chaque réalisation ci-dessous s’ouvre en ligne.',
+    body: 'Je suis consultant en marketing digital à Lyon et je travaille seul, du premier audit jusqu’aux résultats. Je construis des sites rapides sur téléphone, je les fais remonter sur Google et je pilote des campagnes Google Ads où chaque appel est compté. J’utilise l’IA chaque jour pour chercher, produire et automatiser, et je montre ici ce qui est en ligne ou vérifiable.',
     traitsLabel: 'Personnalité',
     traitsProfile: 'Profil Promoteur',
     traitsSource: 'Résultat du test AssessFirst',
@@ -194,7 +194,8 @@ const fr: CvContent = {
         bullets: [
           'SEO local et fiche Google : pages, avis et informations tenus à jour pour sortir dans les recherches de la ville.',
           'Sites web avec une page par métier et par ville, rapides sur téléphone.',
-          'Google Ads avec les appels et les demandes de devis comptés, pour savoir ce que rapporte chaque euro.',
+          'Google Ads : comptes montés et pilotés, appels et demandes de devis comptés.',
+          'Applis et outils sur mesure quand un site ne suffit pas.',
         ],
       },
       {
@@ -293,7 +294,7 @@ const en: CvContent = {
     contact: 'Contact',
   },
   intro: {
-    body: 'I am a digital marketing consultant based in Lyon, working on my own from the first audit to the results. I build websites that load fast on a phone, get them ranking on Google and run Google Ads campaigns where every call is counted. I use AI every day to research, produce and automate, and every project below opens live.',
+    body: 'I am a digital marketing consultant based in Lyon, working on my own from the first audit to the results. I build websites that load fast on a phone, get them ranking on Google and run Google Ads campaigns where every call is counted. I use AI every day to research, produce and automate, and I show here what is live or verifiable.',
     traitsLabel: 'Personality',
     traitsProfile: 'Promoter profile',
     traitsSource: 'Result of the AssessFirst assessment',
@@ -378,7 +379,8 @@ const en: CvContent = {
         bullets: [
           'Local SEO and Google Business Profile: pages, reviews and listing details kept current to show up in local searches.',
           'Websites with one page per trade and per city, fast on a phone.',
-          'Google Ads with calls and quote requests counted, to know what every euro brings back.',
+          'Google Ads: accounts built and managed, calls and quote requests counted.',
+          'Custom apps and tools when a website is not enough.',
         ],
       },
       {

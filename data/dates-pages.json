@@ -1,13 +1,13 @@
 {
-  "/": "2026-10-27",
+  "/": "2026-12-01",
   "/a-propos": "2026-10-27",
   "/audit-gratuit": "2026-10-27",
   "/contact": "2026-10-27",
   "/realisations": "2026-10-27",
-  "/consultant-digital-lyon": "2026-10-27",
+  "/consultant-digital-lyon": "2026-12-07",
   "/consultant-seo-bourg-en-bresse": "2026-11-01",
   "/lyon": "2026-12-07",
-  "/referencement-ia": "2026-10-27",
+  "/referencement-ia": "2026-12-07",
   "/consultant-ia-lyon": "2026-10-27",
   "/services": "2026-10-27",
   "/blog": "2026-11-01",
@@ -15,7 +15,7 @@
   "/secteurs": "2026-10-27",
   "realisation": "2026-10-27",
   "secteur": "2026-10-27",
-  "ville": "2026-11-01",
+  "ville": "2026-12-07",
   "villeService": "2026-10-11",
   "en": "2026-10-27",
   "/services/automatisation-marketing": "2026-10-25",
@@ -23,5 +23,5 @@
   "/services/community-management": "2026-10-25",
   "/services/creation-site-web": "2026-10-25",
   "/services/publicite-en-ligne": "2026-10-25",
-  "/services/seo": "2026-11-01"
+  "/services/seo": "2026-12-07"
 }

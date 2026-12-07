@@ -49,6 +49,8 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
   const base = lang === 'en' ? '/en' : ''
 
   const navLinks: NavLink[] = [
+    // Consultations à prix fixe (01/12/2026) : en français seulement, pas de version EN.
+    ...(lang === 'fr' ? [{ label: 'Consultation', href: '/consultation' }] : []),
     { label: d.services,     href: `${base}/services`, hasDropdown: true },
     { label: d.realisations, href: `${base}/realisations` },
     // Pages problème × métier : en français seulement, pas de version /en (décision opérateur 07/10).
@@ -230,7 +232,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
 
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger
-              className="flex items-center justify-center rounded transition-colors"
+              className="flex items-center justify-center rounded-full transition-colors"
               style={{ color: INK_DIM, minWidth: 44, minHeight: 44 }}
               aria-label="Ouvrir le menu de navigation"
             >
@@ -323,7 +325,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                 <Link
                   href={d.langHref}
                   onClick={() => setMobileOpen(false)}
-                  className="text-center text-sm py-2 rounded border transition-colors"
+                  className="text-center text-sm py-2 rounded-full border transition-colors"
                   style={{ borderColor: 'var(--line-strong)', color: INK_DIM }}
                 >
                   {d.lang === 'EN' ? '🇬🇧 English' : '🇫🇷 Français'}

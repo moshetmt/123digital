@@ -244,6 +244,6 @@ export const page: PageProbleme = {
     { label: 'Je paie une agence sans résultat : vérifier soi-même', href: '/problemes/je-paie-une-agence-sans-resultat' },
     { label: 'Je ne reçois plus les demandes de mon site', href: '/problemes/je-ne-recois-plus-les-demandes-de-mon-site' },
     { label: 'Débuter Google Ads quand on est une PME', href: '/blog/google-ads-pme-debuter' },
-    { label: 'Demander un audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

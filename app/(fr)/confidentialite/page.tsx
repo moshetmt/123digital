@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { BASE_URL, breadcrumbSchema } from '@/lib/schema'
+import { MailMasque } from '@/components/ui/MailMasque'
 
 // Politique de confidentialité (25/10/2026) : page de confiance que les agents IA
 // vérifient (/privacy y redirige). Même gabarit que les mentions légales.
@@ -53,7 +55,7 @@ export default function ConfidentialitePage() {
             <Bloc t="Responsable du traitement">
               <p>
                 Maurice Timsit, consultant indépendant, 123 Digital, Lyon (69), France. Contact pour toute question sur vos données :{' '}
-                <a href="mailto:contact@123digital.fr" style={lien}>contact@123digital.fr</a>.
+                <MailMasque style={lien} />.
               </p>
             </Bloc>
 
@@ -77,7 +79,7 @@ export default function ConfidentialitePage() {
 
             <Bloc t="Mesure d'audience et cookies">
               <p>
-                Google Analytics et la mesure Google Ads ne déposent de cookies que si vous les acceptez dans le bandeau. Sans accord, Google ne reçoit que des signaux anonymes, sans cookie. Le lien « Cookies » en bas de chaque page permet de changer d&apos;avis. Détail dans les <a href="/mentions-legales#cookies" style={lien}>mentions légales</a>.
+                Google Analytics et la mesure Google Ads ne déposent de cookies que si vous les acceptez dans le bandeau. Sans accord, Google ne reçoit que des signaux anonymes, sans cookie. Le lien « Cookies » en bas de chaque page permet de changer d&apos;avis. Détail dans les <Link href="/mentions-legales#cookies" style={lien}>mentions légales</Link>.
               </p>
             </Bloc>
 
@@ -90,7 +92,7 @@ export default function ConfidentialitePage() {
             <Bloc t="Vos droits">
               <p>
                 Vous pouvez demander l&apos;accès à vos données, leur correction, leur effacement, leur portabilité, la limitation du traitement ou vous y opposer, en écrivant à{' '}
-                <a href="mailto:contact@123digital.fr" style={lien}>contact@123digital.fr</a>. Réponse sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" style={lien}>cnil.fr</a>).
+                <MailMasque style={lien} />. Réponse sous un mois. Si la réponse ne vous convient pas, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" style={lien}>cnil.fr</a>).
               </p>
             </Bloc>
 

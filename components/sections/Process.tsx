@@ -13,7 +13,7 @@ function getSteps(lang: 'fr' | 'en'): Step[] {
     { title: 'Results every month',  desc: 'A monthly update in plain language: what was done, what it brought in.' },
   ]
   return [
-    { title: 'Appel découverte',        desc: '30 minutes, gratuit. On parle de votre métier, vos clients, ce qui bloque.' },
+    { title: 'Appel découverte',        desc: '15 minutes, offert. On parle de votre métier, vos clients, ce qui bloque.' },
     { title: "Plan d'action chiffré",   desc: 'Un devis clair : quoi, combien, quand, et ce que ça doit rapporter.' },
     { title: 'Mise en œuvre',           desc: 'Je construis, je lance, je pilote. Vous continuez à faire tourner votre entreprise.' },
     { title: 'Résultats chaque mois',   desc: 'Un point mensuel en français courant : ce qui a été fait, ce que ça a rapporté.' },

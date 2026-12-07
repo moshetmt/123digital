@@ -100,7 +100,7 @@ export function Hero({ lang = 'fr' }: { lang?: Locale }) {
               <span className="hidden sm:inline">{d.ctaCall}</span>
             </a>
             <Link
-              href="#contact"
+              href={lang === 'fr' ? '/consultation' : '#contact'}
               className="inline-flex items-center gap-2 btn-rond rounded-full font-bold whitespace-nowrap px-5 py-3 text-[0.92rem] transition duration-150 active:scale-[0.97]"
               style={{ border: '1px solid oklch(0.985 0.003 150 / 55%)', color: 'var(--on-brand)' }}
             >

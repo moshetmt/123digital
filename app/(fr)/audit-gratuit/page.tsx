@@ -11,53 +11,49 @@ import { BASE_URL, breadcrumbSchema, auditPageSchema } from '@/lib/schema'
 import { languesPour } from '@/data/hreflang'
 
 export const metadata: Metadata = {
-  title: 'Audit digital gratuit Lyon · 30 min sans engagement',
+  title: 'Appel de 15 min offert, consultant digital à Lyon | 123 Digital',
   description:
-    'Audit digital gratuit de 30 min avec Maurice Timsit. SEO, UX et publicité : pourquoi votre site PME ne convertit pas. Réservez votre créneau gratuit.',
+    'Un appel de 15 min offert avec Maurice Timsit pour comprendre votre besoin et savoir quelle consultation à prix fixe convient : heure de conseil, audit Google Ads ou plan 90 jours.',
   alternates: { canonical: `${BASE_URL}/audit-gratuit`, ...languesPour('/audit-gratuit') },
   openGraph: {
-    title: 'Audit digital gratuit 30 min | 123 Digital',
+    title: 'Appel de 15 min offert | 123 Digital',
     description:
-      'Audit digital gratuit sans engagement. Identifiez pourquoi votre site ne génère pas de clients.',
+      'Un appel de 15 min offert, sans engagement, pour choisir la bonne consultation.',
     url: `${BASE_URL}/audit-gratuit`,
   },
 }
 
 const ceQueJanalysee = [
   {
-    titre: 'Votre site web',
+    titre: 'Votre situation',
     points: [
-      'Vitesse de chargement (Core Web Vitals)',
-      'Clarté du message et de l\'offre',
-      'Parcours de conversion (appel à l\'action)',
-      'Compatibilité mobile',
+      'Votre activité, votre zone, vos clients',
+      'Ce qui existe déjà : site, fiche Google, publicité',
+      'Ce qui vous inquiète ou ne marche pas',
     ],
   },
   {
-    titre: 'Votre SEO',
+    titre: 'Votre question',
     points: [
-      'Positionnement actuel sur vos mots-clés cibles',
-      'Optimisation technique on-page',
-      'Google Business Profile',
-      'Opportunités SEO locales non exploitées',
+      'Refaire le site, Google Ads ou SEO ?',
+      'Pourquoi le téléphone ne sonne pas ?',
+      'Un doute sur le travail de votre prestataire',
     ],
   },
   {
-    titre: 'Votre publicité',
+    titre: 'La bonne formule',
     points: [
-      'Analyse de vos campagnes existantes (si applicable)',
-      'Opportunités Google Ads / Meta Ads pour votre secteur',
-      'Estimation du coût par lead dans votre marché',
-      'Quick wins publicitaires immédiats',
+      'L’heure de conseil, 150 €',
+      'L’audit Google Ads, 450 €',
+      'Le plan digital 90 jours, 790 €',
     ],
   },
   {
-    titre: 'Votre stratégie',
+    titre: 'Et si aucune ne convient',
     points: [
-      'Positionnement vs vos 3 principaux concurrents',
-      'Canaux d\'acquisition sous-exploités',
-      'Plan d\'action priorisé par impact et effort',
-      'Estimation des résultats attendus',
+      'Je vous le dis, sans vous vendre autre chose',
+      'Aucun conseil de fond pendant cet appel',
+      'Aucun engagement',
     ],
   },
 ]
@@ -65,46 +61,46 @@ const ceQueJanalysee = [
 const etapes = [
   {
     num: '01',
-    titre: 'Vous réservez',
-    desc: 'Choisissez un créneau de 30 minutes dans le calendrier. Pas de formulaire long : juste votre nom, email et URL de site.',
+    titre: 'Vous laissez vos coordonnées',
+    desc: 'Laissez votre prénom et un moyen de vous joindre dans le formulaire en haut de cette page. Je vous rappelle sous 24 h.',
   },
   {
     num: '02',
-    titre: 'Je prépare',
-    desc: 'Avant l\'appel, j\'analyse votre site, votre présence SEO et votre secteur. Vous n\'avez rien à préparer.',
+    titre: 'On se parle',
+    desc: 'Quinze minutes pour comprendre votre besoin. Vous n’avez rien à préparer.',
   },
   {
     num: '03',
-    titre: 'On se parle',
-    desc: 'Appel vidéo de 30 minutes. Je vous présente mes observations et vous pose des questions sur vos objectifs.',
+    titre: 'Je vous dis quelle formule',
+    desc: 'L’heure de conseil, l’audit Google Ads, le plan 90 jours, ou aucune. Je ne donne pas de conseil de fond pendant cet appel.',
   },
   {
     num: '04',
-    titre: 'Vous repartez avec un plan',
-    desc: 'À la fin de l\'appel, vous avez les 3 actions prioritaires pour développer votre présence digitale. Sans jargon.',
+    titre: 'Proposition écrite sous 24 h',
+    desc: 'Vous recevez la formule, ce que vous recevez et le prix. Le paiement réserve la date.',
   },
 ]
 
 const faqs = [
   {
-    q: 'L\'audit est-il vraiment gratuit et sans engagement ?',
-    a: 'Oui, complètement. Pas de carte bancaire, pas de relance agressive. Si au bout de l\'appel vous souhaitez travailler ensemble, on en discute. Sinon, vous repartez avec vos insights et c\'est tout.',
+    q: 'L’appel de 15 minutes est-il vraiment offert et sans engagement ?',
+    a: 'Oui. Pas de carte bancaire, pas de relance insistante. L’appel sert à comprendre votre besoin et à vous dire quelle consultation convient, ou aucune.',
   },
   {
-    q: 'Mon entreprise est-elle trop petite pour bénéficier d\'un audit ?',
-    a: 'Non. J\'accompagne des TPE de 1 à 10 personnes comme des PME de 50 à 200 salariés. Les problèmes digitaux sont souvent similaires, c\'est l\'échelle des solutions qui change.',
+    q: 'Pourquoi 15 minutes et pas un audit complet offert ?',
+    a: 'Un audit offert sert en général à vendre une gestion. Mes consultations sont payantes, à prix fixe, et elles me permettent de vous dire aussi quand ne rien acheter. L’appel de 15 minutes sert uniquement à choisir la bonne.',
   },
   {
-    q: 'Dois-je préparer quelque chose avant l\'appel ?',
-    a: 'Rien de spécial. Si vous avez accès à Google Analytics ou à vos comptes publicitaires, c\'est utile mais pas obligatoire. L\'essentiel est que vous puissiez me parler de vos objectifs.',
+    q: 'Dois-je préparer quelque chose avant l’appel ?',
+    a: 'Rien de spécial. Si vous avez l’adresse de votre site et de votre fiche Google, c’est utile mais pas obligatoire.',
   },
   {
-    q: 'L\'audit couvre quelle zone géographique ?',
-    a: 'J\'accompagne principalement les entreprises d\'Auvergne-Rhône-Alpes (Lyon, Grenoble, Saint-Étienne, Annecy...) mais j\'interviens sur toute la France en distanciel.',
+    q: 'Quelle zone géographique ?',
+    a: 'J’accompagne principalement les entreprises d’Auvergne-Rhône-Alpes (Lyon, Grenoble, Saint-Étienne, Annecy), et j’interviens sur toute la France en visio ou au téléphone.',
   },
   {
-    q: 'Que se passe-t-il si on décide de travailler ensemble après l\'audit ?',
-    a: 'On définit ensemble un périmètre de mission adapté à vos besoins et votre budget. Pas de contrat long terme imposé : je propose des missions ponctuelles et des accompagnements mensuels selon ce qui vous convient.',
+    q: 'Que se passe-t-il après l’appel ?',
+    a: 'Je vous envoie sous 24 h une proposition écrite avec la formule et son prix. Le paiement réserve la date de la consultation. Les 150 € de l’heure de conseil sont déduits si vous commandez une autre formule sous 30 jours.',
   },
 ]
 
@@ -113,7 +109,7 @@ export default function AuditGratuitPage() {
     auditPageSchema(),
     breadcrumbSchema([
       { name: 'Accueil', path: '/' },
-      { name: 'Audit gratuit', path: '/audit-gratuit' },
+      { name: 'Appel de 15 min offert', path: '/audit-gratuit' },
     ]),
     {
       '@context': 'https://schema.org',
@@ -137,13 +133,14 @@ export default function AuditGratuitPage() {
             tone="vert"
             items={[
               { label: 'Accueil', href: '/' },
-              { label: 'Audit gratuit' },
+              { label: 'Appel de 15 min offert' },
             ]}
           />
         }
-        title="Votre audit digital offert."
+        title="Un appel de 15 min offert."
         highlight="offert."
-        sub="30 minutes pour savoir pourquoi votre site n&apos;amène pas assez de clients, et les trois actions à faire en premier."
+        sub="Un appel pour comprendre votre besoin et vous dire quelle consultation convient : heure de conseil, audit Google Ads ou plan 90 jours."
+        actions={<BannerCtaLine href="/consultation">Voir les trois consultations à prix fixe</BannerCtaLine>}
       />
 
       {/* Formulaire d'audit — P0-2 de l'audit UX : la page vers laquelle tous
@@ -166,14 +163,14 @@ export default function AuditGratuitPage() {
               marginBottom: '1.5rem',
             }}
           >
-            Ce que je regarde
+            Pendant l’appel
           </div>
           <h2
             className="font-display font-extrabold mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            Une analyse complète<br />
-            <span style={{ color: 'var(--brand)' }}>en 30 minutes.</span>
+            Comprendre votre besoin<br />
+            <span style={{ color: 'var(--brand)' }}>en 15 minutes.</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
@@ -223,7 +220,7 @@ export default function AuditGratuitPage() {
                   marginBottom: '1.5rem',
                 }}
               >
-                Pas encore prêt à réserver ?
+                Pas encore prêt à être rappelé ?
               </div>
               <h2
                 className="font-display font-extrabold mb-4"
@@ -264,8 +261,8 @@ export default function AuditGratuitPage() {
             className="font-display font-extrabold mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            De la réservation<br />
-            <span style={{ color: 'var(--brand)' }}>au plan d&apos;action.</span>
+            Du formulaire<br />
+            <span style={{ color: 'var(--brand)' }}>à la proposition.</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-4">
@@ -323,7 +320,7 @@ export default function AuditGratuitPage() {
             className="font-display font-extrabold mb-10"
             style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            Tout ce que vous voulez savoir<br />sur l&apos;audit gratuit
+            Tout ce que vous voulez savoir<br />sur l&apos;appel de 15 min
           </h2>
           {/* Accordeon natif : la liste depliee pesait environ 1000 px sur
               telephone. Le schema FAQPage de la page reste inchange. */}
@@ -341,10 +338,10 @@ export default function AuditGratuitPage() {
             className="font-display font-extrabold mb-4"
             style={{ fontSize: 'clamp(1.8rem, 3.5vw, 2.8rem)', color: 'var(--ink)', lineHeight: 1.1 }}
           >
-            Prêt à savoir ce qui bloque<br />votre croissance ?
+            Prêt à savoir quelle consultation<br />vous convient ?
           </h2>
           <p style={{ color: 'var(--ink-2)', marginBottom: '2.5rem', lineHeight: 1.7 }}>
-            30 minutes. Gratuit. Sans jargon. Avec un plan d&apos;action concret à la fin.
+            15 minutes. Offert. Sans jargon. Vous savez ensuite quelle formule choisir, ou qu&apos;aucune ne s&apos;impose.
           </p>
           <a
             href="tel:+33652092301"
@@ -359,7 +356,7 @@ export default function AuditGratuitPage() {
               fontWeight: 600,
               fontSize: '1rem',
               padding: '14px 28px',
-              borderRadius: 'var(--radius)',
+              borderRadius: 9999,
               textDecoration: 'none',
               letterSpacing: '-0.01em',
             }}

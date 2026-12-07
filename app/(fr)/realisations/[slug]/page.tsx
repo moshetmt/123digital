@@ -119,7 +119,7 @@ export default async function EtudeDeCasPage({ params }: Props) {
         actions={
           <>
             <BannerCta href={PHONE_TEL}>{PHONE_DISPLAY}</BannerCta>
-            <BannerCtaLine href="/audit-gratuit">Audit gratuit</BannerCtaLine>
+            <BannerCtaLine href="/audit-gratuit">Appel de 15 min offert</BannerCtaLine>
           </>
         }
       >

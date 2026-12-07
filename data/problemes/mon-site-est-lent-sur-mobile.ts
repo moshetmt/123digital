@@ -157,6 +157,6 @@ export const page: PageProbleme = {
     { label: 'Création de site web', href: '/services/creation-site-web' },
     { label: 'Faut-il refondre son site ?', href: '/blog/refonte-site-web-quand-pourquoi' },
     { label: 'Mon site n’apparaît plus sur Google', href: '/problemes/mon-site-n-apparait-plus-sur-google' },
-    { label: 'Audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

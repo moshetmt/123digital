@@ -121,7 +121,7 @@ export default async function VillePage({ params }: PageProps) {
         sub={`Maurice Timsit accompagne les PME de ${ville.nom} (${ville.description}) dans leur croissance digitale : site web qui convertit, SEO local, publicité Google et Meta, branding et automatisation. Un seul interlocuteur, des résultats mesurables.`}
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/a-propos">Qui suis-je ?</BannerCtaLine>
           </>
         }

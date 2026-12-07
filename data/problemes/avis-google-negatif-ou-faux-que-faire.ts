@@ -242,6 +242,6 @@ export const page: PageProbleme = {
     { label: 'Un concurrent apparaît quand on tape mon nom', href: '/problemes/un-concurrent-apparait-sur-mon-nom' },
     { label: 'Le guide de la fiche Google pour les PME', href: '/blog/google-business-profile-guide-pme' },
     { label: 'Mon accompagnement SEO et SEO local', href: '/services/seo' },
-    { label: 'Audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

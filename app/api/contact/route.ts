@@ -1,5 +1,6 @@
 import { NextResponse, after } from 'next/server'
-import { leadEmailHtml, leadEmailSubject, leadEmailText } from '@/lib/lead-email'
+import { construireAccuse, leadEmailHtml, leadEmailSubject, leadEmailText } from '@/lib/lead-email'
+import { consultations } from '@/data/consultations'
 import {
   creerJeton, evaluer, ipDeLaRequete, libelleQuarantaine, secretAntispam, verifierTurnstile,
 } from '@/lib/antispam'
@@ -156,6 +157,17 @@ export async function POST(req: Request) {
     if (!sheet && !mail) {
       console.error(`[contact] LEAD PERDU, les deux canaux ont echoue : ${JSON.stringify(lead)}`)
     }
+    // Accusé de réception, APRÈS les deux écritures prioritaires : un échec ici
+    // ne change rien à la demande. Jamais pour un spam (déjà sorti plus haut),
+    // ni pour les demandes de test hebdomadaires (« TEST CLAUDE », test_demande.py).
+    try {
+      if (!lead.prenom.startsWith('TEST CLAUDE')) {
+        const ok = await sendAccuse(lead)
+        console.log(`[contact] accuse ${ok === null ? 'non envoye (pas d email valide)' : ok ? 'ok' : 'ECHEC'}`)
+      }
+    } catch (err) {
+      console.error(`[contact] accuse en erreur : ${String(err).slice(0, 300)}`)
+    }
   })
 
   return NextResponse.json({ ok: true })
@@ -252,6 +264,49 @@ async function sendEmail(lead: Lead): Promise<boolean> {
     return true
   } catch (err) {
     console.error(`[contact] Resend injoignable : ${String(err).slice(0, 300)}`)
+    return false
+  }
+}
+
+// ── Accusé de réception au visiteur ───────────────────────────────────────────
+
+/** null : pas d'email valide, rien à envoyer. Même mécanique que /api/rdv (Resend). */
+async function sendAccuse(lead: Lead): Promise<boolean | null> {
+  const accuse = construireAccuse(
+    { prenom: lead.prenom, email: lead.email },
+    consultations.map((c) => ({ nom: c.nom, prix: c.prix })),
+  )
+  if (!accuse) return null
+
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) {
+    console.error('[contact] RESEND_API_KEY absente : pas d accuse de reception')
+    return false
+  }
+
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        from: process.env.CONTACT_FROM || '123digital <contact@123digital.fr>',
+        to: [lead.email],
+        // Une réponse du visiteur arrive chez Maurice, pas dans une boîte muette.
+        reply_to: process.env.CONTACT_TO || 'contact@123digital.fr',
+        subject: accuse.sujet,
+        html: accuse.html,
+        text: accuse.texte,
+      }),
+      signal: AbortSignal.timeout(15000),
+    })
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '')
+      console.error(`[contact] Resend accuse ${res.status} : ${detail.slice(0, 300)}`)
+      return false
+    }
+    return true
+  } catch (err) {
+    console.error(`[contact] Resend accuse injoignable : ${String(err).slice(0, 300)}`)
     return false
   }
 }

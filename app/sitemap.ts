@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: BASE_URL, lastModified: d('/'), changeFrequency: 'weekly', priority: 1 },
     { url: `${BASE_URL}/a-propos`, lastModified: d('/a-propos'), changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/consultation`, lastModified: d('/consultation'), changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/audit-gratuit`, lastModified: d('/audit-gratuit'), changeFrequency: 'monthly', priority: 0.95 },
     { url: `${BASE_URL}/contact`, lastModified: d('/contact'), changeFrequency: 'yearly', priority: 0.65 },
     { url: `${BASE_URL}/realisations`, lastModified: d('/realisations'), changeFrequency: 'monthly', priority: 0.75 },

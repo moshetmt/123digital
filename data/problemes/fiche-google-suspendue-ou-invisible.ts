@@ -221,6 +221,6 @@ export const page: PageProbleme = {
     { label: 'Le guide de la fiche Google pour les PME', href: '/blog/google-business-profile-guide-pme' },
     { label: 'Le guide du SEO local', href: '/blog/seo-local-pme-guide-complet' },
     { label: 'Mon accompagnement SEO local', href: '/services/seo' },
-    { label: 'Audit gratuit de 30 minutes', href: '/audit-gratuit' },
+    { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

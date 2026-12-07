@@ -51,7 +51,7 @@ export default function BlogPage() {
         title="Le digital pour PME, expliqué clairement."
         highlight="expliqué clairement."
         sub="Des guides pratiques sur le SEO, la publicité en ligne, la création de site et l&apos;automatisation. Écrits pour des chefs d&apos;entreprise, pas pour des développeurs."
-        actions={<BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>}
+        actions={<BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>}
       />
 
       {/* Catégories */}

@@ -88,7 +88,7 @@ export default function ReferencementIaPage() {
         actions={
           <>
             <BannerCta href="/audit-gratuit">Audit gratuit 30 min</BannerCta>
-            <BannerCtaLine href="/consultant-seo-lyon">Le SEO d’abord</BannerCtaLine>
+            <BannerCtaLine href="/lyon">Le SEO d’abord</BannerCtaLine>
           </>
         }
       />

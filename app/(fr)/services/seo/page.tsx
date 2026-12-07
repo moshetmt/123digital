@@ -9,7 +9,7 @@ import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
 export const metadata: Metadata = {
-  title: 'SEO Lyon PME · Référencement naturel 1ère page Google',
+  title: 'SEO pour PME · Référencement naturel 1ère page Google',
   description:
     'Expert SEO pour PME à Lyon : audit technique, mots-clés locaux, contenu et netlinking. Passez en 1ère page Google durablement. Audit SEO gratuit.',
   alternates: { canonical: `${BASE_URL}/services/seo` },

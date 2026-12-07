@@ -1,24 +1,31 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
-import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
-import { Consultations } from '@/components/sections/Consultations'
-import { CTA } from '@/components/sections/CTA'
 import Image from 'next/image'
+import { JsonLd } from '@/components/seo/JsonLd'
+import { FaqListe } from '@/components/sections/FaqListe'
+import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
+import { GrilleCartes } from '@/components/sections/Grilles'
 import { NoteGoogle } from '@/components/sections/NoteGoogle'
 import { ProchainCreneau } from '@/components/sections/ProchainCreneau'
+import { Consultations } from '@/components/sections/Consultations'
+import { CTA } from '@/components/sections/CTA'
+import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
+import { villesARA, villeInsights } from '@/data/villes'
+import { estIndexable } from '@/data/indexation'
+import { services } from '@/data/services'
+import { secteurs } from '@/data/secteurs'
 
-// Page « consultant SEO Lyon » validée par l'opérateur le 25/10/2026 (étude du 25/10).
-// Demande : « consultant seo lyon » 1 300 recherches/mois, concurrence faible (Keyword Planner,
-// France, 25/10). Intention : une PERSONNE indépendante, pas une agence.
-// Ne cannibalise pas : /services/seo (le service, ses formules), /consultant-digital-lyon
-// (généraliste : site, pub, SEO), /referencement-ia (être cité par les IA).
-// Prix : /services/seo et 00-brief/offering.md (audit SEO à partir de 500 €, accompagnement
-// à partir de 450 €/mois, engagement 3 mois). Aucun chiffre client nommé (décision du 20/08).
+// Fusion Lyon du 07/12/2026 (décision de Moshé, rapport ads-os 06-reports/2026-12-02-search-console-cannibalisation.md).
+// /lyon est la page que Google montre sur « consultant seo lyon » (17e place) : elle devient LA page
+// « Consultant SEO à Lyon ». Elle reprend le portrait, le créneau, la note Google, les prix et la FAQ de
+// l'ancienne page SEO (301 vers ici) et garde ses liens vers services, secteurs et villes.
+// Route statique : elle prend le pas sur app/(fr)/[ville]/page.tsx, qui sert les autres villes.
+// Prix : le bloc « Trois consultations » (150, 450, 790 €) vient de data/consultations.ts, source unique ;
+// 500 € l'audit et 450 €/mois restent ceux de /services/seo. Aucun chiffre client, « depuis 2017 » parle de la personne.
+// Le localBusiness est déjà posé par le layout racine : pas de doublon ici.
 
-const PATH = '/consultant-seo-lyon'
-const TITLE = 'Consultant SEO à Lyon, indépendant | 123 Digital'
+const PATH = '/lyon'
+const TITLE = 'Consultant SEO à Lyon : référencement, Google Ads | 123 Digital'
 const DESCRIPTION =
   'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Appel de 15 min offert.'
 
@@ -50,13 +57,33 @@ const faqs = [
     q: 'Le référencement sur Google suffit-il, maintenant que les gens demandent à ChatGPT ?',
     a: 'C’est la base : ChatGPT et les réponses IA de Google cherchent sur le web avant de répondre, et un site absent de Google a peu de chances d’être cité. Le travail pour être cité dans ChatGPT, Gemini et les réponses IA de Google s’ajoute ensuite, il est détaillé sur la page référencement IA.',
   },
+  {
+    q: 'Intervenez-vous uniquement à Lyon ?',
+    a: 'Je suis basé à Lyon et j’accompagne d’abord les entreprises de la Métropole et de la région Auvergne-Rhône-Alpes. Je travaille à distance, donc aussi dans toute la France.',
+  },
+  {
+    q: 'Quels secteurs accompagnez-vous à Lyon ?',
+    a: 'Restaurants, artisans du bâtiment, commerces de proximité, cabinets médicaux et juridiques, agences immobilières, garages, salons de beauté, experts-comptables, transport. Chaque secteur a ses requêtes et ses concurrents : la liste des pages est plus bas.',
+  },
 ]
 
 const h2Style = { fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em' }
 const pClass = 'text-base leading-relaxed mb-4'
 const pStyle = { color: 'var(--ink-2)' }
+const etiquette = {
+  fontSize: '0.65rem',
+  letterSpacing: '0.14em',
+  textTransform: 'uppercase' as const,
+  color: 'var(--ink-2)',
+  fontWeight: 700,
+  marginBottom: '1.5rem',
+}
+const sectionLigne = { padding: 'clamp(2rem, 5vw, 3.5rem) 1.5rem clamp(2.25rem, 6vw, 4rem)', borderTop: '1px solid var(--line)' }
 
-export default function ConsultantSeoLyonPage() {
+export default function LyonPage() {
+  const insight = villeInsights.lyon
+  const voisines = villesARA.filter((v) => v.slug !== 'lyon' && estIndexable(`/${v.slug}`))
+
   const jsonLd = [
     {
       ...serviceSchema({
@@ -126,9 +153,8 @@ export default function ConsultantSeoLyonPage() {
             les résultats. Vous parlez à la personne qui fait le travail, du premier appel au rapport mensuel.
           </p>
           <p className={pClass} style={pStyle}>
-            Cette page parle uniquement du référencement. Pour un site neuf, de la publicité ou un accompagnement
-            plus large, voir ma page{' '}
-            <Link href="/consultant-digital-lyon" className="underline">consultant digital à Lyon</Link>.
+            Cette page parle du référencement. Pour une stratégie plus large, un site neuf ou de la publicité, voir ma page{' '}
+            <Link href="/consultant-digital-lyon" className="underline">consultant marketing digital à Lyon</Link>.
           </p>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
@@ -141,6 +167,12 @@ export default function ConsultantSeoLyonPage() {
             donc par la liste des requêtes réellement tapées sur votre métier, quartier par quartier, et par celles
             qui vous apportent déjà des affichages dans Search Console.
           </p>
+          {insight && (
+            <>
+              <p className={pClass} style={pStyle}>{insight.marche}</p>
+              <p className={pClass} style={pStyle}>{insight.angle}</p>
+            </>
+          )}
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
             Ce que je travaille, dans l’ordre
@@ -214,25 +246,72 @@ export default function ConsultantSeoLyonPage() {
         </div>
       </section>
 
+      {/* Services : reprise de l'ancienne page /lyon. Les pages Lyon × service sont en noindex ou redirigées,
+          les cartes mènent aux pages service générales. */}
+      <section className="bg-background" style={sectionLigne}>
+        <div className="mx-auto max-w-5xl">
+          <div style={etiquette}>Services disponibles à Lyon</div>
+          <h2
+            className="font-display font-extrabold mb-5 sm:mb-10"
+            style={{ fontSize: 'clamp(1.8rem, 3vw, 2.6rem)', color: 'var(--ink)', lineHeight: 1.1 }}
+          >
+            Ce que je fais pour votre<br />entreprise à Lyon
+          </h2>
+          <GrilleCartes
+            items={services.map((service) => ({
+              href: `/services/${service.id}`,
+              titre: `${service.title} à Lyon`,
+              texte: service.description,
+            }))}
+          />
+        </div>
+      </section>
+
       <Consultations niveau="h2" />
 
-      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 8rem' }}>
+      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)', padding: '0 1.5rem 4rem', borderTop: '1px solid var(--line)' }}>
         <div className="mx-auto max-w-3xl">
-          <h2 className="font-display font-extrabold mb-10" style={h2Style}>
+          <h2 className="font-display font-extrabold pt-12 mb-10" style={h2Style}>
             Questions fréquentes
           </h2>
-          <div className="flex flex-col gap-4">
-            {faqs.map(({ q, a }) => (
-              <div
-                key={q}
-                className="rounded p-6"
-                style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }}
-              >
-                <h3 className="font-display font-extrabold text-base mb-3" style={{ color: 'var(--ink)', letterSpacing: '-0.01em' }}>{q}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>{a}</p>
-              </div>
+          {/* Accordéon natif : le schéma FAQPage de la page reste la liste complète ci-dessus. */}
+          <FaqListe items={faqs.map(({ q, a }) => ({ question: q, answer: a }))} />
+        </div>
+      </section>
+
+      <section className="bg-background" style={{ padding: '3rem 1.5rem 4rem', borderTop: '1px solid var(--line)' }}>
+        <div className="mx-auto max-w-5xl">
+          <p style={{ ...etiquette, fontSize: '0.7rem', letterSpacing: '0.1em', color: 'var(--ink-3)', marginBottom: '1rem' }}>
+            Secteurs accompagnés à Lyon
+          </p>
+          <p style={{ fontSize: '0.8rem', color: 'var(--ink-2)' }}>
+            {secteurs.map((s, i) => (
+              <span key={s.slug}>
+                <Link href={`/secteurs/${s.slug}`} className="hover:text-[var(--brand)] transition-colors" style={{ color: 'var(--ink-2)' }}>
+                  {s.nom}
+                </Link>
+                {i < secteurs.length - 1 && ' · '}
+              </span>
             ))}
-          </div>
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-background" style={{ padding: '3rem 1.5rem', borderTop: '1px solid var(--line)' }}>
+        <div className="mx-auto max-w-5xl">
+          <p style={{ ...etiquette, fontSize: '0.7rem', letterSpacing: '0.1em', color: 'var(--ink-3)', marginBottom: '1rem' }}>
+            Autres villes de la région
+          </p>
+          <p style={{ fontSize: '0.8rem', color: 'var(--ink-2)' }}>
+            {voisines.slice(0, 8).map((v, i, liste) => (
+              <span key={v.slug}>
+                <Link href={`/${v.slug}`} className="hover:text-[var(--brand)] transition-colors" style={{ color: 'var(--ink-2)' }}>
+                  {v.nom}
+                </Link>
+                {i < liste.length - 1 && ' · '}
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 

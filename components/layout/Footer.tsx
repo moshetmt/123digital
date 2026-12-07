@@ -77,7 +77,7 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
     { label: 'Consultation',      href: '/consultation' },
     { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
     { label: 'Consultant digital à Lyon', href: '/consultant-digital-lyon' },
-    { label: 'Consultant SEO à Lyon', href: '/consultant-seo-lyon' },
+    { label: 'Consultant SEO à Lyon', href: '/lyon' },
     { label: 'Référencement IA', href: '/referencement-ia' },
     { label: 'Consultant IA à Lyon', href: '/consultant-ia-lyon' },
     { label: 'Consultant SEO Bourg-en-Bresse', href: '/consultant-seo-bourg-en-bresse' },

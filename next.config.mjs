@@ -37,6 +37,11 @@ const nextConfig = {
         ['/bourg-en-bresse/community-management', '/services/community-management'],
         ['/oyonnax/community-management', '/services/community-management'],
         ['/oyonnax/publicite-en-ligne', '/services/publicite-en-ligne'],
+        // 07/12/2026, fusion Lyon (rapport ads-os 06-reports/2026-12-02-search-console-cannibalisation.md) :
+        // /lyon porte « Consultant SEO à Lyon », l'ancienne page SEO y redirige.
+        ['/consultant-seo-lyon', '/lyon'],
+        // Le branding passe au second plan (cap du 01/12) : la page Lyon x branding rejoint la page service.
+        ['/lyon/branding', '/services/branding'],
       ].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
     ];
   },

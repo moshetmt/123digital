@@ -90,7 +90,7 @@ export function CvPage({ locale }: { locale: CvLocale }) {
   )
 
   return (
-    <div style={{ backgroundColor: C.fond, color: C.texte, minHeight: '100vh' }}>
+    <div style={{ backgroundColor: C.fond, color: C.texte, minHeight: '100vh', overflowX: 'clip' }}>
       {/* Sous-ensemble de Noto Color Emoji (7 emoji, quelques Ko) pour les drapeaux sur Windows. */}
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&text=%F0%9F%92%BB%F0%9F%94%8E%F0%9F%93%88%F0%9F%A4%96%F0%9F%87%AB%F0%9F%87%B7%F0%9F%87%AC%F0%9F%87%A7%F0%9F%87%AE%F0%9F%87%B1&display=swap" precedence="default" />
       <div

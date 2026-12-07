@@ -10,7 +10,7 @@ export function CvApplis({ locale }: { locale: CvLocale }) {
   return (
     <div className="flex flex-col" style={{ gap: '2.5rem' }}>
       {applis.map((a) => (
-        <article key={a.id}>
+        <article key={a.id} className="min-w-0">
           <h3 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#F2F7F4', lineHeight: 1.25 }}>{a.nom}</h3>
           <p style={{ fontSize: '0.92rem', lineHeight: 1.6, color: '#C9D6CE', margin: '0.45rem 0 1rem' }}>{a.texte[locale]}</p>
           {a.captures && (

@@ -12,7 +12,7 @@ export function CvRangee({ label, children }: { label: string; children: ReactNo
       role="region"
       aria-label={label}
       tabIndex={0}
-      className="relative -mx-4 flex min-w-0 max-w-[calc(100%+2rem)]snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
+      className="relative -mx-4 flex min-w-0 max-w-[calc(100%+2rem)] snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-px-4 px-4 pb-2 [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6FB791] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden"
       style={{ gap: '0.75rem' }}
     >
       {children}

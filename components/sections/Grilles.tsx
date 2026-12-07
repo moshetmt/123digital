@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Clock, type LucideIcon } from 'lucide-react'
+import type { CSSProperties } from 'react'
 
 // ── Grilles de contenu ────────────────────────────────────────────────────────
 // Le vocabulaire visuel de l'accueil, disponible pour les pages internes.
@@ -31,14 +32,14 @@ function CarteCompacte({ carte, accent, Icone }: { carte: Carte; accent?: string
       style={{
         backgroundColor: 'var(--surface)',
         borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)',
-        padding: 'clamp(0.85rem, 3vw, 1.4rem)',
-      }}
+        padding: 'var(--ecart)', '--ecart': 'clamp(0.85rem, 3vw, 1.4rem)',
+      } as CSSProperties}
     >
       {Icone && (
-        // Tuile carree a angles de 4 px (jamais un cercle) : le picto fait ~55 % de la tuile, rien n'est rogne.
+        // Tuile carree aux coins emboites (rayon de la carte moins le padding, plancher a la moitie) : le picto fait ~55 % de la tuile, rien n'est rogne.
         <div
           aria-hidden
-          className="rounded flex items-center justify-center"
+          className="rounded-emboite flex items-center justify-center"
           style={{ width: 40, height: 40, backgroundColor: 'var(--brand-tint)', color: 'var(--brand-strong)', marginBottom: '0.7rem' }}
         >
           <Icone size={22} strokeWidth={1.9} />

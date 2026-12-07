@@ -18,6 +18,14 @@ test('/consultant-seo-lyon redirige en 301 vers /lyon', () => {
   assert.equal(r.statusCode, 301)
 })
 
+test('/lyon/branding redirige en 301 vers /services/branding', () => {
+  const r = cible('/lyon/branding')
+  assert.ok(r, 'redirection absente')
+  assert.equal(r.destination, '/services/branding')
+  assert.equal(r.statusCode, 301)
+  assert.equal(estIndexable('/lyon/branding'), false)
+})
+
 test('/lyon reste indexable, les pages redirigées ne le sont plus', () => {
   assert.equal(estIndexable('/lyon'), true)
   assert.equal(estIndexable('/consultant-seo-lyon'), false)

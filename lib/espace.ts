@@ -9,9 +9,16 @@ export const ENDPOINT_ESPACE =
   'https://script.google.com/macros/s/AKfycbyUBrrgAa8MVwXI3dWMF8oqWX41crWO2bmE8VsUWXprnI95LejZpnbZZfsD4u7kJyc/exec'
 
 /* Clé = 48 caractères hexadécimaux (secrets.token_hex(24)). « demo » sert aux captures, avec
-   des données fictives, et n'existe pas en production. */
+   des données fictives, et n'existe pas en production (Vercel comme Cloudflare). Ouverte si :
+   ESPACE_DEMO=1 (explicite, pour une préversion Cloudflare ou un `next start` de capture),
+   ou `next dev` (NODE_ENV différent de production), ou une préversion Vercel (VERCEL_ENV défini
+   et différent de production). Sur Cloudflare, ESPACE_DEMO n'est jamais posé en production. */
 export const FORMAT_CLE = /^[0-9a-f]{48}$/
-export const estDemo = (cle: string) => cle === 'demo' && process.env.VERCEL_ENV !== 'production'
+export const estDemo = (cle: string, env: Record<string, string | undefined> = process.env) =>
+  cle === 'demo' &&
+  (env.ESPACE_DEMO === '1' ||
+    env.NODE_ENV !== 'production' ||
+    (env.VERCEL_ENV !== undefined && env.VERCEL_ENV !== 'production'))
 
 /* image : vignette de l'option ; vues : images de la question (portées par la première option) ;
    libre : option « Autre réponse », Moshé écrit sa réponse (17/11). Chemins relatifs à /espace/etudes/ ou adresses https. */

@@ -63,6 +63,15 @@ const nextConfig = {
         has: [{ type: 'host', value: '.*\\.workers\\.dev' }],
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
+      // Pages HTML : OpenNext Cloudflare sert les pages prérendues avec s-maxage=31536000 ; on rétablit le
+      // comportement Vercel (revalider à chaque requête). Hors /_next/, /api/, fichiers à extension, /espace/
+      // (règle ci-dessous) et réponses Markdown (leur route fixe son propre cache). Les en-têtes de ce fichier
+      // l'emportent sur ceux de l'intercepteur de cache d'OpenNext (routingHandler, applyResponseHeaders).
+      {
+        source: '/((?!_next/|api/|espace/|.*\\.[a-zA-Z0-9]+$).*)',
+        missing: [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+      },
       {
         source: '/espace/:path*',
         headers: [

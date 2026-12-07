@@ -83,7 +83,7 @@ export default function ConsultantDigitalLyonPage() {
 
       <PageBanner
         icone="map-pin"
-        title="Consultant digital à Lyon"
+        title="Consultant marketing digital à Lyon"
         highlight="à Lyon"
         sub="Vous dirigez une PME ou une TPE à Lyon et vous voulez attirer plus de clients en ligne ? Site web, SEO, publicité, branding et automatisation, sous un seul expert."
         actions={

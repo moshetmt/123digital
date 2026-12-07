@@ -36,13 +36,13 @@ function CarteCompacte({ carte, accent, Icone }: { carte: Carte; accent?: string
       } as CSSProperties}
     >
       {Icone && (
-        // Tuile carree aux coins emboites (rayon de la carte moins le padding, plancher a la moitie) : le picto fait ~55 % de la tuile, rien n'est rogne.
+        // Tuile carree aux coins emboites (rayon de la carte moins le padding, plancher a la moitie) : le picto fait ~55 % de la tuile (52 px : a 40 px le coin emboite deviendrait un cercle), rien n'est rogne.
         <div
           aria-hidden
           className="rounded-emboite flex items-center justify-center"
-          style={{ width: 40, height: 40, backgroundColor: 'var(--brand-tint)', color: 'var(--brand-strong)', marginBottom: '0.7rem' }}
+          style={{ width: 52, height: 52, backgroundColor: 'var(--brand-tint)', color: 'var(--brand-strong)', marginBottom: '0.7rem' }}
         >
-          <Icone size={22} strokeWidth={1.9} />
+          <Icone size={28} strokeWidth={1.9} />
         </div>
       )}
       {accent && (

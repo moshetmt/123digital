@@ -25,8 +25,6 @@ const serviceContent: Record<
     tagline: (ville: string) => string
     intro: (ville: string) => string
     promise: string
-    stat: string
-    statLabel: string
     steps: Array<{ num: string; title: string; desc: string }>
     faqs: Array<{ q: (ville: string) => string; a: (ville: string) => string }>
   }
@@ -36,8 +34,6 @@ const serviceContent: Record<
     intro: (v) =>
       `Les PME de ${v} ont besoin d'un site rapide, bien référencé et pensé pour transformer les visiteurs en appels et en devis. Je conçois des sites web sur mesure pour les entreprises de ${v} : du design à la mise en ligne en moins de 4 semaines.`,
     promise: 'Livré en moins de 4 semaines',
-    stat: '3×',
-    statLabel: 'plus de contacts générés en moyenne',
     steps: [
       { num: '01', title: 'Cadrage & stratégie', desc: 'Analyse de vos objectifs, de votre concurrence locale et de vos clients cibles à ${v}.' },
       { num: '02', title: 'Design & maquettes', desc: 'Maquettes sur mesure, alignées sur votre image de marque et optimisées pour la conversion.' },
@@ -67,8 +63,6 @@ const serviceContent: Record<
     intro: (v) =>
       `Le premier résultat Google capte 32% des clics. J'aide les PME de ${v} à se positionner durablement sur les requêtes de leurs clients, sans dépendre de la publicité. SEO technique, contenu local et netlinking adaptés au marché de ${v}.`,
     promise: 'Résultats visibles en 3 à 6 mois',
-    stat: '+150%',
-    statLabel: 'trafic organique moyen après 6 mois',
     steps: [
       { num: '01', title: 'Audit SEO complet', desc: 'Analyse technique, contenu et profil de liens. Identification des freins et opportunités locales.' },
       { num: '02', title: 'Stratégie de mots-clés', desc: 'Sélection des requêtes à fort potentiel pour votre secteur et votre zone géographique.' },
@@ -98,8 +92,6 @@ const serviceContent: Record<
     intro: (v) =>
       `La publicité en ligne bien gérée est le moyen le plus rapide d'obtenir des clients qualifiés à ${v}. Je conçois et pilote vos campagnes Google Ads et Meta Ads pour maximiser votre retour sur investissement, pas juste des clics.`,
     promise: 'Premiers résultats en moins de 2 semaines',
-    stat: '3,5×',
-    statLabel: 'ROAS moyen sur les campagnes gérées',
     steps: [
       { num: '01', title: 'Audit & stratégie', desc: 'Analyse de votre marché local, de la concurrence et définition des objectifs de campagne.' },
       { num: '02', title: 'Création des campagnes', desc: 'Paramétrage des comptes, rédaction des annonces, définition des audiences et des budgets.' },
@@ -129,8 +121,6 @@ const serviceContent: Record<
     intro: (v) =>
       `À ${v}, se différencier de la concurrence est essentiel. Le branding, c'est bien plus qu'un logo. C'est l'ensemble de l'image que vous projetez : visuelle, textuelle, émotionnelle. Je crée des identités cohérentes et mémorables pour les entreprises de ${v} qui veulent marquer les esprits.`,
     promise: 'Identité complète livrée en 3 semaines',
-    stat: '89%',
-    statLabel: 'des clients perçoivent plus de valeur après un rebranding',
     steps: [
       { num: '01', title: 'Stratégie de marque', desc: 'Positionnement, valeurs, ton de voix et différenciation par rapport à la concurrence locale.' },
       { num: '02', title: 'Identité visuelle', desc: 'Logo, palette de couleurs, typographies et système graphique cohérent.' },
@@ -160,8 +150,6 @@ const serviceContent: Record<
     intro: (v) =>
       `Les habitants de ${v} sont sur Instagram, Facebook et LinkedIn chaque jour. Je gère vos réseaux sociaux avec une stratégie de contenu locale, des publications régulières et une vraie voix de marque, pour que votre entreprise de ${v} reste dans les esprits.`,
     promise: 'Stratégie + contenu pris en charge',
-    stat: '×4',
-    statLabel: 'engagement moyen vs comptes non gérés',
     steps: [
       { num: '01', title: 'Audit & stratégie', desc: 'Analyse de vos comptes actuels, de vos concurrents locaux et définition des objectifs.' },
       { num: '02', title: 'Ligne éditoriale', desc: 'Ton de voix, thèmes de contenu, formats et calendrier éditorial mensuel.' },
@@ -191,8 +179,6 @@ const serviceContent: Record<
     intro: (v) =>
       `Les entrepreneurs de ${v} perdent en moyenne 10 à 15 heures par semaine en tâches marketing répétitives. Je mets en place des systèmes d'automatisation (emails, CRM, rappels, nurturing) pour que votre entreprise de ${v} continue à générer des leads et à fidéliser ses clients, même quand vous ne travaillez pas.`,
     promise: 'Système opérationnel en 3 semaines',
-    stat: '10h',
-    statLabel: 'gagnées par semaine en moyenne',
     steps: [
       { num: '01', title: 'Audit des processus', desc: 'Cartographie de vos flux actuels : génération de leads, qualification, onboarding, fidélisation.' },
       { num: '02', title: 'Architecture du système', desc: 'Sélection des outils adaptés à votre budget et connexion de vos plateformes existantes.' },
@@ -349,21 +335,17 @@ export default async function VilleServicePage({ params }: PageProps) {
           </>
         }
       >
-        {/* Angle local et chiffre cle : ce sont eux qui distinguent cette page
+        {/* Angle local et promesse : ce sont eux qui distinguent cette page
             des 143 autres croisements ville x service aux yeux de Google. */}
         {insight && (
           <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', color: 'var(--ink-2)' }}>
             {insight.angle}
           </p>
         )}
-        <div className="flex flex-wrap items-baseline gap-2" style={{ marginTop: '1.1rem' }}>
-          <span style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--brand)' }}>
-            {content.stat}
-          </span>
-          <span style={{ fontSize: '0.85rem', color: 'var(--ink-2)' }}>
-            {content.statLabel} · {content.promise}
-          </span>
-        </div>
+        {/* Chiffres sans source retirés le 07/12 (oui de Moshé, charte : chiffre sourcé ou pas de chiffre). */}
+        <p style={{ marginTop: '1.1rem', fontSize: '0.85rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+          {content.promise}
+        </p>
       </PageBanner>
 
       {/* Méthode / Étapes */}

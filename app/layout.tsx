@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: '123 Digital Lyon · Expert en Croissance Digitale pour PME',
+    default: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     // 🔴 PAS DE SUFFIXE ICI. Mesure du 19/08 sur les 212 pages fabriquees :
     // 199 portaient « 123 Digital » DEUX fois et 204 depassaient 60 caracteres
     // (mediane 76, maximum 125), parce que chaque page finit deja par

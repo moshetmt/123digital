@@ -61,7 +61,7 @@ const serviceContent: Record<
   seo: {
     tagline: (v) => `Soyez en première page de Google pour vos clients à ${v}.`,
     intro: (v) =>
-      `Le premier résultat Google capte 32% des clics. J'aide les PME de ${v} à se positionner durablement sur les requêtes de leurs clients, sans dépendre de la publicité. SEO technique, contenu local et netlinking adaptés au marché de ${v}.`,
+      `J'aide les PME de ${v} à se positionner durablement sur les requêtes de leurs clients, sans dépendre de la publicité. SEO technique, contenu local et netlinking adaptés au marché de ${v}.`,
     promise: 'Résultats visibles en 3 à 6 mois',
     steps: [
       { num: '01', title: 'Audit SEO complet', desc: 'Analyse technique, contenu et profil de liens. Identification des freins et opportunités locales.' },
@@ -175,9 +175,9 @@ const serviceContent: Record<
     ],
   },
   'automatisation-marketing': {
-    tagline: (v) => `Automatisez votre marketing et gagnez 10h par semaine à ${v}.`,
+    tagline: (v) => `Automatisez votre marketing et gagnez du temps à ${v}.`,
     intro: (v) =>
-      `Les entrepreneurs de ${v} perdent en moyenne 10 à 15 heures par semaine en tâches marketing répétitives. Je mets en place des systèmes d'automatisation (emails, CRM, rappels, nurturing) pour que votre entreprise de ${v} continue à générer des leads et à fidéliser ses clients, même quand vous ne travaillez pas.`,
+      `Les tâches marketing répétitives prennent du temps aux entrepreneurs de ${v}. Je mets en place des systèmes d'automatisation (emails, CRM, rappels, nurturing) pour que votre entreprise de ${v} continue à générer des leads et à fidéliser ses clients, même quand vous ne travaillez pas.`,
     promise: 'Système opérationnel en 3 semaines',
     steps: [
       { num: '01', title: 'Audit des processus', desc: 'Cartographie de vos flux actuels : génération de leads, qualification, onboarding, fidélisation.' },
@@ -199,7 +199,7 @@ const serviceContent: Record<
       {
         q: (v) => `Quel ROI peut-on attendre de l'automatisation marketing à ${v} ?`,
         a: (v) =>
-          `Les résultats les plus fréquents pour les entreprises de ${v} : -70% de no-shows grâce aux rappels automatiques, +30% de taux de réachat grâce aux emails de fidélisation, et 10h/semaine récupérées sur les tâches manuelles. L'investissement est généralement rentabilisé en 2 à 3 mois.`,
+          `Pour les entreprises de ${v}, les gains se mesurent sur trois points : moins de rendez-vous manqués grâce aux rappels automatiques, plus de clients qui reviennent grâce aux emails de fidélisation, et moins de temps passé sur les tâches manuelles. On fixe ensemble les chiffres de départ pour mesurer le gain réel.`,
       },
     ],
   },

@@ -140,7 +140,7 @@ export type Donnees = {
 }
 
 /* Actions permises depuis le téléphone. export et import restent réservés au PC (autre clé). */
-export const ACTIONS = ['donnees', 'repondre', 'idee', 'opp_ajout', 'opp_statut', 'nuit_ajout', 'chantier', 'message', 'journal'] as const
+export const ACTIONS = ['donnees', 'repondre', 'idee', 'opp_ajout', 'opp_statut', 'nuit_ajout', 'chantier', 'message', 'journal', 'abonnement', 'desabonnement'] as const
 
 const opt = (lettre: string, texte: string, recommande = false): Option => ({ lettre, texte, recommande })
 

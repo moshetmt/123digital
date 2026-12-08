@@ -138,3 +138,14 @@ export function nomCourt(cle: string): string {
   }
   return (h >>> 0).toString(36)
 }
+
+/* Image d'une question : « chemin (Légende) » dans la ligne Images du dépôt. Sans légende écrite, on la déduit du
+   nom du fichier (avant, apres, before, after), sinon on numérote : Moshé doit toujours savoir laquelle est laquelle. */
+export function vueLegendee(v: string, rang: number, total: number): { chemin: string; legende: string } {
+  const m = v.match(/^(.*\S)\s*\(([^()]+)\)$/)
+  if (m) return { chemin: m[1], legende: m[2].trim() }
+  const nom = (v.split('/').pop() || '').toLowerCase()
+  if (/(^|[^a-z])(avant|before)([^a-z]|$)/.test(nom)) return { chemin: v, legende: 'Avant' }
+  if (/(^|[^a-z])(apres|après|after)([^a-z]|$)/.test(nom)) return { chemin: v, legende: 'Après' }
+  return { chemin: v, legende: total > 1 ? `Image ${rang + 1} sur ${total}` : '' }
+}

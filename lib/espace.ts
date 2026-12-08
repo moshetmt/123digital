@@ -280,7 +280,7 @@ export const DEMO: Donnees = {
   ok: true,
   maj: '2026-01-02T07:12',
   decisions: [
-    { id: 'd1', gravite: 'grave', question: 'Mettre en ligne la nouvelle page de prise de rendez-vous ?', options: [{ ...opt('A', 'Oui, cette semaine', true), vues: ['123digital-audit-2012/accueil-mobile.jpg', '123digital-audit-2012/lyon-mobile.jpg'] }, opt('B', 'Attendre le bilan du mois')], source: 'rapport d’exemple', reponse: '', reponduLe: '' },
+    { id: 'd1', gravite: 'grave', question: 'Mettre en ligne la nouvelle page de prise de rendez-vous ?', options: [{ ...opt('A', 'Oui, cette semaine', true), vues: ['123digital-audit-2012/accueil-mobile.jpg (Avant)', '123digital-audit-2012/lyon-mobile.jpg (Après)'] }, opt('B', 'Attendre le bilan du mois')], source: 'rapport d’exemple', reponse: '', reponduLe: '' },
     { id: 'd2', gravite: 'utile', question: 'Passer le bilan du lundi à 8 h au lieu de 7 h ?', options: [opt('A', 'Oui', true), opt('B', 'Non, garder 7 h')], source: 'bras droit', reponse: '', reponduLe: '' },
     { id: 'd4', gravite: 'grave', question: 'Faire la mise à jour technique du site ?', options: [opt('A', 'Oui, sur préversion', true), opt('B', 'Attendre'), { lettre: 'C', texte: 'Autre réponse', recommande: false, libre: true }], source: 'veille/exemple-1.md', reponse: '', reponduLe: '' },
     { id: 'd5', gravite: 'utile', question: 'Suivre les nouveaux outils vidéo chaque semaine ?', options: [opt('A', 'Oui', true), opt('B', 'Non')], source: 'veille/exemple-2.md', reponse: '', reponduLe: '' },

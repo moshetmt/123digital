@@ -1,5 +1,6 @@
 'use client'
 
+import { vueLegendee } from '@/lib/espace-logique'
 import { useState } from 'react'
 import { Bookmark, CircleAlert, Clock, ExternalLink, Hammer, Lightbulb, Trash2 } from 'lucide-react'
 import type { Chantier, Decision, Idee } from '@/lib/espace'
@@ -29,12 +30,16 @@ export function CarteDecision({ dec, onRepondre, onLibre, marque }: { dec: Decis
       <h2 className="text-[20px] font-bold leading-snug">{dec.question}</h2>
       {vues.length > 0 && (
         <div className="-mx-5 mt-4 flex snap-x gap-3 overflow-x-auto px-5 pb-1">
-          {vues.map((v) => (
-            <a key={v} href={srcImage(v)} target="_blank" rel="noreferrer" className="shrink-0 snap-start">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={srcImage(v)} alt="" loading="lazy" className="h-[300px] w-auto rounded-[12px] border border-black/10 object-contain" />
-            </a>
-          ))}
+          {vues.map((brut, i) => {
+            const v = vueLegendee(brut, i, vues.length)
+            return (
+              <a key={brut} href={srcImage(v.chemin)} target="_blank" rel="noreferrer" className="shrink-0 snap-start">
+                {v.legende && <span className="mb-1.5 block text-[14px] font-bold uppercase tracking-wide" style={{ color: 'var(--ink-2)' }}>{v.legende}</span>}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={srcImage(v.chemin)} alt={v.legende} loading="lazy" className="h-[300px] w-auto rounded-[12px] border border-black/10 object-contain" />
+              </a>
+            )
+          })}
         </div>
       )}
       <div className="mt-4 flex flex-col gap-2">

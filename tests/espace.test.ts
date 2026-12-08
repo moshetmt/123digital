@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { DEMO, journalDemo, lireEtude } from '../lib/espace.ts'
 import type { Donnees } from '../lib/espace.ts'
 import {
-  ajouterALaFile, changements, compterRetards, empreinteDe, jourParis, lireEcheance, nomCourt, peutEtreMiseEnFile, resumeFile, retirerDeLaFile, trierParEcheance,
+  ajouterALaFile, changements, compterRetards, empreinteDe, jourParis, lireEcheance, nomCourt, peutEtreMiseEnFile, resumeFile, retirerDeLaFile, trierParEcheance, vueLegendee,
 } from '../lib/espace-logique.ts'
 
 // Données de démonstration de l'Espace : de quoi voir chaque onglet plein, long, avec image.
@@ -143,4 +143,11 @@ test('nom court : stable, différent d’une clé à l’autre, ne contient pas 
   assert.equal(nomCourt(k1), nomCourt(k1))
   assert.notEqual(nomCourt(k1), nomCourt(k2))
   assert.ok(nomCourt(k1).length < 10 && !nomCourt(k1).includes('aaaa'))
+})
+
+test('image d’une question : légende écrite, déduite du nom, sinon numérotée', () => {
+  assert.deepEqual(vueLegendee('etude/a.jpg (Avant)', 0, 2), { chemin: 'etude/a.jpg', legende: 'Avant' })
+  assert.deepEqual(vueLegendee('etude/accueil-apres.png', 1, 2), { chemin: 'etude/accueil-apres.png', legende: 'Après' })
+  assert.deepEqual(vueLegendee('etude/b.jpg', 1, 2), { chemin: 'etude/b.jpg', legende: 'Image 2 sur 2' })
+  assert.equal(vueLegendee('etude/seule.jpg', 0, 1).legende, '')
 })

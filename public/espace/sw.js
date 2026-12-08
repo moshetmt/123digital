@@ -8,9 +8,13 @@
    Clé d'Espace : la page contient la clé (elle est dans son adresse). Aucune adresse contenant la clé n'est écrite dans le
    cache : la page est rangée sous /espace/__page/<empreinte SHA-256 du chemin>. Une clé ne peut donc jamais recevoir la page
    d'une autre clé, et le nom des entrées ne la révèle pas. Le contenu de la page reste sur le téléphone, comme le cache
-   localStorage qui contient déjà les données. Changer VERSION vide tous les caches à l'activation. */
+   localStorage qui contient déjà les données. Changer VERSION vide tous les caches à l'activation.
 
-const VERSION = 'v1'
+   v2 (08/12/2026) : notifications push. Le push affiche toujours une notification (iOS retire la permission sinon). Le corps
+   vient du PC fixe ; la clé d'Espace n'y figure jamais. Au toucher, le chemin de l'Espace est relu dans IndexedDB
+   (« espace-notif », écrit par la page), jamais dans une adresse ni dans le cache. */
+
+const VERSION = 'v2'
 const CACHE_STATIQUE = `espace-statique-${VERSION}`
 const CACHE_PAGES = `espace-pages-${VERSION}`
 const PAGES_MAX = 4
@@ -123,4 +127,62 @@ self.addEventListener('message', (event) => {
       })(),
     )
   }
+})
+
+/* ---------------------------------------------------------------- notifications push */
+
+function lireChemin() {
+  return new Promise((resolve) => {
+    try {
+      const r = indexedDB.open('espace-notif', 1)
+      r.onupgradeneeded = () => r.result.createObjectStore('kv')
+      r.onerror = () => resolve(null)
+      r.onsuccess = () => {
+        const db = r.result
+        const q = db.transaction('kv', 'readonly').objectStore('kv').get('chemin')
+        q.onsuccess = () => { db.close(); resolve(typeof q.result === 'string' ? q.result : null) }
+        q.onerror = () => { db.close(); resolve(null) }
+      }
+    } catch {
+      resolve(null)
+    }
+  })
+}
+
+/* Même règle que urlClic (lib/espace-notif.ts) : seul un chemin /espace/<clé> est ouvert, toujours sur À décider. */
+const cibleClic = (chemin) =>
+  typeof chemin === 'string' && /^\/espace\/[A-Za-z0-9_-]+\/?(#.*)?$/.test(chemin) ? chemin.replace(/#.*$/, '').replace(/\/$/, '') + '#decider' : null
+
+self.addEventListener('push', (event) => {
+  let m = {}
+  try {
+    m = event.data ? event.data.json() : {}
+  } catch {}
+  const texte = (v, defaut, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : defaut)
+  event.waitUntil(
+    self.registration.showNotification(texte(m.titre, 'Espace 123digital', 60), {
+      body: texte(m.corps, 'Une question t’attend.', 140),
+      tag: texte(m.tag, 'espace', 80),
+      icon: '/espace/icone-192.png',
+      lang: 'fr',
+    }),
+  )
+})
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close()
+  event.waitUntil(
+    (async () => {
+      const url = cibleClic(await lireChemin())
+      if (!url) return
+      const fenetres = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      const ouverte = fenetres.find((c) => new URL(c.url).pathname.startsWith('/espace/'))
+      if (ouverte) {
+        await ouverte.focus().catch(() => {})
+        ouverte.postMessage({ type: 'aller', onglet: 'decider' })
+        return
+      }
+      await self.clients.openWindow(url)
+    })(),
+  )
 })

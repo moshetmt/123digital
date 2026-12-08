@@ -17,6 +17,7 @@ import { Chantiers, lignesChantiers } from './Chantiers'
 import { Etudes, etudesDe } from './Etudes'
 import { Journal, useJournal } from './Journal'
 import { Resultats } from './Recherche'
+import { Notifications } from './Notifications'
 import { useRoute } from './navigation'
 import type { Onglet } from './navigation'
 
@@ -296,6 +297,18 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [route.onglet])
+
+  /* Toucher d'une notification alors que l'Espace est déjà ouvert : le service worker demande l'onglet À décider. */
+  const { aller: allerRoute } = route
+  useEffect(() => {
+    const sw = navigator.serviceWorker
+    if (!sw) return
+    const ecoute = (e: MessageEvent) => {
+      if (e.data && e.data.type === 'aller') allerRoute('decider')
+    }
+    sw.addEventListener('message', ecoute)
+    return () => sw.removeEventListener('message', ecoute)
+  }, [allerRoute])
 
   /* Écriture optimiste immédiate : l'écran change tout de suite (appliquer), et revient (annuler) si l'envoi échoue. */
   const ecrire = async (corps: Record<string, unknown>, appliquer: (x: Donnees) => Donnees, annuler: (x: Donnees) => Donnees, merci: string) => {
@@ -658,6 +671,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
           <div key={cherche ? 'recherche' : route.onglet} className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
             {contenu}
           </div>
+          {!demo && !cherche && route.onglet === 'decider' && <Notifications cle={cle} />}
           {d?.maj && (
             <p className="mt-8 text-center text-[13px] lg:text-left" style={{ color: 'var(--ink-2)', opacity: 0.75 }}>
               Synchro du PC : {dateCourte(d.maj)}

@@ -5,6 +5,7 @@ import type { Donnees } from '../lib/espace.ts'
 import {
   ajouterALaFile, changements, compterRetards, empreinteDe, jourParis, lireEcheance, nomCourt, peutEtreMiseEnFile, resumeFile, retirerDeLaFile, trierParEcheance, vueLegendee,
 } from '../lib/espace-logique.ts'
+import { abonnementValide, cleVapidVersOctets, endpointAutorise, etatNotif, urlClic } from '../lib/espace-notif.ts'
 
 // Données de démonstration de l'Espace : de quoi voir chaque onglet plein, long, avec image.
 
@@ -150,4 +151,59 @@ test('image d’une question : légende écrite, déduite du nom, sinon numérot
   assert.deepEqual(vueLegendee('etude/accueil-apres.png', 1, 2), { chemin: 'etude/accueil-apres.png', legende: 'Après' })
   assert.deepEqual(vueLegendee('etude/b.jpg', 1, 2), { chemin: 'etude/b.jpg', legende: 'Image 2 sur 2' })
   assert.equal(vueLegendee('etude/seule.jpg', 0, 1).legende, '')
+})
+
+// Notification iPhone (08/12/2026) : logique pure de l'abonnement Web Push.
+
+
+const abo = { endpoint: 'https://web.push.apple.com/QGx9abc', keys: { p256dh: 'BPAAAA-_', auth: 'zzzz-_' } }
+
+test('notif : seuls les services de push connus sont acceptés', () => {
+  assert.equal(endpointAutorise('https://web.push.apple.com/abc'), true)
+  assert.equal(endpointAutorise('https://fcm.googleapis.com/fcm/send/abc'), true)
+  assert.equal(endpointAutorise('https://updates.push.services.mozilla.com/wpush/v2/abc'), true)
+  assert.equal(endpointAutorise('https://db5.notify.windows.com/?token=abc'), true)
+  assert.equal(endpointAutorise('http://web.push.apple.com/abc'), false, 'http refusé')
+  assert.equal(endpointAutorise('https://evil.example.com/abc'), false)
+  assert.equal(endpointAutorise('https://web.push.apple.com.evil.com/abc'), false, 'suffixe piégé')
+  assert.equal(endpointAutorise('https://evilpush.apple.com.example/x'), false)
+  assert.equal(endpointAutorise('https://localhost/x'), false)
+  assert.equal(endpointAutorise('pas une adresse'), false)
+})
+
+test('notif : abonnement valide = adresse autorisée et deux clés base64url', () => {
+  assert.equal(abonnementValide(abo), true)
+  assert.equal(abonnementValide({ ...abo, keys: { p256dh: 'x y', auth: 'ok' } }), false)
+  assert.equal(abonnementValide({ ...abo, keys: { p256dh: 'ok' } }), false)
+  assert.equal(abonnementValide({ endpoint: 'https://evil.example.com/x', keys: abo.keys }), false)
+  assert.equal(abonnementValide(null), false)
+  assert.equal(abonnementValide({ endpoint: 'https://web.push.apple.com/' + 'a'.repeat(3000), keys: abo.keys }), false, 'adresse trop longue')
+})
+
+test('notif : la clé publique base64url devient 65 octets', () => {
+  const o = cleVapidVersOctets('BNgGLTYifwflBeXckz9Sh95yERIMtmHcGLkP3iKt2OVaxCM1TOzS5eXoY0ngB1x-_FQVZFb8YIp7L0MZH6QnEPg')
+  assert.equal(o.length, 65)
+  assert.equal(o[0], 4)
+})
+
+test('notif : ce que l’écran propose selon l’appareil', () => {
+  const base = { sw: true, push: true, notification: true, ios: false, standalone: false, permission: 'default' as const, abonne: false }
+  assert.equal(etatNotif({ ...base, ios: true, push: false, notification: false }), 'ajouter-ecran', 'iPhone dans Safari')
+  assert.equal(etatNotif({ ...base, ios: true, standalone: true }), 'a-activer')
+  assert.equal(etatNotif({ ...base, sw: false }), 'indisponible')
+  assert.equal(etatNotif({ ...base, permission: 'denied' }), 'refusee')
+  assert.equal(etatNotif({ ...base, permission: 'granted', abonne: true }), 'active')
+  assert.equal(etatNotif({ ...base, permission: 'granted', abonne: false }), 'a-activer')
+})
+
+test('notif : le clic ouvre l’Espace sur À décider, jamais ailleurs', () => {
+  const cle = 'a'.repeat(48)
+  assert.equal(urlClic(`/espace/${cle}`), `/espace/${cle}#decider`)
+  assert.equal(urlClic(`/espace/${cle}/`), `/espace/${cle}#decider`)
+  assert.equal(urlClic('/espace/demo'), '/espace/demo#decider')
+  assert.equal(urlClic('https://evil.example.com/espace/x'), null)
+  assert.equal(urlClic('//evil.example.com'), null)
+  assert.equal(urlClic('/admin'), null)
+  assert.equal(urlClic(`/espace/${cle}#journal`), `/espace/${cle}#decider`)
+  assert.equal(urlClic(undefined), null)
 })

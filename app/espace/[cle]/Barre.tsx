@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { BookOpen, ClipboardList, Hammer, Inbox, MessageCirclePlus, RefreshCw, Search, Undo2, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { touche } from './commun'
@@ -18,11 +18,13 @@ const DEF: { cle: Onglet; libelle: string; Icone: LucideIcon }[] = [
 
 export type Compteurs = Partial<Record<Onglet, { n: number; alerte?: boolean }>>
 
-export function BarreOnglets({ onglet, onChoisir, compteurs, demo }: { onglet: Onglet; onChoisir: (o: Onglet) => void; compteurs: Compteurs; demo: boolean }) {
+export function BarreOnglets({
+  onglet, onChoisir, compteurs, demo, onMessage, brouillon,
+}: { onglet: Onglet; onChoisir: (o: Onglet) => void; compteurs: Compteurs; demo: boolean; onMessage: () => void; brouillon: boolean }) {
   return (
     <nav
       aria-label="Rubriques de l’Espace"
-      className="fixed inset-x-0 bottom-0 z-40 bg-white lg:sticky lg:top-0 lg:z-auto lg:h-dvh lg:w-[232px] lg:border-r lg:py-6"
+      className="fixed inset-x-0 bottom-0 z-40 bg-white lg:sticky lg:top-0 lg:z-auto lg:flex lg:h-dvh lg:w-[232px] lg:flex-col lg:border-r lg:py-6"
       style={{ boxShadow: '0 -6px 24px oklch(0.30 0.06 155 / 10%)', paddingBottom: 'env(safe-area-inset-bottom)', borderColor: 'var(--g-200)' }}
     >
       <div className="hidden px-6 pb-8 lg:block">
@@ -66,40 +68,34 @@ export function BarreOnglets({ onglet, onChoisir, compteurs, demo }: { onglet: O
             </li>
           )
         })}
+        <li className="flex-1 lg:hidden">
+          <button
+            type="button"
+            onClick={onMessage}
+            aria-label={brouillon ? 'Dire un truc à Claude (un brouillon est gardé)' : 'Dire un truc à Claude'}
+            className={`${touche} relative flex min-h-[60px] w-full flex-col items-center justify-center gap-1 rounded-[20px] px-1 py-2`}
+            style={{ color: 'var(--ink)' }}
+          >
+            <span className="relative -my-[2px] flex h-[28px] w-[28px] items-center justify-center rounded-full" style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)' }}>
+              <MessageCirclePlus size={18} aria-hidden />
+              {brouillon && <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white" style={{ backgroundColor: '#9A5B00' }} aria-hidden />}
+            </span>
+            <span className="text-[13px] font-bold leading-none">Dire</span>
+          </button>
+        </li>
       </ul>
+      <div className="mt-auto hidden px-3 lg:block">
+        <button
+          type="button"
+          onClick={onMessage}
+          aria-label={brouillon ? 'Dire un truc à Claude (un brouillon est gardé)' : 'Dire un truc à Claude'}
+          className="btn-plein btn-sans-fleche relative !w-full !whitespace-normal justify-center !text-[1rem] min-h-[52px] gap-2 !px-4"
+        >
+          <MessageCirclePlus size={22} aria-hidden /> Dire un truc à Claude
+          {brouillon && <span className="absolute right-3 top-3 h-3 w-3 rounded-full border-2 border-white" style={{ backgroundColor: '#9A5B00' }} aria-hidden />}
+        </button>
+      </div>
     </nav>
-  )
-}
-
-/* Bouton rond « Dire un truc à Claude », au-dessus de la barre. */
-export function BoutonMessage({ onOuvrir, brouillon }: { onOuvrir: () => void; brouillon: boolean }) {
-  /* Il se range quand on descend dans une liste (il ne cache plus les boutons de réponse) et revient dès qu'on remonte. */
-  const [range, setRange] = useState(false)
-  const dernier = useRef<{ cible: EventTarget | null; haut: number }>({ cible: null, haut: 0 })
-  useEffect(() => {
-    const defile = (e: Event) => {
-      const cible = e.target
-      const haut = cible === document ? (document.scrollingElement?.scrollTop ?? 0) : ((cible as HTMLElement).scrollTop ?? 0)
-      const avant = dernier.current.cible === cible ? dernier.current.haut : haut
-      dernier.current = { cible, haut }
-      if (haut < 40 || haut < avant - 6) setRange(false)
-      else if (haut > avant + 10) setRange(true)
-    }
-    document.addEventListener('scroll', defile, { capture: true, passive: true })
-    return () => document.removeEventListener('scroll', defile, { capture: true })
-  }, [])
-  return (
-    <button
-      type="button"
-      onClick={onOuvrir}
-      tabIndex={range ? -1 : 0}
-      aria-label={brouillon ? 'Dire un truc à Claude (un brouillon est gardé)' : 'Dire un truc à Claude'}
-      className={`${touche} fixed bottom-[calc(84px+env(safe-area-inset-bottom))] right-4 z-[55] flex h-[60px] w-[60px] items-center justify-center rounded-full lg:bottom-8 lg:right-8 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none ${range ? 'pointer-events-none translate-y-6 opacity-0' : ''}`}
-      style={{ backgroundColor: 'var(--brand)', color: 'var(--on-brand)', boxShadow: '0 8px 24px oklch(0.30 0.06 155 / 28%)' }}
-    >
-      <MessageCirclePlus size={28} aria-hidden />
-      {brouillon && <span className="absolute right-1 top-1 h-3.5 w-3.5 rounded-full border-2 border-white" style={{ backgroundColor: '#9A5B00' }} aria-hidden />}
-    </button>
   )
 }
 

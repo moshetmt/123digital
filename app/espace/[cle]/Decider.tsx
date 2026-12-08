@@ -11,6 +11,8 @@ import { CarteChantier, CarteDecision } from './CartesDecision'
 import { CarteRobot } from './Robots'
 import { AgentsSection } from './Agents'
 import { Idees, Opportunites, Repondu } from './AutresVues'
+import { QuoiDeNeuf } from './QuoiDeNeuf'
+import type { Changement } from '@/lib/espace-logique'
 
 /* Onglet « À décider » : les questions d'abord (graves en tête), le bouton conseillé plein. « Cette nuit » et les robots
    tiennent en deux lignes repliées sous les cartes (un robot rouge ou orange reste visible, replié). Idées, opportunités,
@@ -41,6 +43,10 @@ type Props = {
   d: Donnees
   etat: 'charge' | 'ok' | 'cle' | 'branchement' | 'reseau'
   demo: boolean
+  neuf: Changement[]
+  vuLe: string
+  onAllerChangement: (c: Changement) => void
+  onVu: () => void
   sous: SousVue
   onSous: (s: SousVue) => void
   sortantes: string[]
@@ -71,6 +77,7 @@ export function Decider(p: Props) {
             <Panne etat={etat} />
           </div>
         )}
+        <QuoiDeNeuf neuf={p.neuf} vuLe={p.vuLe} onAller={p.onAllerChangement} onVu={p.onVu} />
         <Pilules<SousVue>
           etiquette="Voir"
           actif={sous}

@@ -1,11 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { RefreshCw } from 'lucide-react'
 import type { Chantier, Decision, Donnees, Idee, Opportunite } from '@/lib/espace'
+import { ajouterALaFile, changements, empreinteDe, estEcriture, nomCourt, peutEtreMiseEnFile, retirerDeLaFile } from '@/lib/espace-logique'
+import type { Changement, Empreinte, EnvoiEnFile } from '@/lib/espace-logique'
 import { BROUILLON, CACHE, Panne, agentDecision, aRepondu, carte, dateCourte, parisIso } from './commun'
 import type { Reponse } from './commun'
-import { Bandeau, BarreOnglets, BoutonMessage, EnTete } from './Barre'
+import { Bandeau, BarreOnglets, EnTete } from './Barre'
+import { HorsLigne } from './HorsLigne'
 import type { Compteurs } from './Barre'
 import { EcranMessage } from './Message'
 import { Decider, SOUS_VUES, calculerDecider } from './Decider'
@@ -24,6 +27,7 @@ import type { Onglet } from './navigation'
    Mêmes données, même API, mêmes actions qu'avant : seul l'affichage change. */
 
 const DELAI_ANNULER = 6000
+type Vu = { le: string; empreinte: Empreinte; ici: string[] }
 
 type Attente = { timer: number; envoyer: (garder?: boolean) => Promise<void>; annuler: () => void; libelle: string }
 
@@ -43,16 +47,69 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
   const [recherche, setRecherche] = useState('')
   const [champOuvert, setChampOuvert] = useState(false)
   const [clientJournal, setClientJournal] = useState('')
+  const [horsLigne, setHorsLigne] = useState(false)
+  const [file, setFile] = useState<EnvoiEnFile[]>([])
+  const [donneesLe, setDonneesLe] = useState('')
+  const [vu, setVu] = useState<Vu | null | undefined>(undefined) // undefined = pas encore lu, null = première visite
   const route = useRoute()
 
+  /* Tout ce que l'Espace garde sur le téléphone est rangé sous un nom court non réversible, jamais sous la clé elle-même.
+     La démonstration a son propre rangement : elle ne se mélange pas avec le vrai cache. */
+  const nom = useMemo(() => (demo ? 'demo' : nomCourt(cle)), [cle, demo])
+  const rangement = useMemo(
+    () => ({ cache: demo ? `${CACHE}-demo` : CACHE, cacheLe: `${CACHE}-le-${nom}`, file: `${CACHE}-file-${nom}`, vu: `${CACHE}-vu-${nom}` }),
+    [demo, nom],
+  )
+
+  const minuterieToast = useRef<number | undefined>(undefined)
   const occupe = useRef(new Set<string>()) // identifiants en cours d'envoi : un double appui n'écrit qu'une fois
   const enVol = useRef(0) // écritures en cours ou en attente d'annulation : une relecture ne doit pas défaire l'écran
   const attente = useRef(new Map<string, Attente>())
-  const minuterieToast = useRef<number | undefined>(undefined)
   const idMessage = useRef('')
   const messageEnCours = useRef(false)
+  const viderEnCours = useRef(false)
 
-  const appeler = useCallback(
+  const lireFile = useCallback((): EnvoiEnFile[] => {
+    try {
+      const x = JSON.parse(localStorage.getItem(rangement.file) || '[]')
+      return Array.isArray(x) ? x : []
+    } catch {
+      return []
+    }
+  }, [rangement.file])
+  const ecrireFile = useCallback(
+    (f: EnvoiEnFile[]) => {
+      try {
+        if (f.length) localStorage.setItem(rangement.file, JSON.stringify(f))
+        else localStorage.removeItem(rangement.file)
+      } catch {}
+      setFile(f)
+    },
+    [rangement.file],
+  )
+  const sauverVu = useCallback(
+    (v: Vu) => {
+      try { localStorage.setItem(rangement.vu, JSON.stringify(v)) } catch {}
+      setVu(v)
+    },
+    [rangement.vu],
+  )
+
+  const dire = useCallback((t: string, ms = 3500) => {
+    window.clearTimeout(minuterieToast.current)
+    setToast(t)
+    if (ms > 0) minuterieToast.current = window.setTimeout(() => setToast(''), ms)
+  }, [])
+
+  /* Clé refusée : on n'en garde rien sur le téléphone (données, file, cache de page du service worker). */
+  const oublierCle = useCallback(() => {
+    try {
+      for (const k of Object.values(rangement)) localStorage.removeItem(k)
+    } catch {}
+    navigator.serviceWorker?.controller?.postMessage({ type: 'oublier', chemin: window.location.pathname })
+  }, [rangement])
+
+  const brut = useCallback(
     async (corps: Record<string, unknown>, garder = false) => {
       const r = await fetch('/api/espace', {
         method: 'POST',
@@ -66,29 +123,101 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
     },
     [cle],
   )
+
+  /* Envoi des écritures gardées pendant une coupure : une par une, dans l'ordre, chacune retirée de la file seulement
+     quand le serveur l'a prise. Un verrou du navigateur (Web Locks) empêche deux onglets ou deux ouvertures de la page
+     d'envoyer la même file en même temps. Renvoie le nombre d'envois réussis. */
+  const vider = useCallback(async () => {
+    if (viderEnCours.current || !navigator.onLine || !lireFile().length) return 0
+    viderEnCours.current = true
+    let envoyes = 0
+    const travail = async () => {
+      for (;;) {
+        const t = lireFile()[0]
+        if (!t) break
+        let r: Reponse
+        try {
+          r = await brut(t.corps)
+        } catch {
+          break // pas de réseau : la file reste telle quelle
+        }
+        if (!r.ok && (r.error === 'reseau' || r.error === 'branchement')) break
+        ecrireFile(retirerDeLaFile(lireFile(), t.id)) // pris, ou refusé pour de bon (clé, action) : dans les deux cas on ne le rejoue pas
+        if (r.ok) envoyes += 1
+      }
+    }
+    try {
+      if (navigator.locks) await navigator.locks.request(`espace-file-${nom}`, travail)
+      else await travail()
+    } finally {
+      viderEnCours.current = false
+    }
+    return envoyes
+  }, [brut, lireFile, ecrireFile, nom])
+
+  /* Toute écriture passe ici. Sans réseau (ou si la requête n'a jamais obtenu de réponse et peut être rejouée sans dégât),
+     elle va dans la file du téléphone et l'écran reste comme si elle était partie. */
+  const appeler = useCallback(
+    async (corps: Record<string, unknown>, garder = false) => {
+      const action = String(corps.action ?? '')
+      const ecriture = estEcriture(action)
+      const enfiler = () => {
+        ecrireFile(ajouterALaFile(lireFile(), corps))
+        return { ok: true, enFile: true } as Reponse
+      }
+      // File déjà non vide : la nouvelle écriture se met derrière, l'ordre est gardé.
+      if (ecriture && lireFile().length) {
+        const r = enfiler()
+        void vider()
+        return r
+      }
+      try {
+        if (ecriture && !navigator.onLine) throw new TypeError('hors ligne')
+        return await brut(corps, garder)
+      } catch (e) {
+        if (peutEtreMiseEnFile(action, !navigator.onLine, e instanceof TypeError)) return enfiler()
+        throw e
+      }
+    },
+    [brut, lireFile, ecrireFile, vider],
+  )
   const journal = useJournal(appeler, demo)
   const chargerJournal = journal.charger
 
   const charger = useCallback(async () => {
     setEtat('charge')
     try {
+      await vider() // ce qui attendait le réseau part avant de relire, sinon la relecture défait les réponses gardées
       const r = await appeler({ action: 'donnees' })
       if (r.ok) {
-        if (enVol.current === 0) setD(r)
+        if (enVol.current === 0 && !lireFile().length) setD(r)
         setEtat('ok')
-        if (!demo) localStorage.setItem(CACHE, JSON.stringify(r))
-      } else setEtat(r.error === 'cle' ? 'cle' : r.error === 'branchement' ? 'branchement' : 'reseau')
+        const le = parisIso(new Date())
+        try {
+          localStorage.setItem(rangement.cache, JSON.stringify(r))
+          localStorage.setItem(rangement.cacheLe, le)
+        } catch {}
+        setDonneesLe(le)
+      } else {
+        setEtat(r.error === 'cle' ? 'cle' : r.error === 'branchement' ? 'branchement' : 'reseau')
+        if (r.error === 'cle') oublierCle()
+      }
     } catch {
       setEtat('reseau')
     }
-  }, [appeler, demo])
+  }, [appeler, vider, lireFile, rangement, oublierCle])
 
   useEffect(() => {
     try {
       // Ce que le téléphone avait gardé s'affiche tout de suite, avant la réponse de Google.
-      const c = demo ? null : localStorage.getItem(CACHE)
+      const c = localStorage.getItem(rangement.cache)
       const b = JSON.parse(localStorage.getItem(BROUILLON) || 'null')
+      const le = localStorage.getItem(rangement.cacheLe) || ''
+      const v = JSON.parse(localStorage.getItem(rangement.vu) || 'null')
       queueMicrotask(() => {
+        setFile(lireFile())
+        setDonneesLe(le)
+        setVu(v && v.empreinte ? v : null)
         if (c) setD(JSON.parse(c))
         if (b && typeof b.texte === 'string') {
           setBrouillon(b.texte)
@@ -100,7 +229,43 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
     const visible = () => document.visibilityState === 'visible' && charger()
     document.addEventListener('visibilitychange', visible)
     return () => document.removeEventListener('visibilitychange', visible)
-  }, [charger, demo])
+  }, [charger, demo, rangement, lireFile])
+
+  /* Coupure et retour du réseau, file partagée entre onglets, enregistrement du service worker de l'Espace. */
+  useEffect(() => {
+    const maj = () => setHorsLigne(!navigator.onLine)
+    const retour = () => {
+      maj()
+      void vider().then((n) => {
+        if (n > 0) {
+          dire(n > 1 ? `${n} envois partis` : 'Envoi parti')
+          void charger()
+        }
+      })
+    }
+    maj()
+    const stockage = (e: StorageEvent) => e.key === rangement.file && setFile(lireFile())
+    window.addEventListener('online', retour)
+    window.addEventListener('offline', maj)
+    window.addEventListener('storage', stockage)
+    // Portée /espace/ seulement : le service worker ne voit jamais le reste du site 123digital.fr.
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/espace/sw.js', { scope: '/espace/' }).catch(() => {})
+    return () => {
+      window.removeEventListener('online', retour)
+      window.removeEventListener('offline', maj)
+      window.removeEventListener('storage', stockage)
+    }
+  }, [vider, charger, dire, lireFile, rangement.file])
+
+  /* Un cache gardé en attente d'envoi doit montrer les réponses déjà données, même si la page se recharge hors ligne. */
+  useEffect(() => {
+    if (d && file.length) try { localStorage.setItem(rangement.cache, JSON.stringify(d)) } catch {}
+  }, [d, file.length, rangement.cache])
+
+  /* Première visite : on pose l'empreinte de départ sans rien annoncer (tout serait « nouveau »). */
+  useEffect(() => {
+    if (vu === null && d && etat === 'ok') queueMicrotask(() => sauverVu({ le: parisIso(new Date()), empreinte: empreinteDe(d), ici: [] }))
+  }, [vu, d, etat, sauverVu])
 
   /* Quitter l'appli (autre appli, verrouillage, fermeture) avec des réponses encore annulables : elles partent tout de suite. */
   useEffect(() => {
@@ -132,21 +297,16 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
     window.scrollTo(0, 0)
   }, [route.onglet])
 
-  const dire = (t: string, ms = 3500) => {
-    window.clearTimeout(minuterieToast.current)
-    setToast(t)
-    if (ms > 0) minuterieToast.current = window.setTimeout(() => setToast(''), ms)
-  }
-
   /* Écriture optimiste immédiate : l'écran change tout de suite (appliquer), et revient (annuler) si l'envoi échoue. */
   const ecrire = async (corps: Record<string, unknown>, appliquer: (x: Donnees) => Donnees, annuler: (x: Donnees) => Donnees, merci: string) => {
     setD((p) => (p ? appliquer(p) : p))
+    noterIci(corps.id)
     enVol.current += 1
     dire('Envoi…', 0)
     try {
       const r = await appeler(corps)
       if (!r.ok) throw new Error(r.error)
-      dire(demo ? `${merci} (démonstration, rien d’envoyé)` : merci)
+      dire(merciOuFile(r, merci))
       return r
     } catch {
       setD((p) => (p ? annuler(p) : p))
@@ -181,6 +341,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
     window.setTimeout(() => {
       setSortantes((s) => s.filter((x) => x !== id))
       setD((p) => (p ? appliquer(p) : p))
+      noterIci(corps.id)
       enVol.current += 1
       const retirer = () => setEnAttente((l) => l.filter((x) => x.id !== id))
       const envoyer = async (garder = false) => {
@@ -192,7 +353,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
         try {
           const r = await appeler(corps, garder)
           if (!r.ok) throw new Error(r.error)
-          dire(demo ? `${merci} (démonstration, rien d’envoyé)` : merci)
+          dire(merciOuFile(r, merci))
         } catch {
           setD((p) => (p ? annuler(p) : p))
           dire('Pas envoyé. Réessaie dans un instant.', 5000)
@@ -221,6 +382,13 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
   }
 
   const maintenant = () => parisIso(new Date())
+  /* Une réponse donnée ici n'a pas à revenir dans « Depuis ta dernière visite ». */
+  const noterIci = (id: unknown) => {
+    if (typeof id !== 'string' || !vu || vu.ici.includes(id)) return
+    sauverVu({ ...vu, ici: [...vu.ici, id] })
+  }
+  const merciOuFile = (r: Reponse | null, merci: string) =>
+    r?.enFile ? 'Gardé sur ton téléphone, ça partira au retour du réseau' : demo ? `${merci} (démonstration, rien d’envoyé)` : merci
 
   const pourDecision = (dec: Decision, lettre: string) => ({
     corps: { action: 'repondre', id: dec.id, choix: lettre },
@@ -303,7 +471,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
       'Opportunité ajoutée',
     )
     // Relecture : l'opportunité prend son vrai identifiant, sinon « Gagné » juste après échouerait.
-    if (r && !demo) charger()
+    if (r && !demo && !r.enFile) charger()
     return !!r
   }
 
@@ -328,7 +496,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
       idMessage.current = ''
       try { localStorage.removeItem(BROUILLON) } catch {}
       setMessageOuvert(false)
-      dire(demo ? 'Envoyé (démonstration, rien d’envoyé)' : 'Envoyé à Claude')
+      dire(r.enFile ? 'Message gardé sur ton téléphone, il partira au retour du réseau' : demo ? 'Envoyé (démonstration, rien d’envoyé)' : 'Envoyé à Claude')
     } catch {
       setErreurMessage('Pas envoyé. Ton texte est gardé, réessaie dans un instant.')
     } finally {
@@ -373,6 +541,15 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
       setMarque(`carte-${id}`)
       window.setTimeout(() => setMarque(''), 2200)
     }, 180)
+  }
+  const neuf = useMemo(() => (vu && d ? changements(vu.empreinte, d, vu.ici) : []), [vu, d])
+  const allerChangement = (c: Changement) => {
+    if (c.type === 'etude') route.aller('etudes', c.id)
+    else if (c.type === 'chantier') route.aller('chantiers', c.id)
+    else voirCarte(c.id)
+  }
+  const marquerVu = () => {
+    if (d) sauverVu({ le: parisIso(new Date()), empreinte: empreinteDe(d), ici: [] })
   }
   const allerJournal = () => {
     finRecherche()
@@ -430,8 +607,12 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
     contenu = (
       <Decider
         d={d}
-        etat={etat}
+        etat={horsLigne && etat === 'reseau' ? 'ok' : etat}
         demo={demo}
+        neuf={neuf}
+        vuLe={vu?.le ?? ''}
+        onAllerChangement={allerChangement}
+        onVu={marquerVu}
         sous={sous}
         onSous={allerSous}
         sortantes={sortantes}
@@ -460,7 +641,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
 
   return (
     <div className="min-h-dvh lg:flex" style={{ backgroundColor: 'var(--surface-3)', color: 'var(--ink)' }}>
-      <BarreOnglets onglet={route.onglet} onChoisir={choisirOnglet} compteurs={compteurs} demo={demo} />
+      <BarreOnglets onglet={route.onglet} onChoisir={choisirOnglet} compteurs={compteurs} demo={demo} onMessage={() => setMessageOuvert(true)} brouillon={brouillon.trim().length > 0} />
       <div className="min-w-0 flex-1">
         <EnTete
           recherche={recherche}
@@ -473,6 +654,7 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
           demo={demo}
         />
         <main className="mx-auto max-w-[640px] px-4 pt-3 lg:mx-0 lg:max-w-none lg:px-8 lg:pt-2" style={{ paddingBottom: 'calc(170px + env(safe-area-inset-bottom))' }}>
+          <HorsLigne horsLigne={horsLigne} donneesLe={donneesLe} file={file} onEnvoyer={() => void vider().then((n) => { if (n > 0) { dire(n > 1 ? `${n} envois partis` : 'Envoi parti'); void charger() } })} />
           <div key={cherche ? 'recherche' : route.onglet} className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
             {contenu}
           </div>
@@ -484,7 +666,6 @@ export function EspaceApp({ cle, demo }: { cle: string; demo: boolean }) {
         </main>
       </div>
 
-      {!messageOuvert && <BoutonMessage onOuvrir={() => setMessageOuvert(true)} brouillon={brouillon.trim().length > 0} />}
       <Bandeau texte={dernier ? dernier.libelle : toast} onAnnuler={dernier ? annulerDernier : undefined} duree={DELAI_ANNULER} key={dernier?.id ?? 'toast'} />
       {messageOuvert && (
         <EcranMessage texte={brouillon} onChange={changerBrouillon} onEnvoyer={envoyerMessage} onFermer={() => setMessageOuvert(false)} envoi={envoi} erreur={erreurMessage} />

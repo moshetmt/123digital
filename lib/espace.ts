@@ -113,6 +113,8 @@ export type ChantierPilotage = {
   nb_questions: number
   questions: string[]
   a_surveiller?: string
+  /* Échéance (passe 2, 08/12) : date ISO AAAA-MM-JJ, optionnelle. Absente = rien ne s'affiche. */
+  echeance?: string
   oui_a_verifier?: { id: string; reponse: string }[]
 }
 export type ARanger = { worktrees: number; avec_travail: number; clients_sans_fiche: number; liste: string[] }
@@ -152,6 +154,8 @@ const ch = (
   id, client: 'client-' + c.toLowerCase(), client_nom: 'Client ' + c, titre, etape, etat,
   derniere_action: { date: ISO(il), libelle }, prochaine_action: prochaine, qui, argent, lien: '', nb_questions: questions.length, questions, ...extra,
 })
+/* Jour de Paris décalé de n jours (n < 0 : passé), pour des échéances de démonstration qui restent justes. */
+const ECH = (n: number) => new Date(Date.now() + n * 86_400_000).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 10)
 const DEMO_PILOTAGE: Pilotage = {
   genere: new Date(Date.now() - 12 * 60_000).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T').slice(0, 16),
   chantiers: [
@@ -185,6 +189,9 @@ const DEMO_PILOTAGE: Pilotage = {
   ],
   a_ranger: { worktrees: 23, avec_travail: 16, clients_sans_fiche: 0, liste: ['dossier-1', 'dossier-2', 'dossier-3'] },
 }
+/* Échéances de démonstration : deux retards, aujourd'hui, demain, proche, lointaines. Les autres chantiers n'en ont pas. */
+const ECHEANCES_DEMO: Record<string, number> = { p1: -2, p6: -1, p5: 0, p11: 1, p3: 3, p2: 6, p8: 12, p16: 30 }
+for (const c of DEMO_PILOTAGE.chantiers) if (c.id in ECHEANCES_DEMO) c.echeance = ECH(ECHEANCES_DEMO[c.id])
 const J = (jour: number, heure: string, c: string, type: string, texte: string, lien = ''): EntreeJournal => ({
   date: ISO(jour), heure, client: 'client-' + c.toLowerCase(), client_nom: 'Client ' + c, type, texte, lien, cle: `demo-${jour}-${heure}-${c}-${type}-${texte.length}`,
 })

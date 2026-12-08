@@ -1,8 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { Archive, Bot, Check, ChevronDown, ChevronRight, Clock, ExternalLink, Hammer, User, Wallet, CircleAlert } from 'lucide-react'
+import { Archive, Bot, CalendarClock, Check, ChevronDown, ChevronRight, Clock, ExternalLink, Hammer, User, Wallet, CircleAlert } from 'lucide-react'
 import type { Chantier, ChantierPilotage, Decision, Donnees } from '@/lib/espace'
+import { compterRetards, lireEcheance, trierParEcheance } from '@/lib/espace-logique'
 import {
   ARGENT, ETATS_PILOTAGE, EnTeteFiche, Pastille, Pilules, PuceEtat, QUI, aRepondu, carte, ilYa, minutesDepuis, pluriel, fraicheur, quandCourt, reponse, touche,
 } from './commun'
@@ -17,18 +18,20 @@ export type LigneCh = {
   titre: string
   etat: string
   date: string
+  echeance?: string
   pilo?: ChantierPilotage
   simple?: Chantier
 }
 
 const ORDRE = ETATS_PILOTAGE.map((e) => e.cle)
 const COURT: Record<string, string> = { 'attend-go': 'Go', bloque: 'Bloqués', 'attend-autre': 'Attente', avance: 'Avancent', dort: 'Dorment' }
+const dateEcheance = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`
 const etatConnu = (e: string) => (ORDRE.includes(e) ? e : 'avance') // un état inconnu se range dans « Avance » au lieu de disparaître
 
 /* Les chantiers du tableau de bord, plus ceux que le bras droit remonte seul (ancienne liste) : rien ne disparaît. */
 export function lignesChantiers(d: Donnees): LigneCh[] {
   const pilo = (d.pilotage?.chantiers ?? []).map(
-    (c): LigneCh => ({ id: c.id, client: c.client, client_nom: c.client_nom, titre: c.titre, etat: etatConnu(c.etat), date: c.derniere_action?.date ?? '', pilo: c }),
+    (c): LigneCh => ({ id: c.id, client: c.client, client_nom: c.client_nom, titre: c.titre, etat: etatConnu(c.etat), date: c.derniere_action?.date ?? '', echeance: c.echeance, pilo: c }),
   )
   const simples = d.chantiers.map(
     (c): LigneCh => ({ id: 's-' + c.id, client: 'bras-droit', client_nom: 'Bras droit', titre: c.titre, etat: etatConnu(c.etat), date: '', simple: c }),
@@ -45,17 +48,21 @@ export function Chantiers({
   const [etat, setEtat] = useState<string | null>(null)
   const [client, setClient] = useState('')
   const [dortOuvert, setDortOuvert] = useState(false)
+  const [tri, setTri] = useState<'etat' | 'echeance'>('etat')
   const toutes = lignesChantiers(d)
   const clients = Array.from(new Map(toutes.map((c) => [c.client, c.client_nom])).entries()).sort((a, b) => a[1].localeCompare(b[1], 'fr'))
   const visibles = toutes.filter((c) => !client || c.client === client)
   const nombreDe = (e: string) => visibles.filter((c) => c.etat === e).length
   const filtrees = visibles.filter((c) => !etat || c.etat === etat)
   const dorment = !etat ? filtrees.filter((c) => c.etat === 'dort') : []
-  const montrees = !etat && !dortOuvert ? filtrees.filter((c) => c.etat !== 'dort') : filtrees
+  const parEcheance = tri === 'echeance'
+  const montrees = parEcheance ? trierParEcheance(filtrees) : !etat && !dortOuvert ? filtrees.filter((c) => c.etat !== 'dort') : filtrees
+  const aDesEcheances = toutes.some((c) => !!lireEcheance(c.echeance))
+  const retards = compterRetards(visibles)
   const choisie = detail ? toutes.find((c) => c.id === detail) : undefined
   const age = d.pilotage ? minutesDepuis(d.pilotage.genere) : null
   const rangees = d.pilotage?.a_ranger && d.pilotage.a_ranger.avec_travail > 0 ? d.pilotage.a_ranger.avec_travail : 0
-  const parDefaut = filtrees[0]
+  const parDefaut = montrees[0]
 
   return (
     <div className="lg:grid lg:grid-cols-[minmax(340px,460px)_minmax(0,1fr)] lg:items-start lg:gap-8">
@@ -91,6 +98,22 @@ export function Chantiers({
           })}
         </div>
 
+        {aDesEcheances && (
+          <div className="mt-3">
+            {retards > 0 && (
+              <button
+                type="button"
+                onClick={() => { setTri('echeance'); setEtat(null) }}
+                className={`${touche} mb-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-full px-4 text-[15px] font-extrabold`}
+                style={{ backgroundColor: 'var(--alerte)', color: 'white' }}
+              >
+                <CalendarClock size={18} aria-hidden /> {retards} en retard
+              </button>
+            )}
+            <Pilules<'etat' | 'echeance'> etiquette="Ordre de la liste" actif={tri} onChange={setTri} valeurs={[['etat', 'Par état'], ['echeance', 'Par échéance']]} />
+          </div>
+        )}
+
         {clients.length > 1 && (
           <div className="mt-3">
             <Pilules etiquette="Filtrer par client" actif={client} onChange={setClient} valeurs={[['', 'Tous'], ...clients] as [string, string][]} />
@@ -108,7 +131,7 @@ export function Chantiers({
           ))}
         </div>
 
-        {!etat && dorment.length > 0 && (
+        {!etat && !parEcheance && dorment.length > 0 && (
           <button
             type="button"
             onClick={() => setDortOuvert((o) => !o)}
@@ -158,17 +181,34 @@ function LigneListe({ c, actif, questions, onOuvrir }: { c: LigneCh; actif: bool
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[13px] font-bold uppercase tracking-wide" style={{ color: 'var(--ink-2)' }}>{c.client_nom}</span>
         <span className="line-clamp-2 block text-[17px] font-bold leading-snug [overflow-wrap:anywhere]">{c.titre}</span>
-        {questions > 0 && (
-          <span className="mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-bold" style={{ backgroundColor: '#9A5B00', color: 'white' }}>
-            {pluriel(questions, 'question', 'questions')}
-          </span>
-        )}
+        <span className="mt-1 flex flex-wrap items-center gap-1.5 empty:hidden">
+          {questions > 0 && (
+            <span className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-bold" style={{ backgroundColor: '#9A5B00', color: 'white' }}>
+              {pluriel(questions, 'question', 'questions')}
+            </span>
+          )}
+          <PastilleEcheance echeance={c.echeance} />
+        </span>
       </span>
       <span className="flex shrink-0 flex-col items-end gap-1">
         {quand && <span className="text-[14px]" style={{ color: 'var(--ink-2)' }}>{quand}</span>}
         <ChevronRight size={20} aria-hidden style={{ color: 'var(--ink-2)' }} className="lg:hidden" />
       </span>
     </button>
+  )
+}
+
+/* « dans 3 j », « demain », « aujourd'hui », « en retard de 2 j » (rouge). Rien si le chantier n'a pas d'échéance. */
+export function PastilleEcheance({ echeance }: { echeance?: string }) {
+  const e = lireEcheance(echeance)
+  if (!e) return null
+  return (
+    <span
+      className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-bold"
+      style={e.retard ? { backgroundColor: 'var(--alerte)', color: 'white' } : { backgroundColor: e.proche ? 'var(--g-100)' : 'white', color: e.proche ? 'var(--brand)' : 'var(--ink-2)', border: e.proche ? undefined : '1px solid var(--g-300)' }}
+    >
+      <CalendarClock size={13} aria-hidden /> {e.libelle}
+    </span>
   )
 }
 
@@ -203,6 +243,13 @@ function FicheChantier({ c, decisions, onVoir }: { c: LigneCh; decisions: Decisi
         {p && (
           <Rubrique Icone={Hammer} titre="Prochaine action">
             <p className="text-[17px] leading-snug [overflow-wrap:anywhere]">{p.prochaine_action || 'Rien de prévu'}</p>
+          </Rubrique>
+        )}
+        {lireEcheance(c.echeance) && (
+          <Rubrique Icone={CalendarClock} titre="Échéance" couleur={lireEcheance(c.echeance)?.retard ? 'var(--alerte)' : undefined}>
+            <p className="text-[17px] font-bold leading-snug" style={lireEcheance(c.echeance)?.retard ? { color: 'var(--alerte)' } : undefined}>
+              {dateEcheance(c.echeance!)} · {lireEcheance(c.echeance)!.libelle}
+            </p>
           </Rubrique>
         )}
         {p?.derniere_action?.libelle && (

@@ -61,7 +61,7 @@ export type Carte =
   | { type: 'decision'; id: string; dec: Decision }
   | { type: 'chantier'; id: string; ch: Chantier }
 export type Autre = 'idees' | 'opportunites' | 'chantiers' | 'repondu'
-export type Reponse = Donnees & { ok: boolean; error?: string }
+export type Reponse = Donnees & { ok: boolean; error?: string; enFile?: boolean }
 /* Enveloppe d'une carte-question : se replie (hauteur, opacité) quand on y répond. */
 export function Anime({ id, sort, children }: { id?: string; sort: boolean; children: React.ReactNode }) {
   return (

@@ -113,6 +113,8 @@ export type ChantierPilotage = {
   nb_questions: number
   questions: string[]
   a_surveiller?: string
+  /* Échéance (passe 2, 08/12) : date ISO AAAA-MM-JJ, optionnelle. Absente = rien ne s'affiche. */
+  echeance?: string
   oui_a_verifier?: { id: string; reponse: string }[]
 }
 export type ARanger = { worktrees: number; avec_travail: number; clients_sans_fiche: number; liste: string[] }
@@ -138,7 +140,7 @@ export type Donnees = {
 }
 
 /* Actions permises depuis le téléphone. export et import restent réservés au PC (autre clé). */
-export const ACTIONS = ['donnees', 'repondre', 'idee', 'opp_ajout', 'opp_statut', 'nuit_ajout', 'chantier', 'message', 'journal'] as const
+export const ACTIONS = ['donnees', 'repondre', 'idee', 'opp_ajout', 'opp_statut', 'nuit_ajout', 'chantier', 'message', 'journal', 'abonnement', 'desabonnement'] as const
 
 const opt = (lettre: string, texte: string, recommande = false): Option => ({ lettre, texte, recommande })
 
@@ -152,6 +154,8 @@ const ch = (
   id, client: 'client-' + c.toLowerCase(), client_nom: 'Client ' + c, titre, etape, etat,
   derniere_action: { date: ISO(il), libelle }, prochaine_action: prochaine, qui, argent, lien: '', nb_questions: questions.length, questions, ...extra,
 })
+/* Jour de Paris décalé de n jours (n < 0 : passé), pour des échéances de démonstration qui restent justes. */
+const ECH = (n: number) => new Date(Date.now() + n * 86_400_000).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).slice(0, 10)
 const DEMO_PILOTAGE: Pilotage = {
   genere: new Date(Date.now() - 12 * 60_000).toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T').slice(0, 16),
   chantiers: [
@@ -175,6 +179,9 @@ const DEMO_PILOTAGE: Pilotage = {
     ch('p18', 'B', 'avance', 'Sections Robots et Études', 'En cours', 0, 'mises en ligne', 'Ajouter le tableau de bord', 'claude', 'interne'),
     ch('p19', 'J', 'avance', 'Annonces d’exemple', 'En cours', 1, 'annonces relues', 'Importer après ton go', 'claude', 'à facturer'),
     ch('p20', 'A', 'avance', 'Pilote du budget Ads', 'En cours', 4, 'budget ajusté', 'Prochain passage mercredi', 'claude', 'inconnu'),
+    ch('p25', 'D', 'avance', 'Refonte complète de la brochure du centre, avec les nouvelles photos, la nouvelle grille tarifaire et la version en hébreu pour les familles', 'En cours', 2, 'maquette des quatre premières pages', 'Choisir les photos avec le gérant', 'claude', 'à facturer'),
+    ch('p26', 'K', 'attend-autre', 'Texte des mentions légales', 'En attente', 9, 'texte envoyé au juriste', 'Retour du juriste', 'partenaire', 'interne'),
+    ch('p27', 'L', 'bloque', 'Accès à la fiche Google', 'Bloqué', 5, 'demande de droits envoyée', 'Relancer le propriétaire de la fiche', 'moshe', 'à facturer', ['d6']),
     ch('p21', 'M', 'dort', 'Boutique du centre', 'Dort', 30, 'dernière retouche', 'Rien de prévu', 'personne'),
     ch('p22', 'N', 'dort', 'Brochure à refondre', 'Dort', 41, 'dernière retouche', 'Rien de prévu', 'personne'),
     ch('p23', 'G', 'dort', 'Ancien site vitrine', 'Dort', 52, 'dernière retouche', 'Rien de prévu', 'personne'),
@@ -182,6 +189,9 @@ const DEMO_PILOTAGE: Pilotage = {
   ],
   a_ranger: { worktrees: 23, avec_travail: 16, clients_sans_fiche: 0, liste: ['dossier-1', 'dossier-2', 'dossier-3'] },
 }
+/* Échéances de démonstration : deux retards, aujourd'hui, demain, proche, lointaines. Les autres chantiers n'en ont pas. */
+const ECHEANCES_DEMO: Record<string, number> = { p1: -2, p6: -1, p5: 0, p11: 1, p3: 3, p2: 6, p8: 12, p16: 30 }
+for (const c of DEMO_PILOTAGE.chantiers) if (c.id in ECHEANCES_DEMO) c.echeance = ECH(ECHEANCES_DEMO[c.id])
 const J = (jour: number, heure: string, c: string, type: string, texte: string, lien = ''): EntreeJournal => ({
   date: ISO(jour), heure, client: 'client-' + c.toLowerCase(), client_nom: 'Client ' + c, type, texte, lien, cle: `demo-${jour}-${heure}-${c}-${type}-${texte.length}`,
 })
@@ -225,16 +235,57 @@ export function journalDemo(jours = 7, debut = 0): ReponseJournal {
   }
 }
 
+
+/* Études fictives : une longue liste, des titres de longueurs variées, une étude très longue. */
+const etudeDemo = (id: string, jours: number, client: string, titre: string, enClair: string, longue = false): EtudeLigne => {
+  const date = ISO(jours)
+  const points: PointEtude[] = [
+    { titre: 'Le bouton passe sous le menu', ou: 'Toutes les pages, sur ordinateur', gravite: 'bloquant', reparation: 'En-tête refait, un seul modèle.' },
+    { titre: 'Texte pâle en bas de page', ou: 'Pages de services', gravite: 'gênant', reparation: 'Texte en noir.' },
+    { titre: 'Marge trop serrée', ou: 'Accueil', gravite: 'finition', reparation: 'Marge de 24 px.' },
+  ]
+  const e: Etude = {
+    id, date, client, titre, en_clair: enClair,
+    cause: 'Les styles s’empilent : chaque retouche ajoute une rustine. Exemple fictif.',
+    chiffres: [{ valeur: String(40 + jours), libelle: 'pages contrôlées' }, { valeur: '3', libelle: 'défauts urgents' }],
+    decisions: ['Lot 1 préparé en préversion : oui'],
+    lots: [
+      { titre: 'Lot 1 · Les réparations urgentes', etat: 'en préparation', resume: '3 corrections publiées en une fois après ta relecture.', points },
+      { titre: 'Lot 2 · Finitions', etat: 'à faire', resume: 'Petits réglages.', points: points.slice(2) },
+      ...(longue ? Array.from({ length: 6 }, (_, i): LotEtude => ({ titre: `Lot ${i + 3} · Chantier d’exemple ${i + 1}`, etat: 'à faire', resume: 'Texte d’exemple assez long pour voir comment la page se comporte quand une étude est très détaillée.', points })) : []),
+    ],
+    limites: 'Étude d’exemple (démonstration).',
+    rapport: 'clients/demo/06-reports/exemple.md',
+  }
+  return { id, date, client, titre, json: JSON.stringify(e) }
+}
+const ETUDES_DEMO: EtudeLigne[] = [
+  etudeDemo('demo-e1', 1, 'Client J', 'Étude du site : plan de réparation en 3 lots', 'Le site tient sur téléphone, l’en-tête casse sur ordinateur. Trois lots de réparations, le premier est prêt en préversion.'),
+  etudeDemo('demo-e2', 2, 'Client L', 'Référencement : où on perd des demandes', 'Six pages sur dix ne sont pas trouvées par Google. Exemple fictif.'),
+  etudeDemo('demo-e3', 4, 'Client C', 'Références de design', 'Une planche de dix sites américains, trois retenus pour la maquette.'),
+  etudeDemo('demo-e4', 6, 'Client A', 'Pages par commune : modèle et premiers essais', 'Un modèle de page, douze communes, contrôle vert sur toutes.'),
+  etudeDemo('demo-e5', 8, 'Client B', 'Veilles de nuit : ce qui sert vraiment', 'Sur trente trouvailles, quatre méritent un essai.'),
+  etudeDemo('demo-e6', 11, 'Client H', 'Étude de marché locale', 'Quatre concurrents sérieux, un seul propose le devis en ligne.'),
+  etudeDemo('demo-e7', 13, 'Client K', 'Espace partenaire : écrans et parcours', 'Quatre écrans, un parcours, deux questions ouvertes.'),
+  etudeDemo('demo-e8', 17, 'Client G', 'Charte et visuels', 'La charte tient en une page, les visuels attendent le logo.'),
+  etudeDemo('demo-e9', 21, 'Client D', 'Campagne de fin d’année : budget et calendrier', 'Trois scénarios de budget, un recommandé.'),
+  etudeDemo('demo-e10', 26, 'Client E', 'Mise à jour technique du site', 'Quatre composants à mettre à jour, aucun risque pour les pages en ligne.'),
+  etudeDemo('demo-e11', 33, 'Client F', 'Envoi du travail : pourquoi ça refuse', 'Un droit manquant sur le dépôt, rien de grave.'),
+  etudeDemo('demo-e12', 40, 'Client I', 'Site de lancement : arborescence et briefs', 'Neuf pages, trois priorités pour la première semaine.'),
+  etudeDemo('demo-e13', 47, 'Client A', 'Audit complet du site, de la vitesse au référencement local en passant par les formulaires, les mentions légales et la version pour les téléphones anciens', 'Une étude très longue pour vérifier que le titre, le résumé et les lots se lisent bien sur un petit écran. Exemple fictif.', true),
+]
+
 /* Données fictives de démonstration : rien de réel, aucun nom de client. */
 export const DEMO: Donnees = {
   ok: true,
   maj: '2026-01-02T07:12',
   decisions: [
-    { id: 'd1', gravite: 'grave', question: 'Mettre en ligne la nouvelle page de prise de rendez-vous ?', options: [opt('A', 'Oui, cette semaine', true), opt('B', 'Attendre le bilan du mois')], source: 'rapport d’exemple', reponse: '', reponduLe: '' },
+    { id: 'd1', gravite: 'grave', question: 'Mettre en ligne la nouvelle page de prise de rendez-vous ?', options: [{ ...opt('A', 'Oui, cette semaine', true), vues: ['123digital-audit-2012/accueil-mobile.jpg (Avant)', '123digital-audit-2012/lyon-mobile.jpg (Après)'] }, opt('B', 'Attendre le bilan du mois')], source: 'rapport d’exemple', reponse: '', reponduLe: '' },
     { id: 'd2', gravite: 'utile', question: 'Passer le bilan du lundi à 8 h au lieu de 7 h ?', options: [opt('A', 'Oui', true), opt('B', 'Non, garder 7 h')], source: 'bras droit', reponse: '', reponduLe: '' },
-    { id: 'd4', gravite: 'grave', question: 'Faire la mise à jour technique du site ?', options: [opt('A', 'Oui, sur préversion', true), opt('B', 'Attendre')], source: 'veille/exemple-1.md', reponse: '', reponduLe: '' },
+    { id: 'd4', gravite: 'grave', question: 'Faire la mise à jour technique du site ?', options: [opt('A', 'Oui, sur préversion', true), opt('B', 'Attendre'), { lettre: 'C', texte: 'Autre réponse', recommande: false, libre: true }], source: 'veille/exemple-1.md', reponse: '', reponduLe: '' },
     { id: 'd5', gravite: 'utile', question: 'Suivre les nouveaux outils vidéo chaque semaine ?', options: [opt('A', 'Oui', true), opt('B', 'Non')], source: 'veille/exemple-2.md', reponse: '', reponduLe: '' },
     { id: 'pilote-demo-20261108-A', gravite: 'utile', question: 'Client A : monter un peu la campagne A ?', options: [opt('A', 'Oui', true), opt('B', 'Non')], source: 'clients/demo/exemple.md', reponse: '', reponduLe: '' },
+    { id: 'd6', gravite: 'utile', question: 'Pour le client D, la campagne de fin d’année doit-elle démarrer avant la réunion de vendredi avec le gérant et le comptable, ou après le retour de leur accord écrit sur le budget annoncé ?', options: [opt('A', 'Avant la réunion', true), opt('B', 'Après leur accord écrit')], source: 'clients/demo/long.md', reponse: '', reponduLe: '' },
     { id: 'd3', gravite: 'utile', question: 'Garder la veille des outils vidéo chaque mardi ?', options: [opt('A', 'Oui', true), opt('B', 'Une fois par mois')], source: 'veille d’exemple', reponse: 'A', reponduLe: '2026-01-01T21:40' },
   ],
   idees: [
@@ -280,6 +331,7 @@ export const DEMO: Donnees = {
   ],
   pilotage: DEMO_PILOTAGE,
   etudes: [
+    ...ETUDES_DEMO,
     {
       id: 'demo-etude',
       date: '2026-01-10',

@@ -134,7 +134,7 @@ export default async function VillePage({ params }: PageProps) {
             fontSize: '0.85rem',
             lineHeight: 1.65,
             maxWidth: '62ch',
-            color: 'var(--ink-2)',
+            color: 'oklch(0.985 0.003 150 / 86%)',
           }}
         >
           {ville.population.toLocaleString('fr-FR')} habitants · {ville.departement} · {ville.region}.{' '}

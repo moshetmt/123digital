@@ -62,7 +62,8 @@ const inputBase: React.CSSProperties = {
   borderRadius: 'var(--radius)',
   padding: '0.75rem 0.9rem',
   color: 'var(--ink)',
-  fontSize: '0.92rem',
+  // 16 px : en dessous, Safari sur iPhone zoome dès qu'on touche un champ (06/12).
+  fontSize: '1rem',
   fontFamily: 'inherit',
   transition: 'border-color 0.15s ease',
 }
@@ -354,6 +355,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 transition={{ duration: 0.2, ease: EASE }}
                 onSubmit={handleSubmit}
                 noValidate
+                data-formulaire
                 className="flex flex-col gap-2.5"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: 'clamp(1.1rem, 4vw, 1.6rem)' }}
               >
@@ -391,7 +393,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.email}
                         onChange={set('email')}
-                        placeholder={isEN ? 'you@company.com' : 'vous@entreprise.fr'}
+                        placeholder="Email"
                         hasError={Boolean(errors.email)}
                         aria-describedby={errors.email ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.email)}
@@ -408,7 +410,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.tel}
                         onChange={set('tel')}
-                        placeholder="06 12 34 56 78"
+                        placeholder={d.phoneLabel}
                         hasError={Boolean(errors.tel)}
                         aria-describedby={errors.tel ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.tel)}

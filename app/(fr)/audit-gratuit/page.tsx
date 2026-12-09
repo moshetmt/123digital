@@ -83,6 +83,10 @@ const etapes = [
 
 const faqs = [
   {
+    q: 'Comment se passe la prise de contact ?',
+    a: 'Il n’y a pas d’agenda à remplir. Vous laissez votre prénom et un email ou un téléphone dans le formulaire, je vous rappelle sous 24 h et on fixe ensemble le moment de l’appel.',
+  },
+  {
     q: 'L’appel de 15 minutes est-il vraiment offert et sans engagement ?',
     a: 'Oui. Pas de carte bancaire, pas de relance insistante. L’appel sert à comprendre votre besoin et à vous dire quelle consultation convient, ou aucune.',
   },

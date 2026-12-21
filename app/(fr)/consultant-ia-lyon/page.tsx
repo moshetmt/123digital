@@ -150,7 +150,8 @@ export default function ConsultantIaLyonPage() {
             s&apos;appuie sur l&apos;intelligence artificielle. Je suis Maurice Timsit, consultant digital à Lyon
             depuis 2017. J&apos;accompagne des artisans, des commerçants et des PME sur trois besoins&nbsp;: les projets
             IA, l&apos;automatisation et la formation de l&apos;équipe. Je construis l&apos;outil moi-même, et vous en restez
-            propriétaire.
+            propriétaire. Si vous cherchez plutôt à être cité dans les réponses de ChatGPT ou de Gemini, c&apos;est un autre
+            travail&nbsp;: le <Link href="/referencement-ia" className="underline">référencement IA</Link>.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

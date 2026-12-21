@@ -186,6 +186,7 @@ export const page: PageProbleme = {
     { label: 'Création de site web', href: '/services/creation-site-web' },
     { label: 'Faut-il refondre son site ?', href: '/blog/refonte-site-web-quand-pourquoi' },
     { label: 'Référencement naturel (SEO)', href: '/services/seo' },
+    { label: 'Consultant SEO à Lyon', href: '/lyon' },
     { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

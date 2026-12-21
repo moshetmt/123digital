@@ -159,6 +159,10 @@ export default function ConsultantDigitalLyonPage() {
               De là sort une stratégie digitale à votre taille : quelques pages qui répondent aux vraies recherches de vos
               clients à Lyon, une fiche Google entretenue, des annonces Google Ads seulement quand elles rapportent plus
               qu&apos;elles ne coûtent, et un suivi des demandes pour savoir d&apos;où viennent vos clients.
+              Pour Google seul, la page{' '}
+              <Link href="/lyon" className="underline">consultant SEO à Lyon</Link> donne la méthode et les prix. Pour être
+              cité par ChatGPT et Gemini, voir le{' '}
+              <Link href="/referencement-ia" className="underline">référencement IA</Link>.
             </p>
             <p>
               Ce travail de consulting digital s&apos;adresse aux artisans, commerces et PME de la métropole lyonnaise qui

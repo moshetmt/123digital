@@ -150,7 +150,7 @@ export const articles: BlogArticle[] = [
       },
       {
         type: 'paragraphe',
-        texte: 'Si vous préférez être accompagné sur ces étapes, un [consultant marketing digital à Lyon](/consultant-digital-lyon) peut prendre en charge l\'audit et le suivi pour votre PME. Dans l\'Ain, où les recherches se partagent entre Bourg-en-Bresse, Oyonnax et Ambérieu-en-Bugey, la page [consultant SEO à Bourg-en-Bresse](/consultant-seo-bourg-en-bresse) détaille la méthode commune par commune.',
+        texte: 'Si vous préférez être accompagné sur ces étapes, un [consultant marketing digital à Lyon](/consultant-digital-lyon) peut prendre en charge l\'audit et le suivi pour votre PME. Dans l\'Ain, où les recherches se partagent entre Bourg-en-Bresse, Oyonnax et Ambérieu-en-Bugey, la page [consultant SEO à Bourg-en-Bresse](/consultant-seo-bourg-en-bresse) détaille la méthode commune par commune. Pour la métropole lyonnaise, la page [consultant SEO à Lyon](/lyon) donne la méthode et les prix. Et si vos clients posent leurs questions à ChatGPT, le [référencement IA](/referencement-ia) prend la suite du SEO local.',
       },
       {
         type: 'resume',
@@ -441,6 +441,10 @@ export const articles: BlogArticle[] = [
             reponse: 'La mise en place d\'un système d\'automatisation de base (email de bienvenue + rappels + relance devis) coûte entre 500 et 1 500 € en one-shot, avec des outils dont les abonnements vont de gratuit à 100 €/mois selon le volume d\'emails. C\'est un investissement rentabilisé en moins de 3 mois.',
           },
         ],
+      },
+      {
+        type: 'paragraphe',
+        texte: 'Certaines tâches demandent plus qu\'un enchaînement d\'emails : trier des messages, préparer un devis, répondre à une question. C\'est le travail d\'un [consultant IA à Lyon](/consultant-ia-lyon), qui construit l\'outil et forme votre équipe.',
       },
       {
         type: 'resume',

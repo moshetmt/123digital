@@ -209,6 +209,7 @@ export default function AutomatisationMarketingPage() {
                 { label: 'SEO pour un trafic organique durable', href: '/services/seo' },
                 { label: 'Discuter de votre cas', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
+                { label: 'Consultant IA à Lyon', href: '/consultant-ia-lyon' },
               ]
               return liens.map((link, i) => (
                 <span key={link.href}>

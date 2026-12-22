@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Check } from 'lucide-react'
 import { PongCanvas } from '@/components/sections/PongCanvas'
 
 // ── Banniere de page ──────────────────────────────────────────────────────────
@@ -27,6 +28,8 @@ interface PageBannerProps {
   highlight?: string
   /** Une a deux phrases. Au-dela, c'est du contenu de section, pas de banniere. */
   sub?: string
+  /** Trois points courts a coche, entre la phrase et les boutons. */
+  points?: string[]
   /** Fil d'Ariane, deja rendu par la page appelante. */
   breadcrumb?: ReactNode
   /** Boutons, en general <BannerCta> et <BannerCtaLine>. */
@@ -47,6 +50,7 @@ export function PageBanner({
   title,
   highlight,
   sub,
+  points,
   breadcrumb,
   actions,
   align = 'center',
@@ -115,6 +119,20 @@ export function PageBanner({
             >
               {sub}
             </p>
+          )}
+
+          {points && (
+            <ul
+              className={`flex flex-col gap-2 w-fit text-left ${centre ? 'mx-auto' : ''}`}
+              style={{ marginBottom: 'clamp(1.1rem, 3.5vw, 1.6rem)', fontWeight: 700, fontSize: '1rem', color: 'var(--on-brand)' }}
+            >
+              {points.map((point) => (
+                <li key={point} className="flex items-center gap-2.5">
+                  <Check size={18} strokeWidth={3} aria-hidden style={{ flexShrink: 0 }} />
+                  {point}
+                </li>
+              ))}
+            </ul>
           )}
 
           {actions && (

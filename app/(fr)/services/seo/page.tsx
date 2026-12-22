@@ -122,18 +122,14 @@ export default function SeoPage() {
         image={{ src: '/images/services/seo.jpg', priority: true }}
         title="SEO & référencement naturel. 1ère page Google pour votre PME."
         highlight="1ère page Google pour votre PME."
-        sub="Le premier résultat Google capte 32 % des clics. Je positionne votre PME en tête des recherches de vos clients : du trafic qualifié, durable, sans dépendre de la publicité."
+        sub="Je positionne votre PME en tête des recherches de vos clients : du trafic qualifié, durable, sans dépendre de la publicité."
         actions={
           <>
             <BannerCta href="/audit-gratuit">Audit SEO gratuit</BannerCta>
             <BannerCtaLine href="/services/creation-site-web">Créer d&apos;abord votre site</BannerCtaLine>
           </>
         }
-      >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-tint)' }}>
-          +150 % de trafic organique en moyenne après 6 mois
-        </p>
-      </PageBanner>
+      />
 
       {/* Méthodologie */}
       <section className="bg-background" style={{ ...sectionStyle, borderTop: 0 }}>

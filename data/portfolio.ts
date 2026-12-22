@@ -41,10 +41,10 @@ export const projects: PortfolioProject[] = [
     description:
       'Compte Google Ads monté de zéro, refonte du site, 19 pages locales, suivi des appels et devis.',
     // Le client ne veut pas que ses montants soient publics. Le resultat est
-    // donc exprime en rapport, jamais en euros : ne pas remettre les montants,
-    // et ne pas se contenter de « rentable », qui est le minimum attendu.
-    results: 'Chaque euro de publicité en rapporte plusieurs, appels et devis suivis chaque jour',
-    metric: 'Pub qui rapporte',
+    // donc decrit sans montant ni rapport : « chaque euro en rapporte plusieurs »
+    // a ete retire le 22/12, faute de preuve verifiable par le visiteur.
+    results: 'Appels et demandes de devis suivis chaque jour, campagnes réglées sur ces demandes',
+    metric: 'Appels et devis suivis',
     tags: ['Google Ads', 'Refonte web', 'SEO local', 'Villeurbanne'],
     featured: true,
     url: 'https://clim69.fr',

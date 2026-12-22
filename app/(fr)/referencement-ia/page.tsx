@@ -4,6 +4,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
+import { consultationParSlug, formatPrix, APPEL_OFFERT } from '@/data/consultations'
 
 // Page « référencement IA / GEO » demandée par l'opérateur le 25/10/2026 (« consultant SEO IA,
 // on doit créer une page et être l'expert »). Page nationale, pas géographique (règle du 12/10).
@@ -11,13 +12,17 @@ import { CTA } from '@/components/sections/CTA'
 // référencement ia 390, consultant geo 210, référencement chatgpt 170, « consultant seo ia » : 0.
 // SERP du 25/10 : « geo seo » = Generative Engine Optimization (pas le SEO local).
 // Ne cannibalise pas /consultant-ia-lyon (projets IA, automatisation, formation).
-// Aucun résultat client revendiqué : 123digital n'est pas encore cité sur les questions
-// commerciales (mesure openseo du 23/10). Chiffres d'études = sources visibles en bas de page.
+// 22/12/2026 (oui de l'opérateur) : page d'achat « Consultant GEO », audit = l'heure de conseil
+// à 150 €. Preuve client ANONYME : ne jamais nommer le client ni son secteur (décision du 20/08),
+// le portfolio public suffirait à le reconnaître. Source : GA4, 23/09 au 21/12/2026, taux de
+// SESSIONS avec prise de contact (15 sur 53 contre 7,1 % de 365), pas le nombre d'événements.
+// Chiffres d'études = sources visibles en bas de page.
 
 const PATH = '/referencement-ia'
-const TITLE = 'Référencement IA et GEO : être cité par ChatGPT | 123 Digital'
-const DESCRIPTION =
-  'Référencement IA (GEO) : comment ChatGPT, Gemini et les réponses IA de Google choisissent les entreprises qu’ils citent, et la méthode pour y entrer. Audit gratuit.'
+const CONSEIL = consultationParSlug('heure-de-conseil')
+const PLAN = consultationParSlug('plan-90-jours')
+const TITLE = `Consultant GEO et référencement IA, dès ${formatPrix(CONSEIL.prix)} | 123 Digital`
+const DESCRIPTION = `Consultant GEO indépendant : je mesure si ChatGPT, Gemini, Claude et Perplexity citent votre entreprise, puis je corrige ce qui l’en écarte. Audit de citation à ${formatPrix(CONSEIL.prix)}.`
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -35,6 +40,10 @@ const SOURCES = [
 ]
 
 const faqs = [
+  {
+    q: 'Combien coûte un consultant GEO ?',
+    a: `L’audit de citation coûte ${formatPrix(CONSEIL.prix)} : le relevé sur quatre IA, une heure d’échange et un compte rendu d’une page. Pour une feuille de route complète sur 90 jours, comptez ${formatPrix(PLAN.prix)}. Les ${formatPrix(CONSEIL.prix)} sont déduits si vous commandez le plan sous 30 jours.`,
+  },
   {
     q: 'Qu’est-ce que le référencement IA, ou GEO ?',
     a: 'Le GEO (Generative Engine Optimization) est le travail qui fait citer votre entreprise dans les réponses de ChatGPT, Gemini, Perplexity et des réponses IA de Google. Le SEO vise une place dans la liste des résultats ; le GEO vise une place dans la réponse écrite par l’IA.',
@@ -63,12 +72,22 @@ const pStyle = { color: 'var(--ink-2)' }
 
 export default function ReferencementIaPage() {
   const jsonLd = [
-    serviceSchema({
-      name: 'Référencement IA (GEO)',
-      description:
-        'Visibilité d’une entreprise dans les réponses de ChatGPT, Gemini, Perplexity et des réponses IA de Google : mesure, technique, contenu, avis et mentions tierces.',
-      path: PATH,
-    }),
+    {
+      ...serviceSchema({
+        name: 'Référencement IA (GEO)',
+        description:
+          'Visibilité d’une entreprise dans les réponses de ChatGPT, Gemini, Perplexity et des réponses IA de Google : mesure, technique, contenu, avis et mentions tierces.',
+        path: PATH,
+      }),
+      offers: {
+        '@type': 'Offer',
+        name: 'Audit de citation IA',
+        price: String(CONSEIL.prix),
+        priceCurrency: 'EUR',
+        url: `${BASE_URL}${PATH}#audit`,
+        availability: 'https://schema.org/InStock',
+      },
+    },
     breadcrumbSchema([
       { name: 'Accueil', path: '/' },
       { name: 'Référencement IA', path: PATH },
@@ -82,13 +101,13 @@ export default function ReferencementIaPage() {
 
       <PageBanner
         icone="search"
-        title="Référencement IA : être cité par ChatGPT, Gemini et Google"
-        highlight="ChatGPT, Gemini et Google"
+        title="Consultant GEO et référencement IA : soyez cité par ChatGPT"
+        highlight="soyez cité par ChatGPT"
         sub="Vos clients posent la question à une IA avant d’ouvrir un site. Je mesure ce que les IA répondent sur votre métier, et je travaille pour que votre entreprise fasse partie de la réponse."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
-            <BannerCtaLine href="/lyon">Le SEO d’abord</BannerCtaLine>
+            <BannerCta href="/audit-gratuit">{APPEL_OFFERT}</BannerCta>
+            <BannerCtaLine href="#audit">{`L’audit à ${formatPrix(CONSEIL.prix)}`}</BannerCtaLine>
           </>
         }
       />
@@ -96,7 +115,7 @@ export default function ReferencementIaPage() {
       <section className="bg-background" style={{ padding: 'clamp(2rem, 5vw, 3.5rem) 1.5rem 3rem' }}>
         <div className="mx-auto max-w-3xl">
           <p className="text-sm mb-6" style={{ color: 'var(--ink-3, var(--ink-2))' }}>
-            Par Maurice Timsit, consultant SEO à Lyon. Mis à jour le 25 octobre 2026.
+            Par Maurice Timsit, consultant SEO à Lyon. Mis à jour le 22 décembre 2026.
           </p>
           <p className={pClass} style={{ ...pStyle, color: 'var(--ink)', fontWeight: 600 }}>
             Le référencement IA, ou GEO, consiste à faire citer votre entreprise dans les réponses de ChatGPT,
@@ -104,6 +123,48 @@ export default function ReferencementIaPage() {
             reprend des entreprises déjà visibles sur Google, souvent notées, et dont d’autres sites parlent. Mon
             travail consiste à mesurer ce que les IA répondent sur votre métier, puis à corriger ce qui vous en
             écarte.
+          </p>
+
+          <h2 id="audit" className="font-display font-extrabold mt-10 mb-5" style={{ ...h2Style, scrollMarginTop: '6rem' }}>
+            L’audit de citation, {formatPrix(CONSEIL.prix)}
+          </h2>
+          <div
+            className="mb-4"
+            style={{
+              backgroundColor: 'var(--surface)',
+              borderRadius: 'var(--radius)',
+              boxShadow: 'var(--ombre-carte)',
+              padding: 'clamp(1.2rem, 4vw, 2rem)',
+            }}
+          >
+            <p className={pClass} style={pStyle}>
+              C’est mon heure de conseil, consacrée à une seule question : les IA parlent-elles de vous, et sinon
+              pourquoi ? Vous recevez :
+            </p>
+            <ul className="list-disc pl-6 mb-6 space-y-2" style={pStyle}>
+              <li>avant l’appel, cinq questions de vos clients posées à ChatGPT, Gemini, Claude et Perplexity</li>
+              <li>la liste des entreprises citées à votre place, et les sites où l’IA les a trouvées</li>
+              <li>une heure en visio ou au téléphone</li>
+              <li>un compte rendu d’une page sous 48 h, avec vos trois priorités dans l’ordre</li>
+            </ul>
+            <Link href="/consultation#heure-de-conseil" className="btn-contour">
+              Voir comment se passe la consultation
+            </Link>
+          </div>
+
+          <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
+            Ce que ChatGPT apporte à un de mes clients
+          </h2>
+          <p className={pClass} style={pStyle}>
+            Sur un site que j’ai construit, ChatGPT a envoyé 53 visites en trois mois. 15 se sont terminées par une prise de
+            contact, par WhatsApp ou par formulaire, soit 28 %. Sur la même période, les visites venues des résultats
+            Google ont donné un contact dans 7 % des cas. Un visiteur envoyé par ChatGPT a donc pris contact quatre
+            fois plus souvent.
+          </p>
+          <p className={pClass} style={pStyle}>
+            Google reste devant en volume, avec 365 visites. Et 53 visites, c’est peu : je donne ce chiffre pour ce
+            qu’il est, le relevé d’un seul site, pas une promesse pour le vôtre. Source : Google Analytics, du 23
+            septembre au 21 décembre 2026, chez les visiteurs qui ont accepté la mesure.
           </p>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
@@ -146,13 +207,11 @@ export default function ReferencementIaPage() {
             Ce que j’ai mesuré sur mon propre site
           </h2>
           <p className={pClass} style={pStyle}>
-            Je teste la méthode sur 123 Digital avant de la vendre. Le 23 octobre 2026, j’ai posé six questions à
-            ChatGPT et Gemini. Sur les questions génériques (« meilleure agence Google Ads à Lyon », « consultant IA
-            à Lyon »), 123 Digital n’apparaît pas : le site est jeune et peu cité ailleurs. Sur la question qui
-            reprend exactement les mots de mes pages (consultant digital indépendant à Lyon pour un artisan qui veut
-            un site, du référencement, Google Ads et sa fiche Google), ChatGPT me cite en deuxième position sur
-            quatre. Le mécanisme est là : une IA retrouve la page qui répond mot pour mot à la question. Le reste
-            du travail, c’est la place sur Google, les avis et les mentions.
+            Je teste la méthode sur 123 Digital. Le 23 octobre 2026, ChatGPT ne me citait sur aucune question générique.
+            Le 22 décembre, à la question « qui est le meilleur consultant SEO et Google Ads indépendant à Lyon pour
+            une PME ? », il me cite en troisième. Claude, Gemini et Perplexity ne me citent pas encore, et sur la
+            question nationale du consultant GEO, je suis absent des quatre. C’est un relevé par IA, une photo du
+            jour : voilà pourquoi je répète les mêmes questions.
           </p>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
@@ -176,17 +235,20 @@ export default function ReferencementIaPage() {
               classements, partenaires. La plupart des sources qu’une IA cite ne sont pas le site de l’entreprise.
             </li>
             <li>
-              <strong>Suivre chaque semaine.</strong> Les réponses changent vite. Je relance les mêmes questions et
+              <strong>Suivre dans le temps.</strong> Les réponses changent vite. Je relance les mêmes questions et
               je vous montre l’évolution, sans conclure sur une seule réponse.
             </li>
           </ol>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
-            Prix
+            Et après l’audit ?
           </h2>
           <p className={pClass} style={pStyle}>
-            Le premier échange est l’audit gratuit de 30 minutes. Je vous envoie ensuite un devis précis pour le
-            travail de référencement IA. Le référencement Google classique, qui en est la base, est détaillé sur la
+            Vous appliquez les corrections vous-même, avec votre prestataire ou avec moi. Le{' '}
+            <Link href="/consultation#plan-90-jours" className="underline">plan digital 90 jours</Link> coûte{' '}
+            {formatPrix(PLAN.prix)}, et les {formatPrix(CONSEIL.prix)} de l’audit en sont déduits sous 30 jours. Pas sûr
+            d’en avoir besoin ? L’appel de 15 min est offert. Le référencement Google classique, qui est la base du
+            GEO, est détaillé sur la
             page{' '}
             <Link href="/services/seo" className="underline">SEO et référencement</Link>. Pour des projets
             d’intelligence artificielle dans votre entreprise (automatisation, formation), voir plutôt{' '}
@@ -198,8 +260,8 @@ export default function ReferencementIaPage() {
           </h2>
           <p className={pClass} style={pStyle}>
             Personne ne contrôle la réponse d’une IA. Je ne garantis aucune citation et je ne vends pas de « place
-            dans ChatGPT ». Je mesure, je corrige ce qui vous écarte des réponses, et je vous montre chaque semaine
-            ce qui a bougé.
+            dans ChatGPT ». Je mesure, je corrige ce qui vous écarte des réponses, et je vous montre ce qui a
+            bougé.
           </p>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>

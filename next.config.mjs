@@ -2,6 +2,8 @@
 // Seul fichier de configuration lu par Next. next.config.ts, ignoré car .mjs passe avant,
 // est supprimé le 25/10 et ses réglages d'images sont repris ici.
 const nextConfig = {
+  // Plusieurs gabarits racine (un par langue) : la page 404 vit dans app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],

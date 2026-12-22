@@ -16,7 +16,7 @@ interface BreadcrumbProps {
 
 export function Breadcrumb({ items, tone = 'clair' }: BreadcrumbProps) {
   const surVert = tone === 'vert'
-  const couleurBase = surVert ? 'oklch(0.985 0.003 150 / 72%)' : 'var(--ink-2)'
+  const couleurBase = surVert ? 'oklch(0.985 0.003 150 / 90%)' : 'var(--ink-2)'
   const couleurSeparateur = surVert ? 'oklch(0.985 0.003 150 / 45%)' : 'var(--ink-3)'
   const couleurActuelle = surVert ? 'var(--on-brand)' : 'var(--ink)'
   const schemaItems = items.map((item, i) => ({

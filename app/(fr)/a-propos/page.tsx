@@ -52,7 +52,7 @@ export default function AProposPage() {
           </>
         }
       >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', color: 'var(--ink-2)' }}>
+        <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', marginInline: 'auto', color: 'oklch(0.985 0.003 150 / 86%)' }}>
           Basé à Lyon, j&apos;accompagne des entreprises de la métropole et de toute la France.
           Mon approche : comprendre votre activité avant de toucher au digital.
         </p>

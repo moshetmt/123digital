@@ -1,12 +1,16 @@
 import type { Metadata } from 'next'
 import { BASE_URL } from '@/lib/schema'
+import { metadonneesRacine } from '@/lib/metadonnees-racine'
+import { Racine } from '@/components/layout/Racine'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { CallBar } from '@/components/layout/CallBar'
 import { languesPour } from '@/data/hreflang'
 
+export { viewportRacine as viewport } from '@/lib/metadonnees-racine'
+
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  ...metadonneesRacine,
   title: {
     default: '123 Digital Lyon · Digital Growth Expert for SMEs',
     // Meme correctif que le layout francais : les pages /en finissent deja par
@@ -36,11 +40,11 @@ export const metadata: Metadata = {
 
 export default function EnLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
+    <Racine lang="en">
       <Header lang="en" />
       <main>{children}</main>
       <Footer lang="en" />
       <CallBar lang="en" />
-    </>
+    </Racine>
   )
 }

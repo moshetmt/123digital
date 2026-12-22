@@ -15,7 +15,7 @@ import { consultationParSlug, formatPrix, APPEL_OFFERT } from '@/data/consultati
 // 22/12/2026 (oui de l'opérateur) : page d'achat « Consultant GEO », audit = l'heure de conseil
 // à 150 €. Preuve client ANONYME : ne jamais nommer le client ni son secteur (décision du 20/08),
 // le portfolio public suffirait à le reconnaître. Source : GA4, 23/09 au 21/12/2026, taux de
-// SESSIONS avec prise de contact (15 sur 53 contre 7,1 % de 365), pas le nombre d'événements.
+// SESSIONS avec prise de contact (15 sur 53 contre 7,1 % de 365), pas le nombre d'événements.
 // Chiffres d'études = sources visibles en bas de page.
 
 const PATH = '/referencement-ia'
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
 }
 
 const SOURCES = [
-  { label: 'Ahrefs, « 1 mois d’AI Overviews en France et déjà −23,1 % de taux de clics », 2026', href: 'https://ahrefs.com/fr/blog/baisse-clics-ai-overviews-france/' },
+  { label: 'Ahrefs, « 1 mois d’AI Overviews en France et déjà −23,1 % de taux de clics », 2026', href: 'https://ahrefs.com/fr/blog/baisse-clics-ai-overviews-france/' },
   { label: 'Zarla, « AI Visibility Index », août 2026 (1 851 entreprises locales)', href: 'https://www.zarla.com/guides/ai-visibility-index' },
-  { label: 'LYVIA, « Baromètre 2026 : 37,7 % des PME françaises sont invisibles pour l’IA », août 2026', href: 'https://lyv-ia.com/articles/barometre-visibilite-ia-pme-2026' },
+  { label: 'LYVIA, « Baromètre 2026 : 37,7 % des PME françaises sont invisibles pour l’IA », août 2026', href: 'https://lyv-ia.com/articles/barometre-visibilite-ia-pme-2026' },
   { label: 'Leptidigital, étude Similarweb sur les marques citées par ChatGPT', href: 'https://www.leptidigital.fr/webmarketing/seo/etude-geo-marques-citees-chatgpt-plus-de-visites-90829/' },
   { label: 'Journal du Net, « GEO : comment suivre et optimiser sa visibilité IA »', href: 'https://www.journaldunet.com/seo/1555503-geo-comment-suivre-et-optimiser-sa-visibilite-ia/' },
 ]
@@ -145,7 +145,7 @@ export default function ReferencementIaPage() {
               <li>avant l’appel, cinq questions de vos clients posées à ChatGPT, Gemini, Claude et Perplexity</li>
               <li>la liste des entreprises citées à votre place, et les sites où l’IA les a trouvées</li>
               <li>une heure en visio ou au téléphone</li>
-              <li>un compte rendu d’une page sous 48 h, avec vos trois priorités dans l’ordre</li>
+              <li>un compte rendu d’une page sous 48 h, avec vos trois priorités dans l’ordre</li>
             </ul>
             <Link href="/consultation#heure-de-conseil" className="btn-contour">
               Voir comment se passe la consultation
@@ -157,8 +157,8 @@ export default function ReferencementIaPage() {
           </h2>
           <p className={pClass} style={pStyle}>
             Sur un site que j’ai construit, ChatGPT a envoyé 53 visites en trois mois. 15 se sont terminées par une prise de
-            contact, par WhatsApp ou par formulaire, soit 28 %. Sur la même période, les visites venues des résultats
-            Google ont donné un contact dans 7 % des cas. Un visiteur envoyé par ChatGPT a donc pris contact quatre
+            contact, par WhatsApp ou par formulaire, soit 28 %. Sur la même période, les visites venues des résultats
+            Google ont donné un contact dans 7 % des cas. Un visiteur envoyé par ChatGPT a donc pris contact quatre
             fois plus souvent.
           </p>
           <p className={pClass} style={pStyle}>
@@ -173,8 +173,8 @@ export default function ReferencementIaPage() {
           <p className={pClass} style={pStyle}>
             Google affiche ses réponses IA en France depuis le 22 juillet 2026. Ahrefs a suivi 963 sites français :
             sur ceux dont plus d’un cinquième des requêtes déclenchent une réponse IA, le taux de clic médian a
-            baissé de 23,1 % en neuf jours. Sur l’ensemble du panel, la baisse médiane des clics est de 8,8 %, et
-            de 12,3 % pour les sites en .fr. Être en première page compte toujours, mais une partie des clients lit
+            baissé de 23,1 % en neuf jours. Sur l’ensemble du panel, la baisse médiane des clics est de 8,8 %, et
+            de 12,3 % pour les sites en .fr. Être en première page compte toujours, mais une partie des clients lit
             la réponse et ne clique plus.
           </p>
 
@@ -185,7 +185,7 @@ export default function ReferencementIaPage() {
             <li>
               <strong>Il faut déjà être sur Google.</strong> L’étude Zarla d’août 2026 a interrogé ChatGPT et Google
               AI Mode sur 1 851 entreprises locales, toutes dans les 20 premiers résultats Google de leur métier et
-              de leur ville. Moins de la moitié (43,65 %) ont été citées par au moins une des deux IA.
+              de leur ville. Moins de la moitié (43,65 %) ont été citées par au moins une des deux IA.
             </li>
             <li>
               <strong>Le nombre d’avis départage.</strong> Dans la même étude, les entreprises citées avaient une
@@ -193,7 +193,7 @@ export default function ReferencementIaPage() {
               contre 4,8.
             </li>
             <li>
-              <strong>Une IA ne répond pas comme l’autre.</strong> Seules 9,8 % des entreprises étaient citées par
+              <strong>Une IA ne répond pas comme l’autre.</strong> Seules 9,8 % des entreprises étaient citées par
               les deux IA à la fois. Mesurer sur un seul outil ne dit rien des autres.
             </li>
             <li>
@@ -247,7 +247,7 @@ export default function ReferencementIaPage() {
             Vous appliquez les corrections vous-même, avec votre prestataire ou avec moi. Le{' '}
             <Link href="/consultation#plan-90-jours" className="underline">plan digital 90 jours</Link> coûte{' '}
             {formatPrix(PLAN.prix)}, et les {formatPrix(CONSEIL.prix)} de l’audit en sont déduits sous 30 jours. Pas sûr
-            d’en avoir besoin ? L’appel de 15 min est offert. Le référencement Google classique, qui est la base du
+            d’en avoir besoin ? L’appel de 15 min est offert. Le référencement Google classique, qui est la base du
             GEO, est détaillé sur la
             page{' '}
             <Link href="/services/seo" className="underline">SEO et référencement</Link>. Pour des projets

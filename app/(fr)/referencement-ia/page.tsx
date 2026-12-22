@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Bot, Check, ChevronDown, MapPin, MessageSquareText, Search } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -124,6 +125,16 @@ function Bloc({ id, pale, children }: { id?: string; pale?: boolean; children: R
   )
 }
 
+/** Illustration de la charte : à droite du texte sur ordinateur, sous le titre sur téléphone. */
+function AvecImage({ src, children }: { src: string; children: React.ReactNode }) {
+  return (
+    <div className="sm:flex sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-10">
+      <Image src={src} alt="" width={260} height={260} className="w-40 sm:w-64 h-auto mb-6 sm:mb-0 shrink-0" />
+      <div>{children}</div>
+    </div>
+  )
+}
+
 function Titre({ debut, fin }: { debut: string; fin: string }) {
   return (
     <h2 className="font-display font-extrabold mb-4" style={h2Style}>
@@ -176,7 +187,7 @@ export default function ReferencementIaPage() {
       />
 
       <Bloc>
-        <Titre debut="ChatGPT amène des clients." fin="Je l’ai mesuré." />
+        <Titre debut="ChatGPT amène des clients." fin="Je l’ai mesuré." />
         <p className="mb-6" style={pStyle}>Visites qui finissent par une prise de contact, sur un site que j’ai construit :</p>
         <dl className="p-6 sm:p-8 flex flex-col gap-6" style={carte}>
           {[
@@ -207,6 +218,7 @@ export default function ReferencementIaPage() {
       <Bloc id="audit" pale>
         <Titre debut="L’audit de citation," fin={formatPrix(CONSEIL.prix)} />
         <p className="mb-6" style={pStyle}>Une heure de conseil sur une seule question : les IA parlent-elles de vous ?</p>
+        <AvecImage src="/images/illustrations/etape-1-appel.webp">
         <ul className="flex flex-col gap-5 mb-7">
           {AUDIT.map((l) => (
             <li key={l.titre} className="flex gap-3.5">
@@ -219,6 +231,7 @@ export default function ReferencementIaPage() {
           ))}
         </ul>
         <Link href="/consultation#heure-de-conseil" className="btn-plein">Voir la consultation</Link>
+        </AvecImage>
       </Bloc>
 
       <Bloc>
@@ -290,7 +303,8 @@ export default function ReferencementIaPage() {
 
       <Bloc pale>
         <Titre debut="Ma méthode," fin="en cinq étapes" />
-        <ol className="flex flex-col gap-6 mt-6">
+        <AvecImage src="/images/illustrations/etape-3-mise-en-oeuvre.webp">
+        <ol className="flex flex-col gap-6">
           {ETAPES.map((e, i) => (
             <li key={e.titre} className="flex gap-5">
               <span aria-hidden style={{ ...chiffreStyle, color: 'var(--brand)', fontSize: '1.9rem', width: '1.5rem', flexShrink: 0 }}>{i + 1}</span>
@@ -301,6 +315,7 @@ export default function ReferencementIaPage() {
             </li>
           ))}
         </ol>
+        </AvecImage>
       </Bloc>
 
       <Bloc>

@@ -134,13 +134,13 @@ export default async function VillePage({ params }: PageProps) {
             fontSize: '0.85rem',
             lineHeight: 1.65,
             maxWidth: '62ch',
-            color: 'var(--ink-2)',
+            color: 'oklch(0.985 0.003 150 / 86%)',
           }}
         >
           {ville.population.toLocaleString('fr-FR')} habitants · {ville.departement} · {ville.region}.{' '}
           Les entreprises de {ville.nom} cherchent un{' '}
           {ville.keywords[0] ?? `consultant digital à ${ville.nom}`}
-          {ville.keywords[2] ? `, un expert en ${ville.keywords[2]}` : ''} ou un accompagnement
+          {ville.keywords[2] ? `, un expert en ${ville.keywords[2]}` : ''}{' '}ou un accompagnement
           complet pour se démarquer en ligne. Je connais les spécificités de ce marché et
           j&apos;adapte chaque stratégie à la taille et au secteur de votre entreprise.
           {/* Les requêtes SEO de l'Ain vont à la page dédiée (12/10) ; ces deux pages gardent le généraliste. */}

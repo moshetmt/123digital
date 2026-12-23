@@ -108,7 +108,7 @@ export default function PlanDuSitePage() {
                       <li key={c}>
                         <Link
                           href={c}
-                          className="inline-flex items-center hover:underline"
+                          className="inline-flex items-center py-2 hover:underline"
                           style={{ color: 'var(--brand)', fontSize: '0.95rem', lineHeight: 1.4, minHeight: 44 }}
                         >
                           {LIBELLES[c] ?? c.slice(1).replace(/[-/]/g, ' ')}

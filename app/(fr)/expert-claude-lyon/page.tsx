@@ -37,9 +37,8 @@ const chiffres = [
 ]
 
 const chantiers = [
-  { nom: 'Clim69, climatisation', slug: 'clim69', texte: 'Chaque demande de devis arrive dans une feuille que le gérant lit sur son téléphone.' },
-  { nom: 'Habad Étudiants Lyon', slug: 'habad-etudiants-lyon', texte: 'Le formulaire gère les places aux repas et se ferme avant les fêtes.' },
-  { nom: 'Cours d’anglais esthétique', slug: 'cours-anglais-esthetique', texte: 'Les fiches de cours sortent en PDF, prêtes à imprimer.' },
+  { nom: 'Clim69, climatisation', slug: 'clim69', alt: 'Site Clim69 sur ordinateur et téléphone', texte: 'Chaque demande de devis arrive dans une feuille que le gérant lit sur son téléphone.' },
+  { nom: 'Cours d’anglais esthétique', slug: 'cours-anglais-esthetique', alt: 'Trois fiches de cours d’anglais prêtes à imprimer', texte: 'Les fiches de cours sortent en PDF, prêtes à imprimer.' },
 ]
 
 const etapes = [
@@ -217,7 +216,7 @@ export default function ExpertClaudeLyonPage() {
               <Link href={`/realisations/${c.slug}`} className="block">
                 <Image
                   src={`/images/realisations/${c.slug}-maquette.webp`}
-                  alt={`Site ${c.nom} sur ordinateur et téléphone`}
+                  alt={c.alt}
                   width={1600}
                   height={1000}
                   sizes="(min-width: 640px) 372px, 100vw"

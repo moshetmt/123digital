@@ -324,6 +324,21 @@ export default function ReferencementIaPage() {
             </li>
           ))}
         </ul>
+        <figure className="mt-8 sm:max-w-md">
+          <Image
+            src="/images/reponse-chatgpt-2026-12-23.webp"
+            alt="Extrait de ChatGPT : 4. Maurice Timsit, 123 Digital, note 5 sur 86 avis, consultant indépendant depuis 2017, SEO local, Google Ads et stratégie digitale."
+            width={799}
+            height={471}
+            sizes="(min-width: 640px) 448px, 100vw"
+            className="w-full h-auto"
+            style={{ borderRadius: '1.25rem' }}
+          />
+          <figcaption className="mt-3 text-sm" style={pStyle}>
+            Extrait de la réponse de ChatGPT le lendemain, depuis mon téléphone. Cette fois, je suis 4e. Gemini ne me
+            cite toujours pas.
+          </figcaption>
+        </figure>
         <p className="mt-5" style={pStyle}>
           En octobre, <strong style={{ color: 'var(--ink)' }}>aucune ne me citait</strong> sur ce type de question. Sur la
           question nationale du consultant GEO, je suis encore absent des quatre.

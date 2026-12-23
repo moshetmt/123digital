@@ -47,9 +47,8 @@ export function BandeauCookies() {
     const el = boite.current
     if (!el) return
     const racine = document.documentElement
-    const publier = () => racine.style.setProperty('--bandeau-h', `${el.offsetHeight}px`)
-    publier()
-    const obs = new ResizeObserver(publier)
+    // Hauteur donnée par l'observateur : lire offsetHeight ici forçait un calcul de toute la page (23/12).
+    const obs = new ResizeObserver(([e]) => racine.style.setProperty('--bandeau-h', `${Math.round(e.borderBoxSize[0].blockSize)}px`))
     obs.observe(el)
     return () => {
       obs.disconnect()

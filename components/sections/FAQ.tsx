@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import Image from 'next/image'
 import { ChevronDown } from 'lucide-react'
 import { getHomeFaqs } from '@/data/faq'
@@ -26,19 +27,19 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
         <span style={{ fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: '0.92rem', color: 'var(--ink)', flex: 1 }}>
           {question}
         </span>
-        <motion.span
+        <m.span
           animate={{ rotate: open ? 180 : 0 }}
           transition={{ duration: 0.25, ease: EASE }}
           style={{ flexShrink: 0, display: 'flex', color: open ? 'var(--brand)' : 'var(--ink-3)' }}
           aria-hidden
         >
           <ChevronDown size={17} strokeWidth={2} />
-        </motion.span>
+        </m.span>
       </button>
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             key="content"
             initial={{ height: 0, opacity: 0, filter: 'blur(6px)' }}
             animate={{ height: 'auto', opacity: 1, filter: 'blur(0px)' }}
@@ -49,7 +50,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
             <div style={{ padding: '0 1.3rem 1.3rem', color: 'var(--ink-2)', fontSize: '0.9rem', lineHeight: 1.6 }}>
               {answer}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

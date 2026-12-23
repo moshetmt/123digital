@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Rethink_Sans } from 'next/font/google'
 import { BandeauCookies } from '@/components/layout/BandeauCookies'
+import { Mouvement } from '@/components/layout/Mouvement'
 import Script from 'next/script'
 import './globals.css'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -158,7 +159,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd schema={[personSchema(), localBusinessSchema(), webSiteSchema()]} />
       </head>
       <body className="min-h-screen bg-background text-foreground font-sans antialiased">
-        {children}
+        <Mouvement>{children}</Mouvement>
         {/* Provenance des leads (gclid, utm) memorisee des la premiere page vue */}
         <LeadSource />
         <BandeauCookies />

@@ -351,6 +351,13 @@ const en: CvContent = {
         results: 'An identity kit a designer can read and defend, and stories you recognize at first glance',
         tags: ['Brand guidelines', 'Logo', 'Instagram', 'Paris 17th'],
       },
+      'appli-mivtsaim': {
+        sector: 'Nonprofit · Lyon',
+        description:
+          'A walking-route app for the volunteers of a nonprofit: map, directions, and the outcome noted at every door. It installs on the phone without an app store.',
+        results: 'A route of ten addresses in walking order, shared in one message',
+        tags: ['Web app', 'Custom tool', 'Map', 'Lyon'],
+      },
       'cours-anglais-esthetique': {
         sector: 'Teaching · Vocational high school',
         description:

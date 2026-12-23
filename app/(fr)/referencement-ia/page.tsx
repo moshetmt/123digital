@@ -332,7 +332,7 @@ export default function ReferencementIaPage() {
             height={471}
             sizes="(min-width: 640px) 448px, 100vw"
             className="w-full h-auto"
-            style={{ borderRadius: '1.25rem' }}
+            style={{ borderRadius: '1.25rem', backgroundColor: '#000', padding: '1.1rem 1.25rem' }}
           />
           <figcaption className="mt-3 text-sm" style={pStyle}>
             Extrait de la réponse de ChatGPT le lendemain, depuis mon téléphone. Cette fois, je suis 4e. Gemini ne me

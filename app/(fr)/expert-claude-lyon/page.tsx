@@ -1,13 +1,16 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
+import { Check, ChevronDown } from 'lucide-react'
+import { NoteGoogle } from '@/components/sections/NoteGoogle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
-import { AVIS_GOOGLE } from '@/lib/avis-google'
 
 // Chiffres de la section « Preuves » relevés le 23/12/2026 dans ads-os : 24 agents, 236 scripts Python,
-// 11 tâches Windows « Routine-* ». Ne rien écrire qui laisse croire à un lien officiel avec Anthropic.
+// 11 tâches Windows « Routine-* ». Mise en page reprise de /referencement-ia (retour de l'opérateur du
+// 23/12 : « il n'y a vraiment aucune image »). Ne rien écrire qui laisse croire à un lien officiel avec Anthropic.
 
 export const metadata: Metadata = {
   title: 'Expert Claude à Lyon pour artisans et PME | 123 Digital',
@@ -22,55 +25,28 @@ export const metadata: Metadata = {
 }
 
 const besoins = [
-  {
-    num: '01',
-    title: 'Installer Claude chez vous',
-    desc: 'On choisit la formule adaptée, je règle Claude sur votre métier : vos tarifs, vos modèles de devis, votre façon d’écrire. On décide aussi ensemble quelles données il peut lire et lesquelles restent dehors.',
-  },
-  {
-    num: '02',
-    title: 'Automatiser avec Claude Code',
-    desc: 'Claude Code écrit et fait tourner des programmes. Je m’en sers pour construire l’outil qui vous manque : tri des demandes, préparation des réponses, rapports, fiches à imprimer.',
-  },
-  {
-    num: '03',
-    title: 'Former votre équipe',
-    desc: 'Une prise en main sur vos dossiers du moment. Chacun repart avec ses consignes prêtes et sait repérer une réponse fausse.',
-  },
+  { titre: 'Installer Claude chez vous', texte: 'Réglé sur vos tarifs, vos modèles de devis et votre façon d’écrire.' },
+  { titre: 'Automatiser avec Claude Code', texte: 'Je construis l’outil qui vous manque : tri des demandes, réponses préparées, rapports.' },
+  { titre: 'Former votre équipe', texte: 'Sur vos dossiers du moment. Chacun apprend à repérer une réponse fausse.' },
 ]
 
-const preuves = [
-  {
-    titre: 'Mon agence tourne avec Claude Code',
-    desc: '24 agents spécialisés, plus de 200 scripts et 11 tâches programmées : contrôle des sites chaque jour, analyse des comptes Google Ads, suivi du référencement. Je relis et je décide, Claude exécute.',
-    href: '/realisations',
-    label: 'Voir les réalisations',
-  },
-  {
-    titre: 'Un climatiseur de la métropole lyonnaise',
-    desc: 'Chaque demande de devis du site arrive dans une feuille que le gérant lit sur son téléphone, avec un filtre qui écarte les envois suspects.',
-    href: '/realisations/clim69',
-    label: 'Voir le chantier Clim69',
-  },
-  {
-    titre: 'Une association étudiante à Lyon',
-    desc: 'Le formulaire gère les places aux repas et se ferme avant les fêtes. Les messages d’anniversaire sont préparés par un outil, puis envoyés par un humain.',
-    href: '/realisations/habad-etudiants-lyon',
-    label: 'Voir le chantier Habad Étudiants Lyon',
-  },
-  {
-    titre: 'Des cours d’anglais pour esthéticiennes',
-    desc: 'Un script produit les fiches de cours en PDF, prêtes à imprimer. L’enseignante change le contenu, la mise en page se refait seule.',
-    href: '/realisations/cours-anglais-esthetique',
-    label: 'Voir le chantier Cours 2.0',
-  },
+const chiffres = [
+  { chiffre: '24', texte: 'agents spécialisés' },
+  { chiffre: '200+', texte: 'scripts' },
+  { chiffre: '11', texte: 'tâches programmées' },
+]
+
+const chantiers = [
+  { nom: 'Clim69, climatisation', slug: 'clim69', texte: 'Chaque demande de devis arrive dans une feuille que le gérant lit sur son téléphone.' },
+  { nom: 'Habad Étudiants Lyon', slug: 'habad-etudiants-lyon', texte: 'Le formulaire gère les places aux repas et se ferme avant les fêtes.' },
+  { nom: 'Cours d’anglais esthétique', slug: 'cours-anglais-esthetique', texte: 'Les fiches de cours sortent en PDF, prêtes à imprimer.' },
 ]
 
 const etapes = [
-  { num: '1', title: 'Appel de 15 minutes, offert', desc: 'Vous me racontez les tâches qui vous prennent vos soirées. Je vous dis si Claude peut les faire.' },
-  { num: '2', title: 'Une tâche pour commencer', desc: 'On prend celle qui vous coûte le plus de temps. Le prix est écrit avant de démarrer.' },
-  { num: '3', title: 'Réglage sur vos dossiers', desc: 'J’installe, vous testez sur de vrais cas, on corrige. Les comptes sont à votre nom.' },
-  { num: '4', title: 'Prise en main', desc: 'Une séance avec l’équipe, un mode d’emploi court, et je reste joignable ensuite.' },
+  { titre: 'Appel de 15 minutes, offert', texte: 'Vous me racontez les tâches qui prennent vos soirées. Je vous dis si Claude peut les faire.' },
+  { titre: 'Une tâche pour commencer', texte: 'Celle qui vous coûte le plus de temps. Le prix est écrit avant de démarrer.' },
+  { titre: 'Réglage sur vos dossiers', texte: 'Vous testez sur de vrais cas, on corrige. Les comptes sont à votre nom.' },
+  { titre: 'Prise en main', texte: 'Une séance avec l’équipe et un mode d’emploi court.' },
 ]
 
 const faqs = [
@@ -99,6 +75,41 @@ const faqs = [
     a: 'On le règle avant de commencer : quelle formule, quels réglages de confidentialité, quels documents Claude peut lire. Les dossiers sensibles restent dehors tant que ce point n’est pas tranché par écrit.',
   },
 ]
+
+const h2Style = { fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.12 }
+const pStyle = { color: 'var(--ink-2)', lineHeight: 1.55 }
+const carte = { backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }
+const vert = { color: 'var(--brand)' }
+const chiffreStyle = { fontWeight: 800, letterSpacing: '-0.03em', lineHeight: 1, color: 'var(--brand-strong)' }
+
+function Bloc({ pale, children }: { pale?: boolean; children: React.ReactNode }) {
+  return (
+    <section
+      className={pale ? undefined : 'bg-background'}
+      style={{ backgroundColor: pale ? 'var(--surface-3)' : undefined, padding: 'clamp(2.75rem, 7vw, 4.5rem) 1.5rem' }}
+    >
+      <div className="mx-auto max-w-3xl">{children}</div>
+    </section>
+  )
+}
+
+/** Illustration de la charte : à droite du texte sur ordinateur, sous le titre sur téléphone. */
+function AvecImage({ src, children }: { src: string; children: React.ReactNode }) {
+  return (
+    <div className="sm:flex sm:flex-row-reverse sm:items-center sm:justify-between sm:gap-10">
+      <Image src={src} alt="" width={260} height={260} className="w-40 sm:w-64 h-auto mb-6 sm:mb-0 shrink-0" />
+      <div>{children}</div>
+    </div>
+  )
+}
+
+function Titre({ debut, fin }: { debut: string; fin: string }) {
+  return (
+    <h2 className="font-display font-extrabold mb-4" style={h2Style}>
+      {debut} <span style={vert}>{fin}</span>
+    </h2>
+  )
+}
 
 export default function ExpertClaudeLyonPage() {
   const jsonLd = [
@@ -130,7 +141,7 @@ export default function ExpertClaudeLyonPage() {
         icone="cpu"
         title="Expert Claude à Lyon pour artisans et PME"
         highlight="Claude à Lyon"
-        sub="J’installe Claude dans votre entreprise, je le règle sur vos dossiers et je montre à votre équipe comment s’en servir. Un seul interlocuteur, Maurice Timsit."
+        sub="J’installe Claude dans votre entreprise, je le règle sur vos dossiers et je forme votre équipe."
         actions={
           <>
             <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
@@ -139,123 +150,127 @@ export default function ExpertClaudeLyonPage() {
         }
       />
 
-      {/* Réponse directe */}
-      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: 'clamp(2rem, 5vw, 3.5rem) 1.5rem clamp(2.25rem, 6vw, 4rem)' }}>
-        <div className="mx-auto max-w-5xl">
-          <h2
-            className="font-display font-extrabold mb-6"
-            style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', color: 'var(--ink)', letterSpacing: '-0.02em' }}
-          >
-            Que fait un expert Claude<br />
-            <span style={{ color: 'var(--brand)' }}>pour une PME à Lyon ?</span>
-          </h2>
-          <p className="text-base leading-relaxed mb-8 max-w-3xl" style={{ color: 'var(--ink-2)' }}>
-            Il installe Claude, l&apos;intelligence artificielle d&apos;Anthropic, et le règle pour qu&apos;il travaille sur vos
-            dossiers. Je suis Maurice Timsit, consultant digital à Lyon depuis 2017, et je fais tourner ma propre agence avec
-            Claude Code tous les jours. Ma fiche Google affiche {AVIS_GOOGLE.note} sur{' '}
-            <a href={AVIS_GOOGLE.url} target="_blank" rel="noopener noreferrer" className="underline">{AVIS_GOOGLE.nombre} avis</a>,
-            tous services confondus. Pour un projet avec d&apos;autres outils, voyez la page{' '}
-            <Link href="/consultant-ia-lyon" className="underline">consultant IA à Lyon</Link>.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {besoins.map((item) => (
-              <div
-                key={item.num}
-                className="rounded p-7"
-                style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }}
-              >
-                <div className="text-xs font-bold mb-4" style={{ color: 'var(--ink-3)', letterSpacing: '0.1em' }}>{item.num}</div>
-                <h3 className="font-display font-extrabold text-base mb-3" style={{ color: 'var(--ink)', letterSpacing: '-0.01em' }}>{item.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>{item.desc}</p>
-              </div>
-            ))}
+      <Bloc pale>
+        <div className="sm:flex sm:items-center sm:gap-12">
+          <Image
+            src="/images/maurice-timsit-portrait.jpg"
+            alt="Maurice Timsit, consultant Claude et IA à Lyon"
+            width={1000}
+            height={1250}
+            sizes="(min-width: 640px) 320px, 100vw"
+            className="w-full sm:w-80 h-auto mb-7 sm:mb-0 shrink-0"
+            style={{ borderRadius: 'var(--radius)' }}
+          />
+          <div>
+            <Titre debut="Vous me parlez" fin="à moi" />
+            <p style={pStyle}>
+              <strong style={{ color: 'var(--ink)' }}>Maurice Timsit</strong>, consultant indépendant à Lyon depuis 2017.
+            </p>
+            <p className="mt-3 mb-5" style={pStyle}>Je fais tourner ma propre agence avec Claude Code, tous les jours.</p>
+            <NoteGoogle />
           </div>
         </div>
-      </section>
+      </Bloc>
 
-      {/* Preuves */}
-      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 6rem' }}>
-        <div className="mx-auto max-w-5xl">
-          <h2
-            className="font-display font-extrabold mb-4"
-            style={{ fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', color: 'var(--ink)', letterSpacing: '-0.02em' }}
-          >
-            Ce que j&apos;ai déjà construit<br />
-            <span style={{ color: 'var(--brand)' }}>pour mon agence et pour mes clients</span>
-          </h2>
-          <p className="text-sm mb-10 max-w-3xl" style={{ color: 'var(--ink-2)' }}>
-            Chaque chantier est raconté en détail dans les réalisations, avec ce qui a été construit, ce qui a cassé et ce qui a été refait.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {preuves.map((p) => (
-              <div
-                key={p.href + p.titre}
-                className="flex flex-col rounded p-6"
-                style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }}
-              >
-                <h3 className="font-display font-extrabold text-base mb-2" style={{ color: 'var(--ink)', letterSpacing: '-0.01em' }}>{p.titre}</h3>
-                <p className="text-sm leading-relaxed mb-5" style={{ color: 'var(--ink-2)' }}>{p.desc}</p>
-                <Link href={p.href} className="btn-contour mt-auto self-start">{p.label}</Link>
-              </div>
+      <Bloc>
+        <Titre debut="Que fait un expert Claude" fin="pour une PME à Lyon ?" />
+        <p className="mb-6" style={pStyle}>
+          Il installe Claude, l&apos;intelligence artificielle d&apos;Anthropic, et le règle pour qu&apos;il travaille sur vos
+          dossiers.
+        </p>
+        <AvecImage src="/images/illustrations/service-automatisation-marketing.webp">
+          <ul className="flex flex-col gap-5">
+            {besoins.map((l) => (
+              <li key={l.titre} className="flex gap-3.5">
+                <Check size={22} strokeWidth={3} aria-hidden style={{ ...vert, flexShrink: 0, marginTop: 1 }} />
+                <div style={pStyle}>
+                  <h3 style={{ fontWeight: 800, color: 'var(--ink)' }}>{l.titre}</h3>
+                  <p>{l.texte}</p>
+                </div>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
+        </AvecImage>
+      </Bloc>
 
-      {/* Méthode */}
-      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 6rem' }}>
-        <div className="mx-auto max-w-5xl">
-          <h2
-            className="font-display font-extrabold mb-10"
-            style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em' }}
-          >
-            Comment se passe l&apos;installation de Claude ?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {etapes.map((e) => (
-              <div
-                key={e.num}
-                className="rounded p-6"
-                style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }}
-              >
-                <div className="text-xs font-bold mb-4" style={{ color: 'var(--ink-3)', letterSpacing: '0.1em' }}>ÉTAPE {e.num}</div>
-                <h3 className="font-display font-extrabold text-base mb-3" style={{ color: 'var(--ink)', letterSpacing: '-0.01em' }}>{e.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>{e.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/services/automatisation-marketing" className="btn-contour">Automatisation marketing</Link>
-            <Link href="/consultant-digital-lyon" className="btn-contour">Consultant digital à Lyon</Link>
-          </div>
-        </div>
-      </section>
+      <Bloc pale>
+        <Titre debut="Mon agence" fin="tourne avec Claude Code" />
+        <p className="mb-6" style={pStyle}>
+          Contrôle des sites chaque jour, analyse Google Ads, suivi du référencement. Claude exécute, je relis et je décide.
+        </p>
+        <ul className="grid grid-cols-3 gap-2.5 sm:gap-4">
+          {chiffres.map((c) => (
+            <li key={c.texte} className="px-2 py-5 text-center" style={{ ...carte, borderRadius: '1.25rem' }}>
+              <span className="block mb-2" style={{ ...chiffreStyle, fontSize: 'clamp(1.6rem, 6vw, 2.4rem)' }}>{c.chiffre}</span>
+              <span className="block text-sm" style={pStyle}>{c.texte}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm" style={pStyle}>Relevé du 23 décembre 2026.</p>
+      </Bloc>
 
-      {/* FAQ */}
-      <section className="bg-background" style={{ backgroundColor: 'var(--surface-3)',  padding: '0 1.5rem 8rem' }}>
-        <div className="mx-auto max-w-3xl">
-          <h2
-            className="font-display font-extrabold mb-10"
-            style={{ fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em' }}
-          >
-            Questions fréquentes sur Claude en entreprise
-          </h2>
-          <div className="flex flex-col gap-4">
-            {faqs.map(({ q, a }) => (
-              <div
-                key={q}
-                className="rounded p-6"
-                style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }}
-              >
-                <h3 className="font-display font-extrabold text-base mb-3" style={{ color: 'var(--ink)', letterSpacing: '-0.01em' }}>{q}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--ink-2)' }}>{a}</p>
-              </div>
+      <Bloc>
+        <Titre debut="Ce que j’ai déjà" fin="construit" />
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-9 mt-6">
+          {chantiers.map((c) => (
+            <li key={c.slug}>
+              <Link href={`/realisations/${c.slug}`} className="block">
+                <Image
+                  src={`/images/realisations/${c.slug}-maquette.webp`}
+                  alt={`Site ${c.nom} sur ordinateur et téléphone`}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 640px) 372px, 100vw"
+                  className="w-full h-auto"
+                  style={{ borderRadius: '1.25rem' }}
+                />
+                <span className="block mt-3 underline font-bold" style={{ color: 'var(--ink)' }}>{c.nom}</span>
+              </Link>
+              <p className="mt-1" style={pStyle}>{c.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </Bloc>
+
+      <Bloc pale>
+        <Titre debut="L’installation," fin="en quatre étapes" />
+        <AvecImage src="/images/illustrations/etape-3-mise-en-oeuvre.webp">
+          <ol className="flex flex-col gap-6">
+            {etapes.map((e, i) => (
+              <li key={e.titre} className="flex gap-5">
+                <span aria-hidden style={{ ...chiffreStyle, color: 'var(--brand)', fontSize: '1.9rem', width: '1.5rem', flexShrink: 0 }}>{i + 1}</span>
+                <div>
+                  <h3 style={{ fontWeight: 800, color: 'var(--ink)' }}>{e.titre}</h3>
+                  <p className="mt-0.5" style={pStyle}>{e.texte}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
+        </AvecImage>
+        <p className="mt-8" style={pStyle}>
+          Un projet avec d&apos;autres outils ? Voyez{' '}
+          <Link href="/consultant-ia-lyon" className="underline font-bold">consultant IA à Lyon</Link> ou{' '}
+          <Link href="/services/automatisation-marketing" className="underline font-bold">automatisation marketing</Link>.
+        </p>
+      </Bloc>
+
+      <Bloc>
+        <Titre debut="Questions" fin="fréquentes" />
+        <div className="flex flex-col gap-2.5 mt-6">
+          {faqs.map(({ q, a }) => (
+            <details key={q} className="group" style={{ ...carte, borderRadius: '1.5rem' }}>
+              <summary
+                className="flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                style={{ padding: '1.05rem 1.25rem' }}
+              >
+                <h3 style={{ fontWeight: 700, color: 'var(--ink)', lineHeight: 1.35 }}>{q}</h3>
+                <ChevronDown size={18} aria-hidden className="shrink-0 transition-transform group-open:rotate-180" style={vert} />
+              </summary>
+              <p className="text-[0.95rem]" style={{ ...pStyle, padding: '0 1.25rem 1.25rem' }}>{a}</p>
+            </details>
+          ))}
         </div>
-      </section>
+      </Bloc>
 
       <CTA />
     </>

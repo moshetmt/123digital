@@ -112,7 +112,6 @@ const ETAPES = [
 const SITES = [
   { nom: 'Clim69', slug: 'clim69' },
   { nom: 'A+ Audition', slug: 'aplus-audition', image: 'aplusaudition' },
-  { nom: 'Habad Étudiants Lyon', slug: 'habad-etudiants-lyon' },
 ]
 
 const h2Style = { fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.12 }
@@ -370,7 +369,7 @@ export default function ReferencementIaPage() {
         <h3 className="font-extrabold mt-10 mb-5" style={{ fontSize: '1.2rem', color: 'var(--ink)' }}>
           Des sites que j’ai construits
         </h3>
-        <ul className="grid sm:grid-cols-3 gap-6">
+        <ul className="grid sm:grid-cols-2 gap-6">
           {SITES.map((s) => (
             <li key={s.slug}>
               <Link href={`/realisations/${s.slug}`} className="block">
@@ -379,7 +378,7 @@ export default function ReferencementIaPage() {
                   alt={`Site ${s.nom} sur ordinateur et téléphone`}
                   width={1600}
                   height={1000}
-                  sizes="(min-width: 640px) 240px, 100vw"
+                  sizes="(min-width: 640px) 372px, 100vw"
                   className="w-full h-auto"
                   style={{ borderRadius: '1.25rem' }}
                 />

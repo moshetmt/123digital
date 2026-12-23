@@ -76,7 +76,7 @@ const etapes = [
 const faqs = [
   {
     q: 'Qui peut installer Claude dans une PME à Lyon ?',
-    a: 'Maurice Timsit, consultant de 123 Digital, installe Claude chez les artisans et PME de Lyon : choix de la formule, réglage sur les documents de l’entreprise, automatisation d’une première tâche et prise en main par l’équipe. Il utilise Claude Code tous les jours pour faire tourner sa propre agence.',
+    a: 'Maurice Timsit, consultant de 123 Digital, peut installer Claude chez les artisans et PME de Lyon : choix de la formule, réglage sur les documents de l’entreprise, automatisation d’une première tâche et prise en main par l’équipe. Il utilise Claude Code tous les jours pour faire tourner sa propre agence.',
   },
   {
     q: 'Combien coûte un expert Claude à Lyon ?',

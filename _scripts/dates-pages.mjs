@@ -20,6 +20,7 @@ const dates = {
   '/lyon': date(f('lyon')),
   '/referencement-ia': date(f('referencement-ia')),
   '/consultant-ia-lyon': date(f('consultant-ia-lyon')),
+  '/expert-claude-lyon': date(f('expert-claude-lyon')),
   '/services': date(f('services/page.tsx'), 'data/services.ts'),
   '/blog': date(f('blog/page.tsx'), 'data/blog.ts'),
   '/problemes': date(f('problemes/page.tsx'), 'data/problemes.ts', 'data/problemes'),

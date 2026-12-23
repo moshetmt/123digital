@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Bot, Check, ChevronDown, MapPin, MessageSquareText, Search } from 'lucide-react'
+import { NoteGoogle } from '@/components/sections/NoteGoogle'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
@@ -107,6 +108,13 @@ const ETAPES = [
   { titre: 'Suivre dans le temps', texte: 'Je repose les mêmes questions et je vous montre ce qui a bougé.' },
 ]
 
+// Vrais sites en ligne. Mishpacha n'y figure pas : la preuve ChatGPT de cette page est anonyme.
+const SITES = [
+  { nom: 'Clim69', slug: 'clim69' },
+  { nom: 'A+ Audition', slug: 'aplus-audition', image: 'aplusaudition' },
+  { nom: 'Habad Étudiants Lyon', slug: 'habad-etudiants-lyon' },
+]
+
 const h2Style = { fontSize: 'clamp(1.6rem, 3vw, 2.5rem)', color: 'var(--ink)', letterSpacing: '-0.02em', lineHeight: 1.12 }
 const pStyle = { color: 'var(--ink-2)', lineHeight: 1.55 }
 const carte = { backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)' }
@@ -185,6 +193,28 @@ export default function ReferencementIaPage() {
           </>
         }
       />
+
+      <Bloc pale>
+        <div className="sm:flex sm:items-center sm:gap-12">
+          <Image
+            src="/images/maurice-timsit-portrait.jpg"
+            alt="Maurice Timsit, consultant GEO et SEO à Lyon"
+            width={1000}
+            height={1250}
+            sizes="(min-width: 640px) 320px, 100vw"
+            className="w-full sm:w-80 h-auto mb-7 sm:mb-0 shrink-0"
+            style={{ borderRadius: 'var(--radius)' }}
+          />
+          <div>
+            <Titre debut="Vous me parlez" fin="à moi" />
+            <p style={pStyle}>
+              <strong style={{ color: 'var(--ink)' }}>Maurice Timsit</strong>, consultant indépendant à Lyon depuis 2017.
+            </p>
+            <p className="mt-3 mb-5" style={pStyle}>Je pose les questions aux IA, je lis les réponses et je vous dis quoi corriger.</p>
+            <NoteGoogle />
+          </div>
+        </div>
+      </Bloc>
 
       <Bloc>
         <Titre debut="ChatGPT amène des clients." fin="Je l’ai mesuré." />
@@ -337,6 +367,27 @@ export default function ReferencementIaPage() {
           <strong style={{ color: 'var(--ink)' }}>Je ne garantis aucune citation.</strong> Personne ne contrôle la réponse
           d’une IA. Je mesure, je corrige, je vous montre.
         </p>
+        <h3 className="font-extrabold mt-10 mb-5" style={{ fontSize: '1.2rem', color: 'var(--ink)' }}>
+          Des sites que j’ai construits
+        </h3>
+        <ul className="grid sm:grid-cols-3 gap-6">
+          {SITES.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/realisations/${s.slug}`} className="block">
+                <Image
+                  src={`/images/realisations/${s.image ?? s.slug}-maquette.webp`}
+                  alt={`Site ${s.nom} sur ordinateur et téléphone`}
+                  width={1600}
+                  height={1000}
+                  sizes="(min-width: 640px) 240px, 100vw"
+                  className="w-full h-auto"
+                  style={{ borderRadius: '1.25rem' }}
+                />
+                <span className="block mt-2.5 underline font-bold" style={{ color: 'var(--ink)' }}>{s.nom}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Bloc>
 
       <Bloc pale>

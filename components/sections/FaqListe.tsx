@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { ChevronDown } from 'lucide-react'
 
 // ── FAQ des pages internes ────────────────────────────────────────────────────
@@ -44,19 +45,19 @@ function Item({ question, answer }: Question) {
         >
           {question}
         </span>
-        <motion.span
+        <m.span
           animate={{ rotate: ouvert ? 180 : 0 }}
           transition={{ duration: 0.25, ease: EASE }}
           style={{ flexShrink: 0, display: 'flex', color: ouvert ? 'var(--brand)' : 'var(--ink-3)' }}
           aria-hidden
         >
           <ChevronDown size={17} strokeWidth={2} />
-        </motion.span>
+        </m.span>
       </button>
 
       <AnimatePresence initial={false}>
         {ouvert && (
-          <motion.div
+          <m.div
             key="reponse"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
@@ -67,7 +68,7 @@ function Item({ question, answer }: Question) {
             <div style={{ padding: '0 1.2rem 1.2rem', color: 'var(--ink-2)', fontSize: '0.88rem', lineHeight: 1.6 }}>
               {answer}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Check } from 'lucide-react'
@@ -349,7 +350,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
         <div>
           <AnimatePresence mode="wait" initial={false}>
             {!submitted ? (
-              <motion.form
+              <m.form
                 key="form"
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2, ease: EASE }}
@@ -459,7 +460,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
 
                 <AnimatePresence>
                   {sendError && (
-                    <motion.p
+                    <m.p
                       role="alert"
                       initial={{ opacity: 0, y: -4, filter: 'blur(6px)' }}
                       animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -468,11 +469,11 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                       style={{ color: 'var(--destructive)', fontSize: '0.85rem', margin: 0 }}
                     >
                       {d.sendError}
-                    </motion.p>
+                    </m.p>
                   )}
                 </AnimatePresence>
 
-                <motion.button
+                <m.button
                   type="submit"
                   disabled={loading}
                   whileTap={{ scale: 0.97 }}
@@ -497,16 +498,16 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                   }}
                 >
                   {loading ? d.sending : d.submit}
-                </motion.button>
+                </m.button>
                 <p style={{ color: 'var(--ink-2)', fontSize: '0.75rem', lineHeight: 1.4, margin: 0 }}>
                   {isEN
                     ? 'Your details are only used to call you back about your request. '
                     : 'Vos coordonnées servent uniquement à vous rappeler au sujet de votre demande. '}
                   <Link href="/mentions-legales" style={{ textDecoration: 'underline' }}>{isEN ? 'Legal notice' : 'Mentions légales'}</Link>
                 </p>
-              </motion.form>
+              </m.form>
             ) : (
-              <motion.div
+              <m.div
                 key="success"
                 initial={{ opacity: 0, y: 20, filter: 'blur(6px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -523,7 +524,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                     ? `Thank you${form.prenom ? ` ${form.prenom}` : ''}. I'll call you back within 24h.`
                     : `Merci ${form.prenom}. Je vous rappelle sous 24h.`}
                 </p>
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
 

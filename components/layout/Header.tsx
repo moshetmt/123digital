@@ -4,7 +4,8 @@ import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import {
   Menu,
   ChevronDown,
@@ -111,7 +112,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                   {/* Services dropdown */}
                   <AnimatePresence>
                     {servicesOpen && (
-                      <motion.div
+                      <m.div
                         initial={{ opacity: 0, y: 6, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -151,7 +152,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                             </div>
                           </Link>
                         ))}
-                      </motion.div>
+                      </m.div>
                     )}
                   </AnimatePresence>
                 </div>

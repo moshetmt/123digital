@@ -77,7 +77,7 @@ export const etudesDeCas: EtudeDeCas[] = [
         {
           repere: 'Pour la montrer',
           texte:
-            'Je construis une démo à part, avec des adresses inventées. Aucune donnée réelle ne sort de l’association, et ce sont ces écrans que vous voyez ici.',
+            'Je construis une démo à part, avec des adresses inventées. Elle ne contient aucune donnée réelle, et ce sont ces écrans que vous voyez ici.',
         },
         {
           repere: 'Aujourd’hui',

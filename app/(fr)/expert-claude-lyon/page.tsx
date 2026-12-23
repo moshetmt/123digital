@@ -190,7 +190,7 @@ export default function ExpertClaudeLyonPage() {
           />
           <div className="self-center py-5">
             <h2 className="font-display font-extrabold" style={{ ...h2Style, fontSize: 'clamp(1.3rem, 3vw, 2rem)' }}>
-              Vous me parlez <span style={vert}>à moi</span>
+              Vous me parlez <span className="whitespace-nowrap" style={vert}>à moi</span>
             </h2>
             <p className="mt-2 text-[0.95rem] sm:text-base" style={pStyle}>
               <strong style={{ color: 'var(--ink)' }}>Maurice Timsit</strong>, consultant à Lyon depuis 2017. Mon agence

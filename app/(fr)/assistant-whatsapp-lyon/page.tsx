@@ -36,7 +36,7 @@ const messages = [
 const taches = [
   { titre: 'Il prend la demande', texte: 'Le besoin, l’adresse, la photo, le bon moment pour rappeler.' },
   { titre: 'Il répond aux questions simples', texte: 'Vos horaires, votre zone, vos services, avec vos mots.' },
-  { titre: 'Il vous passe la main', texte: 'Un prix, une urgence, un client mécontent : c’est vous qui répondez.' },
+  { titre: 'Il vous passe la main', texte: 'Un prix, une urgence, un client mécontent : c’est vous qui répondez.' },
 ]
 
 const choix = [
@@ -160,7 +160,7 @@ export default function AssistantWhatsappLyonPage() {
       />
 
       <Bloc pale>
-        <Titre debut="Vous êtes sur un chantier." fin="Il répond." />
+        <Titre debut="Vous êtes sur un chantier." fin="Il répond." />
         <div className="sm:flex sm:items-center sm:gap-10">
           <figure className="sm:w-1/2 shrink-0">
             <ul className="flex flex-col gap-2.5 p-4 sm:p-5" style={carte}>

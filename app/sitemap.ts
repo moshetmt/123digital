@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/referencement-ia`, lastModified: d('/referencement-ia'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/consultant-ia-lyon`, lastModified: d('/consultant-ia-lyon'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/expert-claude-lyon`, lastModified: d('/expert-claude-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/plan-du-site`, lastModified: d('/plan-du-site'), changeFrequency: 'monthly', priority: 0.3 },
     ...etudesDeCas.map((e) => ({
       url: `${BASE_URL}/realisations/${e.slug}`,
       lastModified: d('realisation'),

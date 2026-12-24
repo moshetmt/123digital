@@ -260,6 +260,11 @@ export default function ExpertClaudeLyonPage() {
           </ul>
         </div>
         <Link href="/assistant-whatsapp-lyon" className="btn-contour mt-7">Un assistant WhatsApp pour mon entreprise</Link>
+        <p className="mt-6" style={pStyle}>
+          Pour vos devis et vos mails, voyez{' '}
+          <Link href="/agent-ia-lyon" className="underline font-bold">agent IA pour PME</Link>. Pour apprendre vous-même,{' '}
+          <Link href="/formation-claude-lyon" className="underline font-bold">formation Claude pour dirigeants</Link>.
+        </p>
       </Bloc>
 
       <Bloc>

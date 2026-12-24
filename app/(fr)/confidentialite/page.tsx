@@ -81,6 +81,9 @@ export default function ConfidentialitePage() {
               <p>
                 Google Analytics et la mesure Google Ads ne déposent de cookies que si vous les acceptez dans le bandeau. Sans accord, Google ne reçoit que des signaux anonymes, sans cookie. Le lien « Cookies » en bas de chaque page permet de changer d&apos;avis. Détail dans les <Link href="/mentions-legales#cookies" style={lien}>mentions légales</Link>.
               </p>
+              <p>
+                Avec votre accord seulement, le site charge aussi Microsoft Clarity (Microsoft, États-Unis), un outil qui montre où les visiteurs cliquent et jusqu&apos;où ils font défiler une page, pour améliorer le site. Il dépose les cookies _clck et _clsk. Les enregistrements de visite sont gardés 30 jours, les données de clics agrégées 9 mois, et les champs de formulaire sont masqués. Pour retirer votre accord : lien « Cookies » en bas de page, puis « Refuser ».
+              </p>
             </Bloc>
 
             <Bloc t="Durée de conservation">

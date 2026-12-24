@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       modifiedTime: page.dateModification,
       images: [{ url: `${BASE_URL}/images/og-image.png`, width: 1200, height: 630, alt: page.titre }],
     },
+    twitter: partage({ title: page.title, description: page.description, path: `/problemes/${slug}` }).twitter,
   }
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -16,9 +17,13 @@ const PHONE_DISPLAY = '06 52 09 23 01'
 
 const d = t('en')
 
+const TITLE = d.realisations.title
+const DESCRIPTION = d.realisations.description
+
 export const metadata: Metadata = {
-  title: d.realisations.title,
-  description: d.realisations.description,
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/en/realisations' }),
   alternates: {
     canonical: `${BASE_URL}/en/realisations`,
     ...languesPour('/en/realisations'),

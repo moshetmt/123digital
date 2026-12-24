@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { Crosshair, Repeat, Search, Users } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -9,10 +10,13 @@ import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Publicité en Ligne PME · Google Ads & Meta Ads | 123 Digital'
+const DESCRIPTION = 'Gestion Google Ads et Meta Ads pour PME : campagnes ciblées, ROI mesurable dès la 1ère semaine. Budget maîtrisé, reporting hebdomadaire, sans frais cachés.'
+
 export const metadata: Metadata = {
-  title: 'Publicité en Ligne PME · Google Ads & Meta Ads | 123 Digital',
-  description:
-    'Gestion Google Ads et Meta Ads pour PME : campagnes ciblées, ROI mesurable dès la 1ère semaine. Budget maîtrisé, reporting hebdomadaire, sans frais cachés.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/publicite-en-ligne' }),
   alternates: { canonical: `${BASE_URL}/services/publicite-en-ligne` },
 }
 

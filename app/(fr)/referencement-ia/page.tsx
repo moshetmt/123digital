@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${BASE_URL}${PATH}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${BASE_URL}${PATH}` },
+  ...partage({ title: TITLE, description: DESCRIPTION, path: PATH }),
 }
 
 const SOURCES = [

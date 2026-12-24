@@ -93,7 +93,7 @@ export function Hero({ lang = 'fr' }: { lang?: Locale }) {
               className="inline-flex items-center gap-2 btn-rond rounded-full font-bold whitespace-nowrap px-5 py-3 text-[0.92rem] transition duration-150 active:scale-[0.97]"
               style={{ backgroundColor: 'var(--on-brand)', color: 'var(--brand-deep)' }}
             >
-              <Phone size={15} aria-hidden />
+              <Phone size={15} strokeWidth={2.5} aria-hidden />
               <span className="sm:hidden">{d.ctaCallShort}</span>
               <span className="hidden sm:inline">{d.ctaCall}</span>
             </a>

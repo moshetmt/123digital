@@ -40,16 +40,16 @@ const preuves = [
     label: 'Voir le chantier Clim69',
   },
   {
-    titre: 'Une association étudiante à Lyon',
-    desc: 'Les inscriptions aux repas passent par un formulaire qui gère le nombre de places et se ferme avant les fêtes. Les messages d’anniversaire sont préparés par un outil, puis envoyés par un humain depuis son propre numéro.',
-    href: '/realisations/habad-etudiants-lyon',
-    label: 'Voir le chantier Habad Étudiants Lyon',
+    titre: 'Une appli de tournées pour une association',
+    desc: 'L’appli donne dix adresses dans l’ordre de marche, ouvre l’itinéraire et garde le résultat de chaque porte. Elle s’installe sur le téléphone et sert à plusieurs équipes.',
+    href: '/realisations/appli-mivtsaim',
+    label: 'Voir l’appli Mivtsaïm',
   },
   {
-    titre: 'Des cours d’anglais pour esthéticiennes',
-    desc: 'Les fiches de cours sont produites par un script, un PDF par fiche, dessiné pour l’impression en noir et blanc. L’enseignante change le contenu, le script refait la mise en page.',
-    href: '/realisations/cours-anglais-esthetique',
-    label: 'Voir le chantier Cours 2.0',
+    titre: 'Un assistant WhatsApp pour une agence de voyages',
+    desc: 'Il répond dans la langue du client, écoute les messages vocaux, pose les questions qui manquent et prépare le devis. L’équipe valide les messages importants avant l’envoi.',
+    href: '/assistant-whatsapp-lyon',
+    label: 'Voir comment il répond',
   },
   {
     titre: '123 Digital elle-même',
@@ -221,6 +221,7 @@ export default function ConsultantIaLyonPage() {
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/services/automatisation-marketing" className="btn-contour">Automatisation marketing</Link>
+            <Link href="/expert-claude-lyon" className="btn-contour">Expert Claude à Lyon</Link>
             <Link href="/consultant-digital-lyon" className="btn-contour">Consultant digital à Lyon</Link>
           </div>
         </div>

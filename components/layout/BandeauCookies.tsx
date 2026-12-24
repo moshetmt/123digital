@@ -64,6 +64,8 @@ export function BandeauCookies() {
       localStorage.setItem(CLE, accepte ? 'oui' : 'non')
     } catch {}
     appliquer(accepte)
+    // Les services chargés après accord (Microsoft Clarity) écoutent ce choix, accord ou retrait.
+    window.dispatchEvent(new Event('cookies:choix'))
     setVisible(false)
   }
 

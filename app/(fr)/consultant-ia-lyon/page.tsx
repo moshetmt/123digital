@@ -222,6 +222,8 @@ export default function ConsultantIaLyonPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/services/automatisation-marketing" className="btn-contour">Automatisation marketing</Link>
             <Link href="/expert-claude-lyon" className="btn-contour">Expert Claude à Lyon</Link>
+            <Link href="/formation-claude-lyon" className="btn-contour">Formation Claude pour dirigeants</Link>
+            <Link href="/agent-ia-lyon" className="btn-contour">Agent IA pour PME</Link>
             <Link href="/consultant-digital-lyon" className="btn-contour">Consultant digital à Lyon</Link>
           </div>
         </div>

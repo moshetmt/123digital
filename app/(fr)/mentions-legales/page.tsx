@@ -114,6 +114,9 @@ export default function MentionsLegalesPage() {
               <p>
                 Ce site dépose des cookies de mesure d&apos;audience (Google Analytics) et de mesure publicitaire (Google Ads) seulement si vous les acceptez dans le bandeau. Sans accord, Google ne reçoit que des signaux anonymes, sans cookie. Vous pouvez changer d&apos;avis à tout moment avec le lien « Cookies » en bas de chaque page.
               </p>
+              <p style={{ marginTop: '0.75rem' }}>
+                Avec ce même accord, le site charge aussi Microsoft Clarity (Microsoft, États-Unis), qui montre où les visiteurs cliquent et jusqu&apos;où ils font défiler une page, pour améliorer le site. Il dépose les cookies _clck et _clsk. Les enregistrements de visite sont gardés 30 jours, les données de clics agrégées 9 mois. Les champs de formulaire sont masqués. Rien n&apos;est chargé sur l&apos;Espace privé ni sur les pages d&apos;audit. Pour retirer votre accord : lien « Cookies » en bas de page, puis « Refuser » ; la page se recharge et les cookies de Clarity sont effacés.
+              </p>
             </section>
 
             <section>

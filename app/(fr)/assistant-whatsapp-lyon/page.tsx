@@ -17,7 +17,7 @@ const PRIX_INSTALLATION = 500
 export const metadata: Metadata = {
   title: 'Assistant IA WhatsApp pour artisans à Lyon | 123 Digital',
   description:
-    `Un assistant IA répond à vos clients sur WhatsApp et prend leur demande. Installation à Lyon à partir de ${PRIX_INSTALLATION} €. Appel de 15 min offert.`,
+    'Un assistant IA répond à vos clients sur WhatsApp, prend leur demande et vous prévient. Installé à Lyon par Maurice Timsit. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/assistant-whatsapp-lyon` },
   openGraph: {
     title: 'Assistant IA WhatsApp pour artisans et PME à Lyon · 123 Digital',

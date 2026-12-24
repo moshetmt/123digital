@@ -41,6 +41,7 @@ const LIBELLES: Record<string, string> = {
   '/formation-claude-lyon': 'Formation Claude à Lyon',
   '/agent-ia-lyon': 'Agent IA pour PME à Lyon',
   '/atelier-ia-seniors-lyon': 'Atelier IA seniors à Lyon',
+  '/maintenance-site-web-lyon': 'Maintenance de site web à Lyon',
   '/services': 'Tous les services',
   '/blog': 'Tous les articles',
   '/problemes': 'Tous les problèmes fréquents',

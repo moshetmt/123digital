@@ -31,6 +31,7 @@ const LIBELLES: Record<string, string> = {
   '/consultant-seo-bourg-en-bresse': 'Consultant SEO à Bourg-en-Bresse',
   '/referencement-ia': 'Référencement IA',
   '/consultant-ia-lyon': 'Consultant IA à Lyon',
+  '/expert-claude-lyon': 'Expert Claude à Lyon',
   '/services': 'Tous les services',
   '/blog': 'Tous les articles',
   '/problemes': 'Tous les problèmes fréquents',

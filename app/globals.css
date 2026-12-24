@@ -376,3 +376,58 @@
 /* Coins emboîtés (règle du 01/12) : un élément arrondi posé dans une carte arrondie prend
    le rayon de la carte moins l'écart qui les sépare, jamais sous la moitié du rayon de la carte. */
 @utility rounded-emboite { border-radius: max(calc(var(--radius) - var(--ecart, 1rem)), calc(var(--radius) / 2)); }
+
+/* Carrousels du téléphone (Portfolio, Zones) : bord droit estompé tant qu'il reste du contenu à droite,
+   le masque disparaît sur les 3 derniers rem de défilement pour ne pas estomper la dernière carte.
+   Sans animation-timeline, aucun masque. Là où le carrousel devient une grille, aucun masque. */
+@property --masque-fin {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 2rem;
+}
+@keyframes masque-fin {
+  from { --masque-fin: 2rem; }
+  to { --masque-fin: 0rem; }
+}
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 639px) {
+    .carrousel-masque {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--masque-fin)), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--masque-fin)), transparent);
+      animation: masque-fin linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 3rem) 100%;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .carrousel-masque-lg {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--masque-fin)), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--masque-fin)), transparent);
+      animation: masque-fin linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: calc(100% - 3rem) 100%;
+    }
+  }
+}
+
+/* Confirmation d'envoi : une pulsation unique de l'icône Check, après l'apparition de la carte. */
+@keyframes pulse-ok {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+}
+.pulse-ok { animation: pulse-ok 0.5s ease-out 0.35s 1; }
+
+/* Panneau de rendez-vous : la feuille monte du bas sur téléphone, ouverture discrète sur ordinateur.
+   L'ouverture seule est animée, la fermeture est instantanée. */
+@keyframes rdv-monte { from { transform: translateY(100%); } }
+@keyframes rdv-ouvre { from { opacity: 0; transform: translateY(-4px); } }
+@media (max-width: 639px) {
+  .panneau-rdv { animation: rdv-monte 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (min-width: 640px) {
+  .panneau-rdv { animation: rdv-ouvre 0.18s ease-out; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ok, .panneau-rdv { animation: none; }
+}

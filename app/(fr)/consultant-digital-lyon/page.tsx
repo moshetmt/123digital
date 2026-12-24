@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -11,11 +12,7 @@ export const metadata: Metadata = {
   description:
     'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/consultant-digital-lyon` },
-  openGraph: {
-    title: 'Consultant marketing digital à Lyon | 123 Digital',
-    description: 'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur.',
-    url: `${BASE_URL}/consultant-digital-lyon`,
-  },
+  ...partage({ title: 'Consultant marketing digital à Lyon | 123 Digital', description: 'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur.', path: `/consultant-digital-lyon` }),
 }
 
 const services = [

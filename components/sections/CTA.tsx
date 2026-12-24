@@ -514,7 +514,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 className="flex flex-col"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: '2rem' }}
               >
-                <Check size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
+                <Check className="pulse-ok" size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
                 <h3 style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '1.3rem', color: 'var(--ink)', marginBottom: '0.5rem' }}>
                   {d.successTitle}
                 </h3>

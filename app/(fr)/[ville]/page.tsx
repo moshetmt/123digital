@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -43,11 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // vient de Search Console, pas d'une intuition : cf. data/indexation.ts.
     // `follow` reste vrai pour ne pas couper le maillage vers les pages gardees.
     ...(estIndexable(`/${villeSlug}`) ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/${villeSlug}`,
-    },
+    ...partage({ title, description, path: `/${villeSlug}` }),
   }
 }
 

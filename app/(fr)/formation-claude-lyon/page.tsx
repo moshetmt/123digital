@@ -14,7 +14,7 @@ import { CTA } from '@/components/sections/CTA'
 const PATH = '/formation-claude-lyon'
 const TITLE = 'Formation Claude à Lyon pour dirigeants | 123 Digital'
 const DESCRIPTION =
-  'Apprenez à utiliser Claude à votre bureau, seul à seul, sur vos propres devis et mails. À Lyon avec Maurice Timsit. Appel de 15 min offert.'
+  'Apprenez à utiliser Claude à votre bureau, seul à seul, sur vos propres devis et mails. À Lyon avec Maurice Timsit. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,16 +37,16 @@ const apres = [
 
 const pourQui = [
   { titre: 'C’est pour vous si', points: ['Vous dirigez une petite entreprise.', 'Vous voulez comprendre par vous-même.', 'Vous n’avez pas envie d’apprendre devant votre équipe.'] },
-  { titre: 'Ce n’est pas pour vous si', points: ['Vous cherchez une formation payée par le CPF.', 'Vous voulez un diplôme ou un certificat.', 'Vous voulez que tout se fasse sans vous.'] },
+  { titre: 'Ce n’est pas pour vous si', non: true, points: ['Vous cherchez une formation payée par le CPF.', 'Vous voulez un diplôme ou un certificat.', 'Vous voulez que tout se fasse sans vous.'] },
 ]
 
 const faqs = [
-  { question: 'Qui propose une formation Claude individuelle à Lyon pour un dirigeant ?', answer: 'Maurice Timsit, consultant de 123 Digital, vient à votre bureau à Lyon et dans la métropole. Il installe Claude sur votre ordinateur et vous apprend à vous en servir sur vos propres devis, mails et documents, seul à seul, en trois heures.' },
-  { question: 'Je ne suis pas à l’aise avec l’informatique. Est-ce un problème ?', answer: 'Non. Si vous savez écrire un mail, vous savez parler à Claude. On avance à votre rythme, sans mot technique, et vous gardez une fiche d’une page avec vos demandes favorites.' },
-  { question: 'Est-ce finançable par le CPF ou un OPCO ?', answer: 'Non. Je suis consultant indépendant : je ne suis pas certifié Qualiopi et je ne délivre pas de diplôme. Si le financement est votre premier critère, choisissez un organisme certifié.' },
-  { question: 'Combien ça coûte ?', answer: 'Le prix dépend du temps et du nombre de séances. Il est écrit avant de commencer, après un premier appel de 15 minutes offert. L’abonnement à Claude se paie à part, directement à Anthropic.' },
-  { question: 'Pourquoi Claude et pas ChatGPT ?', answer: 'Je travaille avec Claude tous les jours, c’est ce que je connais le mieux. Si ChatGPT ou un autre outil convient mieux à ce que vous faites, je vous le dis pendant l’appel. Je n’ai aucun lien commercial avec Anthropic, l’éditeur de Claude.' },
-  { question: 'Mes documents sont-ils en sécurité ?', answer: 'On règle la confidentialité dans la première heure. Tant que ce n’est pas clair pour vous, on travaille sur des exemples sans nom ni montant.' },
+  { question: 'Qui propose une formation Claude individuelle à Lyon pour un dirigeant ?', answer: 'Maurice Timsit, consultant de 123 Digital, vient à votre bureau à Lyon et dans la métropole. Il installe Claude sur votre ordinateur et vous apprend à vous en servir sur vos propres devis, mails et documents, seul à seul, en trois heures.' },
+  { question: 'Je ne suis pas à l’aise avec l’informatique. Est-ce un problème ?', answer: 'Non. Si vous savez écrire un mail, vous savez parler à Claude. On avance à votre rythme, sans mot technique, et vous gardez une fiche d’une page avec vos demandes favorites.' },
+  { question: 'Est-ce finançable par le CPF ou un OPCO ?', answer: 'Non. Je suis consultant indépendant : je ne suis pas certifié Qualiopi et je ne délivre pas de diplôme. Si le financement est votre premier critère, choisissez un organisme certifié.' },
+  { question: 'Combien ça coûte ?', answer: 'Le prix dépend du temps et du nombre de séances. Il est écrit avant de commencer, après un premier appel de 15 minutes offert. L’abonnement à Claude se paie à part, directement à Anthropic.' },
+  { question: 'Pourquoi Claude et pas ChatGPT ?', answer: 'Je travaille avec Claude tous les jours, c’est ce que je connais le mieux. Si ChatGPT ou un autre outil convient mieux à ce que vous faites, je vous le dis pendant l’appel. Je n’ai aucun lien commercial avec Anthropic, l’éditeur de Claude.' },
+  { question: 'Mes documents sont-ils en sécurité ?', answer: 'On règle la confidentialité dans la première heure. Tant que ce n’est pas clair pour vous, on travaille sur des exemples sans nom ni montant.' },
 ]
 
 export default function FormationClaudeLyonPage() {
@@ -66,7 +66,7 @@ export default function FormationClaudeLyonPage() {
         sub="Je viens à votre bureau. En trois heures, vous savez faire travailler l’IA sur vos devis, vos mails et vos documents."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="#seance">Voir la séance</BannerCtaLine>
           </>
         }
@@ -83,8 +83,8 @@ export default function FormationClaudeLyonPage() {
               </p>
               <p className="self-start px-4 py-3" style={{ borderRadius: '1.1rem', lineHeight: 1.45, backgroundColor: 'var(--surface-3)', color: 'var(--ink)' }}>
                 <span className="block text-sm font-bold mb-0.5">Claude</span>
-                Bonjour Monsieur Morel, je préfère vous prévenir moi-même : le chantier finira une semaine plus tard que prévu.
-                Je passe jeudi pour vous montrer où nous en sommes. À quelle heure êtes-vous disponible ?
+                Bonjour Monsieur Morel, je préfère vous prévenir moi-même : le chantier finira une semaine plus tard que prévu.
+                Je passe jeudi pour vous montrer où nous en sommes. À quelle heure êtes-vous disponible ?
               </p>
             </div>
             <figcaption className="mt-3 text-sm" style={{ color: 'var(--ink-2)' }}>Exemple inventé.</figcaption>
@@ -113,10 +113,10 @@ export default function FormationClaudeLyonPage() {
       </Bloc>
 
       <Bloc>
-        <Titre debut="Est-ce" fin="pour vous ?" />
+        <Titre debut="Est-ce" fin="pour vous ?" />
         <PourQui cartes={pourQui} />
         <p className="mt-8" style={pStyle}>
-          Vous préférez que je construise l’outil à votre place ? Voyez{' '}
+          Vous préférez que je construise l’outil à votre place ? Voyez{' '}
           <Link href="/expert-claude-lyon" className="underline font-bold">expert Claude à Lyon</Link> ou{' '}
           <Link href="/agent-ia-lyon" className="underline font-bold">agent IA pour PME</Link>.
         </p>

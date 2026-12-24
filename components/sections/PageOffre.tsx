@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, X } from 'lucide-react'
 import { NoteGoogle } from '@/components/sections/NoteGoogle'
 
 // Blocs communs aux trois pages d'offres IA du 24/12/2026 (/formation-claude-lyon, /agent-ia-lyon,
@@ -42,12 +42,13 @@ export function AvecImage({ src, children }: { src: string; children: ReactNode 
   )
 }
 
-export function Points({ liste }: { liste: { titre?: string; texte: string }[] }) {
+export function Points({ liste, non }: { liste: { titre?: string; texte: string }[]; non?: boolean }) {
+  const Signe = non ? X : Check
   return (
     <ul className="flex flex-col gap-5">
       {liste.map((l) => (
         <li key={l.titre ?? l.texte} className="flex gap-3.5" style={pStyle}>
-          <Check size={22} strokeWidth={3} aria-hidden style={{ ...vert, flexShrink: 0, marginTop: 2 }} />
+          <Signe size={22} strokeWidth={3} aria-hidden style={{ color: non ? 'var(--ink-3)' : 'var(--brand)', flexShrink: 0, marginTop: 2 }} />
           <div>
             {l.titre && <h3 style={fort}>{l.titre}</h3>}
             <p>{l.texte}</p>
@@ -59,13 +60,13 @@ export function Points({ liste }: { liste: { titre?: string; texte: string }[] }
 }
 
 /** Deux cartes côte à côte : pour qui c'est utile, pour qui ça ne l'est pas. */
-export function PourQui({ cartes }: { cartes: { titre: string; points: string[] }[] }) {
+export function PourQui({ cartes }: { cartes: { titre: string; points: string[]; non?: boolean }[] }) {
   return (
     <ul className="grid sm:grid-cols-2 gap-4 mt-6">
       {cartes.map((c) => (
         <li key={c.titre} className="p-6" style={{ ...carte, borderRadius: '1.5rem' }}>
           <h3 className="mb-4" style={fort}>{c.titre}</h3>
-          <Points liste={c.points.map((texte) => ({ texte }))} />
+          <Points non={c.non} liste={c.points.map((texte) => ({ texte }))} />
         </li>
       ))}
     </ul>

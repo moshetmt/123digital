@@ -80,6 +80,7 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
     { label: 'Consultant SEO à Lyon', href: '/lyon' },
     { label: 'Référencement IA', href: '/referencement-ia' },
     { label: 'Consultant IA à Lyon', href: '/consultant-ia-lyon' },
+    { label: 'Expert Claude à Lyon', href: '/expert-claude-lyon' },
     { label: 'Consultant SEO Bourg-en-Bresse', href: '/consultant-seo-bourg-en-bresse' },
     { label: 'Mentions légales',  href: '/mentions-legales' },
     { label: 'Confidentialité',   href: '/confidentialite' },

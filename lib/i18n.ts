@@ -153,8 +153,8 @@ export const dict = {
     },
     // ── Réalisations (refonte 18/08, densité + conversion) ──
     caseStudiesPage: {
-      sectionHeading: 'Trois secteurs, la même méthode.',
-      sectionSub:     "Chaque résultat est vérifiable en ligne, sur le site du client.",
+      sectionHeading: 'Des projets différents, la même méthode.',
+      sectionSub: 'Des sites, des applis, des identités et des vidéos, chacun avec son étude de cas.',
       sameResultCta:  'Obtenir le même résultat',
       finalHeading:   'Votre entreprise pourrait être la prochaine.',
       finalBody:      "Un appel de 15 minutes, offert, pour commencer. Pas de jargon, pas de promesses irréalistes : je vous dis quelle consultation convient à votre situation.",
@@ -313,8 +313,8 @@ export const dict = {
     },
     // ── Case studies (rebuild 18/08, density + conversion) ──
     caseStudiesPage: {
-      sectionHeading: 'Three sectors, one method.',
-      sectionSub:     "Every result below is verifiable online, on the client's own site.",
+      sectionHeading: 'Different projects, the same method.',
+      sectionSub: 'Websites, apps, brand identities and videos.',
       sameResultCta:  'Get the same result',
       finalHeading:   'Your business could be next.',
       finalBody:      'A free 30 minute audit to get started. No jargon, no unrealistic promises, just an action plan tailored to your situation.',

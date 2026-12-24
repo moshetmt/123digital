@@ -51,7 +51,7 @@ const preuves = [
   {
     titre: 'Un assistant WhatsApp pour une agence de voyages',
     desc: 'Il répond dans la langue du client, écoute les messages vocaux, pose les questions qui manquent et prépare le devis. L’équipe valide les messages importants avant l’envoi.',
-    href: '/expert-claude-lyon',
+    href: '/assistant-whatsapp-lyon',
     label: 'Voir comment il répond',
   },
   {

@@ -259,6 +259,7 @@ export default function ExpertClaudeLyonPage() {
             ))}
           </ul>
         </div>
+        <Link href="/assistant-whatsapp-lyon" className="btn-contour mt-7">Un assistant WhatsApp pour mon entreprise</Link>
       </Bloc>
 
       <Bloc>

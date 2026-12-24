@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -254,11 +255,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...(estIndexable(`/${villeSlug}/${serviceSlug}`)
       ? {}
       : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/${villeSlug}/${serviceSlug}`,
-    },
+    ...partage({ title, description, path: `/${villeSlug}/${serviceSlug}` }),
   }
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { Compass, Palette, PenLine, Shapes } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Branding & Identité Visuelle PME · Logo & Charte | 123 Digital'
+const DESCRIPTION = 'Création d\'identité visuelle pour PME : logo, charte graphique, positionnement de marque. Une image cohérente et mémorable qui inspire confiance. Devis en 24h.'
+
 export const metadata: Metadata = {
-  title: 'Branding & Identité Visuelle PME · Logo & Charte | 123 Digital',
-  description:
-    'Création d\'identité visuelle pour PME : logo, charte graphique, positionnement de marque. Une image cohérente et mémorable qui inspire confiance. Devis en 24h.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/branding' }),
   alternates: { canonical: `${BASE_URL}/services/branding` },
 }
 

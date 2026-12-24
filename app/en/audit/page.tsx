@@ -1,12 +1,17 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { BASE_URL } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 import { languesPour } from '@/data/hreflang'
 import { PageHeroEn } from '@/components/sections/PageHeroEn'
 
+const TITLE = 'Free Digital Audit · 123 Digital Lyon'
+const DESCRIPTION = 'Request your free 30-minute digital audit with Maurice Timsit. No commitment, just a concrete action plan.'
+
 export const metadata: Metadata = {
-  title: 'Free Digital Audit · 123 Digital Lyon',
-  description: 'Request your free 30-minute digital audit with Maurice Timsit. No commitment, just a concrete action plan.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/en/audit' }),
   alternates: {
     canonical: `${BASE_URL}/en/audit`,
     ...languesPour('/en/audit'),

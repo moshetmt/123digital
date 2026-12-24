@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import sitemap from '@/app/sitemap'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -14,9 +15,13 @@ import { problemes } from '@/data/problemes'
 // Plan du site (23/12/2026). La liste des adresses vient de `sitemap()` : une page
 // ajoutée au sitemap apparaît ici sans rien faire. Seuls les libellés sont écrits.
 
+const TITLE = 'Plan du site · 123 Digital'
+const DESCRIPTION = 'Toutes les pages de 123digital.fr sur une seule page : services, problèmes fréquents, réalisations, secteurs, villes et articles.'
+
 export const metadata: Metadata = {
-  title: 'Plan du site · 123 Digital',
-  description: 'Toutes les pages de 123digital.fr sur une seule page : services, problèmes fréquents, réalisations, secteurs, villes et articles.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/plan-du-site' }),
   alternates: { canonical: `${BASE_URL}/plan-du-site` },
 }
 

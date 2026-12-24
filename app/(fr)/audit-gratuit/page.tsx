@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { Phone, Check, ArrowRight } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -15,12 +16,7 @@ export const metadata: Metadata = {
   description:
     'Un appel de 15 min offert avec Maurice Timsit pour comprendre votre besoin et savoir quelle consultation à prix fixe convient : heure de conseil, audit Google Ads ou plan 90 jours.',
   alternates: { canonical: `${BASE_URL}/audit-gratuit`, ...languesPour('/audit-gratuit') },
-  openGraph: {
-    title: 'Appel de 15 min offert | 123 Digital',
-    description:
-      'Un appel de 15 min offert, sans engagement, pour choisir la bonne consultation.',
-    url: `${BASE_URL}/audit-gratuit`,
-  },
+  ...partage({ title: 'Appel de 15 min offert | 123 Digital', description: 'Un appel de 15 min offert, sans engagement, pour choisir la bonne consultation.', path: `/audit-gratuit` }),
 }
 
 const ceQueJanalysee = [

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -10,11 +11,7 @@ export const metadata: Metadata = {
   description:
     'Maurice Timsit, consultant IA à Lyon pour artisans et PME : projets d’intelligence artificielle, automatisation des tâches et formation des équipes. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/consultant-ia-lyon` },
-  openGraph: {
-    title: 'Consultant IA à Lyon · 123 Digital',
-    description: 'Projets IA, automatisation et formation des équipes pour les PME de Lyon et de la région.',
-    url: `${BASE_URL}/consultant-ia-lyon`,
-  },
+  ...partage({ title: 'Consultant IA à Lyon · 123 Digital', description: 'Projets IA, automatisation et formation des équipes pour les PME de Lyon et de la région.', path: `/consultant-ia-lyon` }),
 }
 
 const besoins = [

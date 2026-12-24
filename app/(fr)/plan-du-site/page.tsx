@@ -32,6 +32,7 @@ const LIBELLES: Record<string, string> = {
   '/referencement-ia': 'Référencement IA',
   '/consultant-ia-lyon': 'Consultant IA à Lyon',
   '/expert-claude-lyon': 'Expert Claude à Lyon',
+  '/assistant-whatsapp-lyon': 'Assistant WhatsApp à Lyon',
   '/services': 'Tous les services',
   '/blog': 'Tous les articles',
   '/problemes': 'Tous les problèmes fréquents',

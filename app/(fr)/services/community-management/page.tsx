@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { BarChart3, Briefcase, Camera, Users } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Community Management Lyon · Réseaux qui convertissent'
+const DESCRIPTION = 'Gestion réseaux sociaux pour PME : stratégie éditoriale, création de contenu, community management. Transformez vos abonnés en clients. Contactez-moi.'
+
 export const metadata: Metadata = {
-  title: 'Community Management Lyon · Réseaux qui convertissent',
-  description:
-    'Gestion réseaux sociaux pour PME : stratégie éditoriale, création de contenu, community management. Transformez vos abonnés en clients. Contactez-moi.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/community-management' }),
   alternates: { canonical: `${BASE_URL}/services/community-management` },
 }
 

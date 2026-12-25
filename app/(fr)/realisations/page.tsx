@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -19,11 +20,7 @@ export const metadata: Metadata = {
   description:
     'Résultats concrets pour PME : SEO, site web, Google Ads. Projets de Maurice Timsit et performances mesurées pour ses clients lyonnais.',
   alternates: { canonical: `${BASE_URL}/realisations`, ...languesPour('/realisations') },
-  openGraph: {
-    title: 'Portfolio · 123 Digital',
-    description: 'Réalisations et résultats concrets pour des PME en croissance digitale.',
-    url: `${BASE_URL}/realisations`,
-  },
+  ...partage({ title: 'Portfolio · 123 Digital', description: 'Réalisations et résultats concrets pour des PME en croissance digitale.', path: `/realisations` }),
 }
 
 export default function PortfolioPage() {

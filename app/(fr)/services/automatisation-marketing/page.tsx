@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { BellRing, Database, Filter, LayoutDashboard, Mail, Workflow } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Automatisation Marketing PME · Gagnez 5h/semaine'
+const DESCRIPTION = 'Automatisez vos emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon par Maurice Timsit. Audit gratuit.'
+
 export const metadata: Metadata = {
-  title: 'Automatisation Marketing PME · Gagnez 5h/semaine',
-  description:
-    'Automatisez vos emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon par Maurice Timsit. Audit gratuit.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/automatisation-marketing' }),
   alternates: { canonical: `${BASE_URL}/services/automatisation-marketing` },
 }
 

@@ -3,6 +3,7 @@ import Script from 'next/script'
 import '@/app/globals.css'
 import { BandeauCookies } from '@/components/layout/BandeauCookies'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { ClarityApresConsentement } from '@/components/analytics/ClarityApresConsentement'
 import { LeadSource } from '@/components/analytics/LeadSource'
 import { personSchema, localBusinessSchema, webSiteSchema } from '@/lib/schema'
 
@@ -54,9 +55,12 @@ export function Racine({ lang, children }: { lang: 'fr' | 'en'; children: React.
           // L'Espace privé de Moshé (/espace/<clé>/) n'est jamais mesuré : la clé partirait chez Google (02/11).
           if (location.pathname.indexOf('/espace/') !== 0) gtag('config', 'G-96F0VT9FDY');
         `}</Script>
-        {/* Microsoft Clarity retiré le 25/10 : 2,2 s de JavaScript sur téléphone
-            (Lighthouse), données jamais lues depuis le 31/07. Ne pas le remettre
-            sans une lecture prévue. */}
+        {/* Microsoft Clarity : retiré le 25/10 (2,2 s de JavaScript sur téléphone, données jamais
+            lues), remis le 24/12 pour les cartes de chaleur, mais seulement après l'accord aux
+            cookies, après `load` et un moment calme du navigateur, jamais sur /espace/ ni /audit/.
+            Voir components/analytics/ClarityApresConsentement.tsx. À retirer de nouveau si les
+            cartes ne sont pas lues. */}
+        <ClarityApresConsentement />
       </body>
     </html>
   )

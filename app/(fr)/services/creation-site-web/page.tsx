@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { CalendarCheck, MousePointerClick, PenTool, Search, Smartphone, Zap } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Création Site Web PME · Sites qui Convertissent | 123 Digital'
+const DESCRIPTION = 'Création de site web sur mesure pour PME : site vitrine, e-commerce, landing page. Rapide, optimisé SEO, livré en 3 à 6 semaines. Devis gratuit sous 24h.'
+
 export const metadata: Metadata = {
-  title: 'Création Site Web PME · Sites qui Convertissent | 123 Digital',
-  description:
-    'Création de site web sur mesure pour PME : site vitrine, e-commerce, landing page. Rapide, optimisé SEO, livré en 3 à 6 semaines. Devis gratuit sous 24h.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/creation-site-web' }),
   alternates: { canonical: `${BASE_URL}/services/creation-site-web` },
 }
 
@@ -203,6 +207,7 @@ export default function CreationSiteWebPage() {
               const liens = [
                 { label: 'Guide des prix : combien coûte un site web PME ?', href: '/blog/site-web-pme-prix-guide' },
                 { label: 'Quand refondre votre site web ?', href: '/blog/refonte-site-web-quand-pourquoi' },
+                { label: 'Faire gérer son site : maintenance à Lyon', href: '/maintenance-site-web-lyon' },
                 { label: 'Ajouter le SEO après la création', href: '/services/seo' },
                 { label: 'Voir le portfolio de réalisations', href: '/realisations' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },

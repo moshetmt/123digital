@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -15,11 +16,7 @@ export const metadata: Metadata = {
   description:
     'Services digitaux pour PME à Lyon et en Auvergne-Rhône-Alpes : SEO, création de site, Google Ads, branding et automatisation. Un seul expert, une stratégie cohérente pour votre croissance.',
   alternates: { canonical: `${BASE_URL}/services`, ...languesPour('/services') },
-  openGraph: {
-    title: 'Services digitaux pour PME | 123 Digital Lyon',
-    description: 'SEO, création site web, Google Ads, branding et automatisation à Lyon : un seul expert, des résultats mesurables pour votre PME.',
-    url: `${BASE_URL}/services`,
-  },
+  ...partage({ title: 'Services digitaux pour PME | 123 Digital Lyon', description: 'SEO, création site web, Google Ads, branding et automatisation à Lyon : un seul expert, des résultats mesurables pour votre PME.', path: `/services` }),
 }
 
 const serviceDetails = [

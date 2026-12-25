@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { Bot, Check, ChevronDown, MapPin, MessageSquareText, Search } from 'lucide-react'
 import { NoteGoogle } from '@/components/sections/NoteGoogle'
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${BASE_URL}${PATH}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${BASE_URL}${PATH}` },
+  ...partage({ title: TITLE, description: DESCRIPTION, path: PATH }),
 }
 
 const SOURCES = [

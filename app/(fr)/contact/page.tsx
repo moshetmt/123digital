@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -12,11 +13,7 @@ export const metadata: Metadata = {
   description:
     'Contactez Maurice Timsit pour discuter de votre projet digital. Réponse sous 24h. Email, téléphone ou formulaire de contact.',
   alternates: { canonical: `${BASE_URL}/contact`, ...languesPour('/contact') },
-  openGraph: {
-    title: 'Contact · 123 Digital',
-    description: 'Contactez Maurice Timsit pour votre projet digital. Réponse sous 24h.',
-    url: `${BASE_URL}/contact`,
-  },
+  ...partage({ title: 'Contact · 123 Digital', description: 'Contactez Maurice Timsit pour votre projet digital. Réponse sous 24h.', path: `/contact` }),
 }
 
 const moyensDeContact = [

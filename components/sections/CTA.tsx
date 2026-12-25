@@ -25,8 +25,9 @@ interface FormState {
 
 const BESOINS_FR = [
   { value: 'visibilite', label: 'Être mieux placé sur Google' },
-  { value: 'site',       label: 'Un site web (création ou refonte)' },
+  { value: 'site',       label: 'Un site web (création, refonte ou entretien)' },
   { value: 'ads',        label: 'De la publicité en ligne' },
+  { value: 'ia',         label: 'L’IA pour mon entreprise' },
   { value: 'autre',      label: 'Autre / je ne sais pas encore' },
 ]
 
@@ -514,7 +515,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 className="flex flex-col"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: '2rem' }}
               >
-                <Check size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
+                <Check className="pulse-ok" size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
                 <h3 style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '1.3rem', color: 'var(--ink)', marginBottom: '0.5rem' }}>
                   {d.successTitle}
                 </h3>

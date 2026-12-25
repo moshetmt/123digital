@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { BASE_URL, serviceSchema, breadcrumbSchema, faqPageSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
-import { consultationParSlug, formatPrix, APPEL_OFFERT } from '@/data/consultations'
+import { APPEL_OFFERT } from '@/data/consultations'
 
 // Page « référencement IA / GEO » demandée par l'opérateur le 25/10/2026 (« consultant SEO IA,
 // on doit créer une page et être l'expert »). Page nationale, pas géographique (règle du 12/10).
@@ -16,17 +16,16 @@ import { consultationParSlug, formatPrix, APPEL_OFFERT } from '@/data/consultati
 // référencement ia 390, consultant geo 210, référencement chatgpt 170, « consultant seo ia » : 0.
 // SERP du 25/10 : « geo seo » = Generative Engine Optimization (pas le SEO local).
 // Ne cannibalise pas /consultant-ia-lyon (projets IA, automatisation, formation).
-// 22/12/2026 (oui de l'opérateur) : page d'achat « Consultant GEO », audit = l'heure de conseil
-// à 150 €. Preuve client ANONYME : ne jamais nommer le client ni son secteur (décision du 20/08),
+// 22/12/2026 (oui de l'opérateur) : page d'achat « Consultant GEO », audit = l'heure de conseil.
+// 25/12/2026 : aucun montant sur cette page tant que l'opérateur n'a pas tranché (ses mots du
+// 25/12 : « je ne vois pas pourquoi on mettrait les prix », on cherche le contact). Preuve client ANONYME : ne jamais nommer le client ni son secteur (décision du 20/08),
 // le portfolio public suffirait à le reconnaître. Source : GA4, 23/09 au 21/12/2026, taux de
 // SESSIONS avec prise de contact (15 sur 53 contre 7,1 % de 365), pas le nombre d'événements.
 // Chiffres d'études = sources visibles en bas de page.
 
 const PATH = '/referencement-ia'
-const CONSEIL = consultationParSlug('heure-de-conseil')
-const PLAN = consultationParSlug('plan-90-jours')
-const TITLE = `Consultant GEO et référencement IA, dès ${formatPrix(CONSEIL.prix)} | 123 Digital`
-const DESCRIPTION = `Consultant GEO indépendant : je mesure si ChatGPT, Gemini, Claude et Perplexity citent votre entreprise, puis je corrige ce qui l’en écarte. Audit de citation à ${formatPrix(CONSEIL.prix)}.`
+const TITLE = 'Consultant GEO et référencement IA | 123 Digital'
+const DESCRIPTION = `Consultant GEO indépendant : je mesure si ChatGPT, Gemini, Claude et Perplexity citent votre entreprise, puis je corrige ce qui l’en écarte. Audit de citation en une heure, compte rendu sous 48 h.`
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -46,7 +45,7 @@ const SOURCES = [
 const faqs = [
   {
     q: 'Combien coûte un consultant GEO ?',
-    a: `L’audit de citation coûte ${formatPrix(CONSEIL.prix)} : le relevé sur quatre IA, une heure d’échange et un compte rendu d’une page. Pour une feuille de route complète sur 90 jours, comptez ${formatPrix(PLAN.prix)}. Les ${formatPrix(CONSEIL.prix)} sont déduits si vous commandez le plan sous 30 jours.`,
+    a: 'L’audit de citation est à prix fixe : le relevé sur quatre IA, une heure d’échange et un compte rendu d’une page. Je vous donne le prix pendant l’appel de 15 minutes offert, avant tout engagement. Si vous commandez ensuite le plan sur 90 jours, l’audit en est déduit.',
   },
   {
     q: 'Qu’est-ce que le référencement IA, ou GEO ?',
@@ -163,8 +162,6 @@ export default function ReferencementIaPage() {
       offers: {
         '@type': 'Offer',
         name: 'Audit de citation IA',
-        price: String(CONSEIL.prix),
-        priceCurrency: 'EUR',
         url: `${BASE_URL}${PATH}#audit`,
         availability: 'https://schema.org/InStock',
       },
@@ -185,7 +182,7 @@ export default function ReferencementIaPage() {
         title="Consultant GEO et référencement IA : soyez cité par ChatGPT"
         highlight="soyez cité par ChatGPT"
         sub="Vos clients demandent à une IA avant d’ouvrir un site. Je fais entrer votre entreprise dans la réponse."
-        points={['Mesure sur 4 IA', 'Compte rendu sous 48 h', `Prix fixe : ${formatPrix(CONSEIL.prix)}`]}
+        points={['Mesure sur 4 IA', 'Compte rendu sous 48 h', 'Prix fixe, annoncé avant']}
         actions={
           <>
             <BannerCta href="/audit-gratuit">{APPEL_OFFERT}</BannerCta>
@@ -246,7 +243,7 @@ export default function ReferencementIaPage() {
       </Bloc>
 
       <Bloc id="audit" pale>
-        <Titre debut="L’audit de citation," fin={formatPrix(CONSEIL.prix)} />
+        <Titre debut="L’audit de citation," fin="en une heure" />
         <p className="mb-6" style={pStyle}>Une heure de conseil sur une seule question : les IA parlent-elles de vous ?</p>
         <AvecImage src="/images/illustrations/etape-1-appel.webp">
         <ul className="flex flex-col gap-5 mb-7">
@@ -368,7 +365,7 @@ export default function ReferencementIaPage() {
         <p className="mb-5" style={pStyle}>Vous corrigez seul, avec votre prestataire ou avec moi.</p>
         <ul className="flex flex-col gap-4">
           {[
-            <><Link href="/consultation#plan-90-jours" className="underline font-bold">Plan digital 90 jours</Link> : {formatPrix(PLAN.prix)}, moins les {formatPrix(CONSEIL.prix)} de l’audit sous 30 jours.</>,
+            <><Link href="/consultation#plan-90-jours" className="underline font-bold">Plan digital 90 jours</Link> : la feuille de route complète, audit déduit sous 30 jours.</>,
             <><Link href="/services/seo" className="underline font-bold">SEO et référencement</Link> : la base du GEO.</>,
             <><Link href="/consultant-ia-lyon" className="underline font-bold">Consultant IA à Lyon</Link> : automatiser ou former vos équipes.</>,
           ].map((ligne, i) => (

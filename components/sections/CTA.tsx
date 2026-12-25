@@ -25,7 +25,7 @@ interface FormState {
 
 const BESOINS_FR = [
   { value: 'visibilite', label: 'Être mieux placé sur Google' },
-  { value: 'site',       label: 'Un site web (création ou refonte)' },
+  { value: 'site',       label: 'Un site web (création, refonte ou entretien)' },
   { value: 'ads',        label: 'De la publicité en ligne' },
   { value: 'ia',         label: 'L’IA pour mon entreprise' },
   { value: 'autre',      label: 'Autre / je ne sais pas encore' },

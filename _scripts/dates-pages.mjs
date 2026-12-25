@@ -25,6 +25,7 @@ const dates = {
   '/formation-claude-lyon': date(f('formation-claude-lyon')),
   '/agent-ia-lyon': date(f('agent-ia-lyon')),
   '/atelier-ia-seniors-lyon': date(f('atelier-ia-seniors-lyon')),
+  '/maintenance-site-web-lyon': date(f('maintenance-site-web-lyon')),
   '/plan-du-site': date(f('plan-du-site')),
   '/services': date(f('services/page.tsx'), 'data/services.ts'),
   '/blog': date(f('blog/page.tsx'), 'data/blog.ts'),

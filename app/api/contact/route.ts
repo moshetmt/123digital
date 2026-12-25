@@ -32,7 +32,7 @@ const MAX_LEN = 2000
 const BESOIN_LABELS: Record<string, string> = {
   visibilite: 'Être mieux placé sur Google',
   ia: 'L’IA pour mon entreprise',
-  site: 'Un site web (création ou refonte)',
+  site: 'Un site web (création, refonte ou entretien)',
   ads: 'De la publicité en ligne',
   autre: 'Autre / je ne sais pas encore',
 }

@@ -207,6 +207,7 @@ export default function CreationSiteWebPage() {
               const liens = [
                 { label: 'Guide des prix : combien coûte un site web PME ?', href: '/blog/site-web-pme-prix-guide' },
                 { label: 'Quand refondre votre site web ?', href: '/blog/refonte-site-web-quand-pourquoi' },
+                { label: 'Faire gérer son site : maintenance à Lyon', href: '/maintenance-site-web-lyon' },
                 { label: 'Ajouter le SEO après la création', href: '/services/seo' },
                 { label: 'Voir le portfolio de réalisations', href: '/realisations' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },

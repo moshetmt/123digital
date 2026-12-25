@@ -11,8 +11,7 @@ import { CTA } from '@/components/sections/CTA'
 
 // Page née de l'étude du 24/12/2026 : ChatGPT cite déjà 123 Digital sur cette question.
 // Facturation Meta : developers.facebook.com, « Pricing updates for service messages », lue le 24/12/2026.
-// Prix de départ fixé par l'opérateur le 24/12/2026. Aucun délai d'installation tant qu'il ne l'a pas fixé.
-const PRIX_INSTALLATION = 500
+// Aucun prix sur cette page : décision de l'opérateur du 25/12/2026, on cherche des contacts.
 
 export const metadata: Metadata = {
   title: 'Assistant IA WhatsApp pour artisans à Lyon | 123 Digital',
@@ -68,7 +67,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un assistant IA WhatsApp ?',
-    a: `L’installation démarre à ${PRIX_INSTALLATION} €, avec un devis écrit avant de commencer. L’abonnement à l’IA et les messages WhatsApp se paient en plus. Sur la connexion officielle, Meta facture les réponses envoyées aux clients depuis le 1er octobre 2026. Je vous donne une estimation par mois avec vos volumes avant que vous décidiez. Le premier appel de 15 minutes est offert.`,
+    a: 'Trois choses se paient : l’installation, chiffrée par écrit avant de commencer, l’abonnement à l’IA, et les messages WhatsApp. Sur la connexion officielle, Meta facture les réponses envoyées aux clients depuis le 1er octobre 2026. Je vous donne une estimation par mois avec vos volumes avant que vous décidiez. Le premier appel de 15 minutes est offert.',
   },
   {
     q: 'Est-ce que je garde mon numéro WhatsApp ?',
@@ -123,18 +122,11 @@ function Coche({ children }: { children: React.ReactNode }) {
 
 export default function AssistantWhatsappLyonPage() {
   const jsonLd = [
-    {
-      ...serviceSchema({
-        name: 'Assistant IA WhatsApp Lyon · 123 Digital',
-        description: 'Installation d’un assistant IA qui répond aux clients sur WhatsApp, pour artisans et PME à Lyon.',
-        path: '/assistant-whatsapp-lyon',
-      }),
-      offers: {
-        '@type': 'Offer',
-        name: 'Installation, hors abonnement à l’IA et messages WhatsApp',
-        priceSpecification: { '@type': 'PriceSpecification', minPrice: PRIX_INSTALLATION, priceCurrency: 'EUR' },
-      },
-    },
+    serviceSchema({
+      name: 'Assistant IA WhatsApp Lyon · 123 Digital',
+      description: 'Installation d’un assistant IA qui répond aux clients sur WhatsApp, pour artisans et PME à Lyon.',
+      path: '/assistant-whatsapp-lyon',
+    }),
     breadcrumbSchema([
       { name: 'Accueil', path: '/' },
       { name: 'Assistant WhatsApp Lyon', path: '/assistant-whatsapp-lyon' },
@@ -267,12 +259,12 @@ export default function AssistantWhatsappLyonPage() {
         <div className="mx-auto max-w-3xl">
           <Titre debut="Combien ça coûte :" fin="trois lignes, écrites avant" />
           <ul className="flex flex-col gap-4 mt-6">
-            <Coche><strong style={{ color: 'var(--ink)' }}>L&apos;installation, à partir de {PRIX_INSTALLATION}&nbsp;€</strong>. Devis écrit après l&apos;appel offert.</Coche>
-            <Coche><strong style={{ color: 'var(--ink)' }}>L&apos;IA, en plus</strong> : un abonnement ou une facture à l&apos;usage, à votre nom.</Coche>
-            <Coche><strong style={{ color: 'var(--ink)' }}>Les messages, en plus</strong> : facturés par Meta depuis le 1er octobre 2026 sur la connexion officielle de WhatsApp.</Coche>
+            <Coche><strong style={{ color: 'var(--ink)' }}>L&apos;installation</strong>, sur devis écrit après l&apos;appel offert.</Coche>
+            <Coche><strong style={{ color: 'var(--ink)' }}>L&apos;IA</strong>, un abonnement ou une facture à l&apos;usage, à votre nom.</Coche>
+            <Coche><strong style={{ color: 'var(--ink)' }}>Les messages</strong>, facturés par Meta depuis le 1er octobre 2026 sur la connexion officielle de WhatsApp.</Coche>
           </ul>
           <p className="mt-6" style={pStyle}>
-            Vous voulez d&apos;abord un avis ? L&apos;<Link href="/consultation" className="underline font-bold">heure de conseil</Link> est à 150 €.
+            Vous voulez d&apos;abord un avis ? <Link href="/audit-gratuit" className="underline font-bold">On en parle 15 minutes</Link>, c&apos;est offert.
           </p>
         </div>
       </section>

@@ -23,7 +23,7 @@ const automations = [
   { title: 'Emailing & séquences', desc: 'Séquences de nurturing qui guident vos prospects vers l\'achat sans action manuelle : bienvenue, relance devis, suivi après devis, fidélisation.' },
   { title: 'CRM setup', desc: 'HubSpot, Brevo ou Notion : pipeline commercial structuré pour ne plus perdre de lead. Vous voyez où en est chaque prospect à tout moment.' },
   { title: 'Funnels de conversion', desc: 'Parcours client complet de la landing page à la prise de RDV, 100% automatisé. Chaque étape est optimisée pour maximiser le taux de conversion.' },
-  { title: 'Rappels & réduction no-shows', desc: 'SMS et emails de rappel automatiques avant les rendez-vous. Réduit les absences de 60 à 70%, mesurable dès la première semaine.' },
+  { title: 'Rappels & réduction no-shows', desc: 'SMS et emails de rappel automatiques avant les rendez-vous. Moins de rendez-vous oubliés, et vous suivez les absences semaine après semaine.' },
   { title: 'Make.com / n8n / Zapier', desc: 'Connexions sur mesure entre vos outils existants : formulaire site → CRM, paiement → notification Slack, avis Google → tableau de bord.' },
   { title: 'GA4 & dashboards', desc: 'Tableau de bord en temps réel pour piloter votre croissance à la donnée, sans passer 2h dans Google Analytics chaque semaine.' },
 ]
@@ -142,11 +142,7 @@ export default function AutomatisationMarketingPage() {
             <BannerCtaLine href="/blog/automatisation-marketing-pme-debutant">Lire le guide</BannerCtaLine>
           </>
         }
-      >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-tint)' }}>
-          10 h gagnées par semaine en moyenne
-        </p>
-      </PageBanner>
+      />
 
       {/* Ce qu'on automatise */}
       <section className="bg-background" style={{ ...sectionStyle, borderTop: 0 }}>

@@ -140,11 +140,7 @@ export default function CommunityManagementPage() {
             <BannerCtaLine href="/services/publicite-en-ligne">Ajouter Meta Ads</BannerCtaLine>
           </>
         }
-      >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-tint)' }}>
-          ×4 d’engagement en moyenne face à un compte non géré
-        </p>
-      </PageBanner>
+      />
 
       {/* Plateformes */}
       <section className="bg-background" style={{ ...sectionStyle, borderTop: 0 }}>

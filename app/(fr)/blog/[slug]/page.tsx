@@ -106,10 +106,10 @@ export default async function BlogArticlePage({ params }: PageProps) {
         sub={article.description}
         ballRadius={22}
       >
-        <p style={{ marginTop: '0.9rem', fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+        <p style={{ marginTop: '0.9rem', fontSize: '0.8rem', fontWeight: 700, color: 'oklch(0.985 0.003 150 / 86%)' }}>
           {article.categorie} · {new Date(article.datePublication).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })} · {article.tempsLecture} min de lecture
         </p>
-        <p style={{ marginTop: '0.35rem', fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+        <p style={{ marginTop: '0.35rem', fontSize: '0.8rem', fontWeight: 700, color: 'oklch(0.985 0.003 150 / 86%)' }}>
           Par Maurice Timsit,{' '}
           <Link href="/a-propos" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
             consultant digital à Lyon
@@ -149,7 +149,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
               marginTop: '4rem',
               padding: '2.5rem',
               backgroundColor: 'var(--brand-tint)',
-              border: '1px solid var(--brand-line)',
+              borderRadius: 'var(--radius)',
             }}
           >
             <p
@@ -159,22 +159,9 @@ export default async function BlogArticlePage({ params }: PageProps) {
               Prêt à passer à l&apos;action ?
             </p>
             <p style={{ fontSize: '0.88rem', color: 'var(--ink-2)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
-              Un audit gratuit de 30 minutes pour voir où vous en êtes et ce qui peut changer rapidement.
+              Un appel de 15 min offert pour parler de votre besoin et savoir quelle formule vous convient.
             </p>
-            <Link
-              href="/audit-gratuit"
-              style={{
-                display: 'inline-block',
-                borderRadius: 'var(--radius)',
-                padding: '0.85rem 2rem',
-                backgroundColor: 'var(--brand)',
-                color: 'var(--on-brand)',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}
-            >
+            <Link href="/audit-gratuit" className="btn-plein">
               Appel de 15 min offert
             </Link>
           </div>

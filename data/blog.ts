@@ -407,7 +407,7 @@ export const articles: BlogArticle[] = [
     contenu: [
       {
         type: 'intro',
-        texte: 'L\'automatisation marketing, ça semble réservé aux grandes entreprises avec des équipes tech. Faux. Aujourd\'hui, un artisan, un cabinet médical ou un restaurateur peut automatiser ses rappels clients, ses emails de suivi et sa relance devis en moins d\'une journée de mise en place, et économiser 5 à 10h par semaine.',
+        texte: 'L\'automatisation marketing, ça semble réservé aux grandes entreprises avec des équipes tech. Faux. Aujourd\'hui, un artisan, un cabinet médical ou un restaurateur peut automatiser ses rappels clients, ses emails de suivi et sa relance devis et récupérer du temps chaque semaine.',
       },
       {
         type: 'h2',
@@ -419,7 +419,7 @@ export const articles: BlogArticle[] = [
         titre: 'Les 5 automations les plus utiles pour une PME :',
         items: [
           '1. Email de bienvenue automatique après une première prise de contact',
-          '2. Rappel de rendez-vous par SMS 24h avant (réduit les no-shows de 70%)',
+          '2. Rappel de rendez-vous par SMS 24h avant, pour limiter les oublis',
           '3. Relance devis automatique si pas de réponse après 5 jours',
           '4. Email d\'anniversaire avec une offre exclusive pour fidéliser',
           '5. Séquence de nurturing pour les prospects qui ne sont "pas encore prêts"',

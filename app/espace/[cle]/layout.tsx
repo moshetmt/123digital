@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next'
+import { Racine } from '@/components/layout/Racine'
+import { metadonneesRacine } from '@/lib/metadonnees-racine'
 
 /* Espace 123digital : appli de l'écran d'accueil. Le manifest et l'icône sont ceux de l'Espace,
    pas ceux du site (le manifest du site ouvrirait la page d'accueil dans Safari). Aucune
@@ -7,6 +9,7 @@ import type { Metadata, Viewport } from 'next'
 export async function generateMetadata({ params }: { params: Promise<{ cle: string }> }): Promise<Metadata> {
   const { cle } = await params
   return {
+    ...metadonneesRacine,
     title: { absolute: 'Espace 123digital' },
     description: null,
     robots: { index: false, follow: false, nocache: true },
@@ -33,5 +36,5 @@ export const viewport: Viewport = {
 }
 
 export default function EspaceLayout({ children }: { children: React.ReactNode }) {
-  return children
+  return <Racine lang="fr">{children}</Racine>
 }

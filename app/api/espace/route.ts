@@ -1,3 +1,4 @@
+import { abonnementValide, endpointAutorise } from '@/lib/espace-notif'
 import { ACTIONS, DEMO, ENDPOINT_ESPACE, FORMAT_CLE, estDemo, journalDemo } from '@/lib/espace'
 
 /* Relais de l'Espace 123digital (02/11) : le téléphone n'appelle jamais Google directement.
@@ -19,6 +20,10 @@ export async function POST(request: Request) {
   const cle = String(corps.cle ?? '')
   const action = String(corps.action ?? '')
   if (!(ACTIONS as readonly string[]).includes(action)) return json({ ok: false, error: 'action' }, 400)
+
+  // Abonnement aux notifications : contrôlé ici avant de partir vers Google (adresse de service de push connue, deux clés).
+  if (action === 'abonnement' && !abonnementValide(corps.abonnement)) return json({ ok: false, error: 'abonnement' }, 400)
+  if (action === 'desabonnement' && !endpointAutorise(corps.endpoint)) return json({ ok: false, error: 'abonnement' }, 400)
 
   if (estDemo(cle)) {
     // Démonstration : rien n'est écrit nulle part.

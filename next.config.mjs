@@ -2,6 +2,8 @@
 // Seul fichier de configuration lu par Next. next.config.ts, ignoré car .mjs passe avant,
 // est supprimé le 25/10 et ses réglages d'images sont repris ici.
 const nextConfig = {
+  // Plusieurs gabarits racine (un par langue) : la page 404 vit dans app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
@@ -37,6 +39,11 @@ const nextConfig = {
         ['/bourg-en-bresse/community-management', '/services/community-management'],
         ['/oyonnax/community-management', '/services/community-management'],
         ['/oyonnax/publicite-en-ligne', '/services/publicite-en-ligne'],
+        // 07/12/2026, fusion Lyon (rapport ads-os 06-reports/2026-12-02-search-console-cannibalisation.md) :
+        // /lyon porte « Consultant SEO à Lyon », l'ancienne page SEO y redirige.
+        ['/consultant-seo-lyon', '/lyon'],
+        // Le branding passe au second plan (cap du 01/12) : la page Lyon x branding rejoint la page service.
+        ['/lyon/branding', '/services/branding'],
       ].map(([source, destination]) => ({ source, destination, statusCode: 301 })),
     ];
   },

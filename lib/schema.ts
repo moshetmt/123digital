@@ -46,6 +46,24 @@ export interface ArticleParams {
   image?: string
 }
 
+// ─── Profils publics ─────────────────────────────────────────────────────────
+// Ouverts un par un le 22/12/2026, sans connexion. Codeur.com n'y est pas : le
+// profil y renvoie vers la liste des consultants tant qu'il n'est pas public.
+
+const PROFIL_LINKEDIN = 'https://www.linkedin.com/in/mauricetimsit/'
+
+const PROFILS_PERSONNE = [
+  PROFIL_LINKEDIN,
+  'https://www.lesbonsfreelances.com/freelance/mauricet',
+]
+
+const PROFILS_ENTREPRISE = [
+  PROFIL_LINKEDIN,
+  'https://www.google.com/maps?cid=16644184183429277275',
+  'https://www.sortlist.fr/agency/123-digital',
+  'https://www.jesuisnumerique.fr/profil/35248',
+]
+
 // ─── Person ──────────────────────────────────────────────────────────────────
 
 export function personSchema(): JsonLdObject {
@@ -71,7 +89,7 @@ export function personSchema(): JsonLdObject {
       'Meta Ads',
       'Automatisation marketing',
     ],
-    sameAs: ['https://www.linkedin.com/in/mauricetimsit/'],
+    sameAs: PROFILS_PERSONNE,
   }
 }
 
@@ -100,7 +118,7 @@ export function localBusinessSchema(): JsonLdObject {
       addressRegion: 'Auvergne-Rhône-Alpes',
       addressCountry: 'FR',
     },
-    sameAs: ['https://www.linkedin.com/in/mauricetimsit/'],
+    sameAs: PROFILS_ENTREPRISE,
     geo: {
       '@type': 'GeoCoordinates',
       latitude: 45.7640,
@@ -132,7 +150,6 @@ export function localBusinessSchema(): JsonLdObject {
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Automatisation marketing' } },
       ],
     },
-    priceRange: '€€',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -187,13 +204,12 @@ export function serviceSchema({ name, description, path }: ServiceSchemaParams):
 }
 
 // ─── Consultations à prix fixe (page /consultation) ───────────────────────────
-// Un Service, trois Offer. Prix nets en euros, lus dans data/consultations.ts.
+// Un Service, trois Offer sans montant : le prix se donne à l’appel.
 
 export interface OffreConsultation {
   slug: string
   nom: string
   description: string
-  prix: number
 }
 
 export function consultationSchema(offres: OffreConsultation[]): JsonLdObject {
@@ -218,8 +234,6 @@ export function consultationSchema(offres: OffreConsultation[]): JsonLdObject {
       name: o.nom,
       description: o.description,
       url: `${url}#${o.slug}`,
-      price: String(o.prix),
-      priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       seller: { '@id': `${BASE_URL}/#business` },
     })),

@@ -44,7 +44,7 @@ export function Zones({ lang = 'fr' }: { lang?: Locale }) {
 
         {/* Tuiles photo des villes (public/images/villes/<slug>.jpg) : défilement
             horizontal sur téléphone, une rangée à partir de lg. */}
-        <div className="flex gap-2.5 overflow-x-auto snap-x -mx-6 px-6 pb-2 lg:grid lg:grid-cols-9 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0">
+        <div className="carrousel-masque carrousel-masque-lg flex gap-2.5 overflow-x-auto snap-x scroll-px-6 -mx-6 px-6 pb-10 -mb-8 lg:grid lg:grid-cols-9 lg:overflow-visible lg:mx-0 lg:px-0 lg:pb-0 lg:mb-0">
           {CHIP_VILLES.map((ville) => (
             <Link
               key={ville.slug}

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { Phone, Check, ArrowRight } from 'lucide-react'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -15,12 +16,7 @@ export const metadata: Metadata = {
   description:
     'Un appel de 15 min offert avec Maurice Timsit pour comprendre votre besoin et savoir quelle consultation à prix fixe convient : heure de conseil, audit Google Ads ou plan 90 jours.',
   alternates: { canonical: `${BASE_URL}/audit-gratuit`, ...languesPour('/audit-gratuit') },
-  openGraph: {
-    title: 'Appel de 15 min offert | 123 Digital',
-    description:
-      'Un appel de 15 min offert, sans engagement, pour choisir la bonne consultation.',
-    url: `${BASE_URL}/audit-gratuit`,
-  },
+  ...partage({ title: 'Appel de 15 min offert | 123 Digital', description: 'Un appel de 15 min offert, sans engagement, pour choisir la bonne consultation.', path: `/audit-gratuit` }),
 }
 
 const ceQueJanalysee = [
@@ -43,9 +39,9 @@ const ceQueJanalysee = [
   {
     titre: 'La bonne formule',
     points: [
-      'L’heure de conseil, 150 €',
-      'L’audit Google Ads, 450 €',
-      'Le plan digital 90 jours, 790 €',
+      'L’heure de conseil',
+      'L’audit Google Ads',
+      'Le plan digital 90 jours',
     ],
   },
   {
@@ -83,6 +79,10 @@ const etapes = [
 
 const faqs = [
   {
+    q: 'Comment se passe la prise de contact ?',
+    a: 'Il n’y a pas d’agenda à remplir. Vous laissez votre prénom et un email ou un téléphone dans le formulaire, je vous rappelle sous 24 h et on fixe ensemble le moment de l’appel.',
+  },
+  {
     q: 'L’appel de 15 minutes est-il vraiment offert et sans engagement ?',
     a: 'Oui. Pas de carte bancaire, pas de relance insistante. L’appel sert à comprendre votre besoin et à vous dire quelle consultation convient, ou aucune.',
   },
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: 'Que se passe-t-il après l’appel ?',
-    a: 'Je vous envoie sous 24 h une proposition écrite avec la formule et son prix. Le paiement réserve la date de la consultation. Les 150 € de l’heure de conseil sont déduits si vous commandez une autre formule sous 30 jours.',
+    a: 'Je vous envoie sous 24 h une proposition écrite avec la formule et son prix. Le paiement réserve la date de la consultation. L’heure de conseil est déduite si vous commandez une autre formule sous 30 jours.',
   },
 ]
 
@@ -140,7 +140,7 @@ export default function AuditGratuitPage() {
         title="Un appel de 15 min offert."
         highlight="offert."
         sub="Un appel pour comprendre votre besoin et vous dire quelle consultation convient : heure de conseil, audit Google Ads ou plan 90 jours."
-        actions={<BannerCtaLine href="/consultation">Voir les trois consultations à prix fixe</BannerCtaLine>}
+        actions={<BannerCtaLine href="/consultation">Voir les trois consultations</BannerCtaLine>}
       />
 
       {/* Formulaire d'audit — P0-2 de l'audit UX : la page vers laquelle tous

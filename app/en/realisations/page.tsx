@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -16,9 +17,13 @@ const PHONE_DISPLAY = '06 52 09 23 01'
 
 const d = t('en')
 
+const TITLE = d.realisations.title
+const DESCRIPTION = d.realisations.description
+
 export const metadata: Metadata = {
-  title: d.realisations.title,
-  description: d.realisations.description,
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/en/realisations' }),
   alternates: {
     canonical: `${BASE_URL}/en/realisations`,
     ...languesPour('/en/realisations'),
@@ -138,10 +143,10 @@ export default function CaseStudiesPage() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 btn-rond rounded-full text-sm font-bold"
+                        className="inline-flex max-w-full items-center gap-1.5 btn-rond rounded-full text-sm font-bold"
                         style={{ color: 'var(--brand-strong)', border: '1px solid var(--brand-strong)', padding: '0.5rem 0.9rem' }}
                       >
-                        {domain} <ArrowUpRight size={14} aria-hidden />
+                        <span className="min-w-0 truncate">{domain}</span> <ArrowUpRight size={14} aria-hidden />
                       </a>
                     ) : <span />}
                     <Link

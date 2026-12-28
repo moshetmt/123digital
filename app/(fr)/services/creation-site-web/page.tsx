@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { CalendarCheck, MousePointerClick, PenTool, Search, Smartphone, Zap } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Création Site Web PME · Sites qui Convertissent | 123 Digital'
+const DESCRIPTION = 'Création de site web sur mesure pour PME : site vitrine, e-commerce, landing page. Rapide, optimisé SEO, livré en 3 à 6 semaines. Devis gratuit sous 24h.'
+
 export const metadata: Metadata = {
-  title: 'Création Site Web PME · Sites qui Convertissent | 123 Digital',
-  description:
-    'Création de site web sur mesure pour PME : site vitrine, e-commerce, landing page. Rapide, optimisé SEO, livré en 3 à 6 semaines. Devis gratuit sous 24h.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/creation-site-web' }),
   alternates: { canonical: `${BASE_URL}/services/creation-site-web` },
 }
 
@@ -50,19 +54,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Site vitrine',
-    price: 'À partir de 1 500 €',
     desc: '5 à 8 pages, formulaire de contact, SEO on-page, responsive. Pour les PME qui veulent une présence professionnelle et être trouvées sur Google.',
     delay: '3 à 4 semaines',
   },
   {
     label: 'Site avec fonctionnalités',
-    price: 'À partir de 2 500 €',
     desc: 'Blog, portfolio, espace client, réservation en ligne ou catalogue produits. Pour les entreprises qui ont besoin de plus qu\'un site vitrine.',
     delay: '4 à 6 semaines',
   },
   {
     label: 'E-commerce',
-    price: 'À partir de 3 500 €',
     desc: 'Boutique en ligne complète, gestion des stocks, paiement sécurisé, fiche produit optimisée SEO. Pour vendre directement depuis votre site.',
     delay: '6 à 8 semaines',
   },
@@ -170,9 +171,8 @@ export default function CreationSiteWebPage() {
             Combien coûte la création d&apos;un site web PME ?
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-            Un site web sérieux pour une PME coûte entre 1 500 et 5 000 €. En dessous, vous obtenez
-            un template, pas un outil commercial. Au-dessus de 8 000 €, vous payez des frais de
-            structure d&apos;une grande agence.{' '}
+            Le prix dépend du nombre de pages et des fonctions dont vous avez besoin. Vous le
+            connaissez après l’appel de 15 minutes offert, avant de vous engager.{' '}
             <Link href="/blog/site-web-pme-prix-guide" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>
               Guide complet des prix →
             </Link>
@@ -203,6 +203,7 @@ export default function CreationSiteWebPage() {
               const liens = [
                 { label: 'Guide des prix : combien coûte un site web PME ?', href: '/blog/site-web-pme-prix-guide' },
                 { label: 'Quand refondre votre site web ?', href: '/blog/refonte-site-web-quand-pourquoi' },
+                { label: 'Faire gérer son site : maintenance à Lyon', href: '/maintenance-site-web-lyon' },
                 { label: 'Ajouter le SEO après la création', href: '/services/seo' },
                 { label: 'Voir le portfolio de réalisations', href: '/realisations' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },

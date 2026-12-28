@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -14,11 +15,7 @@ export const metadata: Metadata = {
   description:
     "Guides pratiques SEO, création de site web, Google Ads et automatisation pour PME. Conseils concrets par Maurice Timsit, consultant digital à Lyon.",
   alternates: { canonical: `${BASE_URL}/blog`, ...languesPour('/blog') },
-  openGraph: {
-    title: 'Blog · Conseils marketing digital PME | 123 Digital',
-    description: 'Articles pratiques sur le SEO, Google Ads et la croissance digitale pour les PME.',
-    url: `${BASE_URL}/blog`,
-  },
+  ...partage({ title: 'Blog · Conseils marketing digital PME | 123 Digital', description: 'Articles pratiques sur le SEO, Google Ads et la croissance digitale pour les PME.', path: `/blog` }),
 }
 
 export default function BlogPage() {

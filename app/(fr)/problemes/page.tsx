@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta } from '@/components/sections/PageBanner'
@@ -12,11 +13,7 @@ export const metadata: Metadata = {
   description:
     'Site disparu de Google, formulaire muet, Google Ads qui ne rapportent rien, fiche Google suspendue, faux avis : le diagnostic en 10 minutes et ce que je fais pour vous.',
   alternates: { canonical: `${BASE_URL}/problemes` },
-  openGraph: {
-    title: 'Un problème précis avec votre site ou vos pubs ? | 123 Digital',
-    description: 'Le diagnostic en 10 minutes, problème par problème, par Maurice Timsit, consultant digital à Lyon.',
-    url: `${BASE_URL}/problemes`,
-  },
+  ...partage({ title: 'Un problème précis avec votre site ou vos pubs ? | 123 Digital', description: 'Le diagnostic en 10 minutes, problème par problème, par Maurice Timsit, consultant digital à Lyon.', path: `/problemes` }),
 }
 
 const ordreFamilles: FamilleProbleme[] = ['panne', 'argent', 'reputation', 'projet']

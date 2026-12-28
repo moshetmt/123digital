@@ -1,37 +1,14 @@
 import type { Metadata, Viewport } from 'next'
-import { Rethink_Sans } from 'next/font/google'
-import { BandeauCookies } from '@/components/layout/BandeauCookies'
-import Script from 'next/script'
-import './globals.css'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { LeadSource } from '@/components/analytics/LeadSource'
-import {
-  BASE_URL,
-  personSchema,
-  localBusinessSchema,
-  webSiteSchema,
-} from '@/lib/schema'
+import { BASE_URL } from '@/lib/schema'
 
-// ─── Fonts ────────────────────────────────────────────────────────────────────
-// Rethink Sans, seule police du site depuis la charte v2 (07/09) : corps, nav,
-// boutons, formulaires ET titres. Police variable (axe wght 400 à 800) : le
-// mot-cle 'variable' charge la plage complete au lieu d'un tableau de graisses
-// fixes, syntaxe reservee aux polices non variables.
+// Métadonnées communes, sorties de app/layout.tsx le 22/12/2026 : chaque langue a son
+// gabarit racine (voir components/layout/Racine.tsx) et reprend cette base.
 
-const rethink = Rethink_Sans({
-  subsets: ['latin'],
-  weight: 'variable',
-  variable: '--font-rethink',
-  display: 'swap',
-})
-
-// ─── Global metadata ─────────────────────────────────────────────────────────
-
-export const metadata: Metadata = {
+export const metadonneesRacine: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: '123 Digital Lyon · Expert en Croissance Digitale pour PME',
+    default: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     // 🔴 PAS DE SUFFIXE ICI. Mesure du 19/08 sur les 212 pages fabriquees :
     // 199 portaient « 123 Digital » DEUX fois et 204 depassaient 60 caracteres
     // (mediane 76, maximum 125), parce que chaque page finit deja par
@@ -83,7 +60,7 @@ export const metadata: Metadata = {
     locale: 'fr_FR',
     url: BASE_URL,
     siteName: '123 Digital',
-    title: '123 Digital · Expert en croissance digitale pour PME',
+    title: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     description:
       'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding. Appel de 15 min offert.',
     images: [
@@ -101,7 +78,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: '123 Digital · Expert en croissance digitale pour PME',
+    title: 'Consultant SEO et Google Ads à Lyon | 123 Digital',
     description:
       'Maurice Timsit vous aide à développer votre PME en ligne : SEO, création de site, publicité, branding.',
     images: ['/images/og-image.png'],
@@ -132,7 +109,7 @@ export const metadata: Metadata = {
   // et les deux ensemble en produisaient deux, identiques.
 }
 
-export const viewport: Viewport = {
+export const viewportRacine: Viewport = {
   width: 'device-width',
   initialScale: 1,
   // Couleur de la barre du navigateur sur mobile : celle du bandeau tout en
@@ -143,43 +120,4 @@ export const viewport: Viewport = {
   // navigateur ses champs de formulaire, ses listes deroulantes et ses barres
   // de defilement en sombre par-dessus une page ivoire.
   colorScheme: 'light',
-}
-
-// ─── Layout ───────────────────────────────────────────────────────────────────
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html
-      lang="fr"
-      className={rethink.variable}
-      suppressHydrationWarning
-    >
-      <head>
-        <JsonLd schema={[personSchema(), localBusinessSchema(), webSiteSchema()]} />
-      </head>
-      <body className="min-h-screen bg-background text-foreground font-sans antialiased">
-        {children}
-        {/* Provenance des leads (gclid, utm) memorisee des la premiere page vue */}
-        <LeadSource />
-        <BandeauCookies />
-        {/* Google Analytics */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-96F0VT9FDY" strategy="afterInteractive" />
-        <Script id="ga4" strategy="afterInteractive">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          // Mode consentement v2 (25/10) : refus par défaut, levé par BandeauCookies.
-          var ok = null; try { ok = localStorage.getItem('consentement-cookies') } catch (e) {}
-          var etat = ok === 'oui' ? 'granted' : 'denied';
-          gtag('consent', 'default', { ad_storage: etat, ad_user_data: etat, ad_personalization: etat, analytics_storage: etat, wait_for_update: 500 });
-          gtag('set', 'ads_data_redaction', true);
-          gtag('js', new Date());
-          // L'Espace privé de Moshé (/espace/<clé>/) n'est jamais mesuré : la clé partirait chez Google (02/11).
-          if (location.pathname.indexOf('/espace/') !== 0) gtag('config', 'G-96F0VT9FDY');
-        `}</Script>
-        {/* Microsoft Clarity retiré le 25/10 : 2,2 s de JavaScript sur téléphone
-            (Lighthouse), données jamais lues depuis le 31/07. Ne pas le remettre
-            sans une lecture prévue. */}
-      </body>
-    </html>
-  )
 }

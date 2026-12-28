@@ -41,10 +41,10 @@ export const projects: PortfolioProject[] = [
     description:
       'Compte Google Ads monté de zéro, refonte du site, 19 pages locales, suivi des appels et devis.',
     // Le client ne veut pas que ses montants soient publics. Le resultat est
-    // donc exprime en rapport, jamais en euros : ne pas remettre les montants,
-    // et ne pas se contenter de « rentable », qui est le minimum attendu.
-    results: 'Chaque euro de publicité en rapporte plusieurs, appels et devis suivis chaque jour',
-    metric: 'Pub qui rapporte',
+    // donc decrit sans montant ni rapport : « chaque euro en rapporte plusieurs »
+    // a ete retire le 22/12, faute de preuve verifiable par le visiteur.
+    results: 'Appels et demandes de devis suivis chaque jour, campagnes réglées sur ces demandes',
+    metric: 'Appels et devis suivis',
     tags: ['Google Ads', 'Refonte web', 'SEO local', 'Villeurbanne'],
     featured: true,
     url: 'https://clim69.fr',
@@ -52,6 +52,19 @@ export const projects: PortfolioProject[] = [
   },
   // Rhône Déconstruction retiré le 06/10 (décision opérateur) : le site du client
   // est en erreur 500 chez son hébergeur. Entrée et étude de cas dans l'historique git.
+  {
+    id: 'appli-mivtsaim',
+    title: 'Appli Mivtsaïm',
+    category: 'Application web sur mesure',
+    sector: 'Association · Lyon',
+    description:
+      'Une appli de tournées à pied pour les bénévoles d’une association : carte, itinéraire, résultat noté à chaque porte. Elle s’installe sur le téléphone sans passer par un magasin d’applis.',
+    results: 'Une route de dix adresses dans l’ordre de marche, partagée en un message',
+    metric: 'Dix adresses, une route',
+    tags: ['Application web', 'Outil sur mesure', 'Carte', 'Lyon'],
+    featured: true,
+    screenshot: '/images/realisations/appli-tournees-maquette.webp',
+  },
   {
     id: 'aplus-audition',
     title: 'A+ Audition',
@@ -95,19 +108,6 @@ export const projects: PortfolioProject[] = [
     screenshot: '/images/realisations/mdj17-maquette.webp',
   },
   {
-    id: 'cours-anglais-esthetique',
-    title: 'Cours 2.0',
-    category: 'Outil sur mesure + Supports pédagogiques',
-    sector: 'Enseignement · Lycée professionnel',
-    description:
-      'Un outil qui fabrique les fiches d’anglais d’une enseignante pour quatre filières d’esthétique : fiche élève, document professeur et test, prêts à photocopier en niveaux de gris.',
-    results: 'Un support demandé en une phrase, un PDF prêt pour la photocopieuse du lycée',
-    metric: 'Une phrase, un PDF',
-    tags: ['Outil sur mesure', 'Supports de cours', 'Anglais', 'Esthétique'],
-    featured: true,
-    screenshot: '/images/realisations/cours-anglais-esthetique-maquette.webp',
-  },
-  {
     id: 'reels-habad-etudiants-lyon',
     title: 'Reels Habad Étudiants Lyon',
     category: 'Vidéo + Réseaux sociaux',
@@ -120,5 +120,18 @@ export const projects: PortfolioProject[] = [
     featured: true,
     url: 'https://www.instagram.com/reel/DdpAOO8MDSF/',
     screenshot: '/images/realisations/reels-habad-etudiants-lyon-maquette.webp',
+  },
+  {
+    id: 'cours-anglais-esthetique',
+    title: 'Cours 2.0',
+    category: 'Outil sur mesure + Supports pédagogiques',
+    sector: 'Enseignement · Lycée professionnel',
+    description:
+      'Un outil qui fabrique les fiches d’anglais d’une enseignante pour quatre filières d’esthétique : fiche élève, document professeur et test, prêts à photocopier en niveaux de gris.',
+    results: 'Un support demandé en une phrase, un PDF prêt pour la photocopieuse du lycée',
+    metric: 'Une phrase, un PDF',
+    tags: ['Outil sur mesure', 'Supports de cours', 'Anglais', 'Esthétique'],
+    featured: true,
+    screenshot: '/images/realisations/cours-anglais-esthetique-maquette.webp',
   },
 ]

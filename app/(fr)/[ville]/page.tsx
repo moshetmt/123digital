@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -18,7 +19,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return allVilles.map((v) => ({ ville: v.slug }))
+  // /lyon a sa propre page (app/(fr)/lyon), la fusion « Consultant SEO à Lyon » du 07/12/2026.
+  return allVilles.filter((v) => v.slug !== 'lyon').map((v) => ({ ville: v.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -26,34 +28,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ville = allVilles.find((v) => v.slug === villeSlug)
   if (!ville) return {}
 
-  // 🔴 LYON EST UN CAS PARTICULIER, ET C'EST MESURE.
-  // Au 19/08, `/lyon` et `/consultant-digital-lyon` portaient un title
-  // STRICTEMENT IDENTIQUE. Deux pages pour une requete : Google n'en a choisi
-  // aucune, les deux font ZERO impression, et il sert `/bourg-en-bresse` sur
-  // 31 requetes lyonnaises a la place.
-  // Les donnees montrent deux familles distinctes, toutes deux captees par la
-  // mauvaise page : « consultant / cabinet / conseil » et « agence ». On donne
-  // donc une page a chacune plutot que de les faire se concurrencer :
-  //   /consultant-digital-lyon -> « consultant digital lyon » (URL = requete)
-  //   /lyon                    -> « agence digitale lyon », famille qui pese
-  //                               `agence transformation digitale lyon`,
-  //                               `agence growth hacking lyon`,
-  //                               `agence conseil digital lyon`,
-  //                               `agence performance digitale lyon`.
-  // ⛔ Ne pas realigner les deux titles : c'est precisement ce qui les rendait
-  // invisibles.
-  const estLyon = villeSlug === 'lyon'
-  const title = estLyon
-    ? 'Agence digitale Lyon : SEO, site web, Google Ads | 123 Digital'
-    // Format court, volontairement. L'ancien, « Consultant Digital {Ville} —
-    // Expert Croissance PME | 123 Digital », faisait 72 caracteres sur
-    // Bourg-en-Bresse : Google coupait la marque ET une partie du qualificatif.
-    // Ici on garde ce que la requete contient vraiment, « consultant digital »
-    // plus le nom de la ville, et rien de plus.
-    : `Consultant digital à ${ville.nom} | 123 Digital`
-  const description = estLyon
-    ? 'Agence digitale à Lyon pour PME : référencement, création de site, publicité en ligne et automatisation. Audit gratuit de 30 min, sans engagement.'
-    : `Maurice Timsit, expert en croissance digitale à ${ville.nom} : création de site web, SEO, Google Ads et automatisation pour PME. Audit gratuit 30 min, sans engagement.`
+  // Format court, volontairement. L'ancien, « Consultant Digital {Ville} —
+  // Expert Croissance PME | 123 Digital », faisait 72 caracteres sur
+  // Bourg-en-Bresse : Google coupait la marque ET une partie du qualificatif.
+  // Ici on garde ce que la requete contient vraiment, « consultant digital »
+  // plus le nom de la ville, et rien de plus.
+  const title = `Consultant digital à ${ville.nom} | 123 Digital`
+  const description = `Maurice Timsit, expert en croissance digitale à ${ville.nom} : création de site web, SEO, Google Ads et automatisation pour PME. Audit gratuit 30 min, sans engagement.`
 
   return {
     title,
@@ -63,11 +44,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     // vient de Search Console, pas d'une intuition : cf. data/indexation.ts.
     // `follow` reste vrai pour ne pas couper le maillage vers les pages gardees.
     ...(estIndexable(`/${villeSlug}`) ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/${villeSlug}`,
-    },
+    ...partage({ title, description, path: `/${villeSlug}` }),
   }
 }
 
@@ -86,7 +63,7 @@ export default async function VillePage({ params }: PageProps) {
     },
     {
       question: `Combien coûte un consultant digital à ${ville.nom} ?`,
-      answer: `Les tarifs dépendent des missions. Un audit digital est gratuit chez 123 Digital. Les projets de création de site démarrent à partir de quelques milliers d'euros. SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
+      answer: `Les tarifs dépendent des missions et se donnent à l'appel, avant tout engagement. Un audit digital est gratuit chez 123 Digital. La création de site se chiffre au projet ; SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
     },
     {
       question: `Quel est le délai pour voir des résultats en SEO à ${ville.nom} ?`,
@@ -163,16 +140,6 @@ export default async function VillePage({ params }: PageProps) {
           {ville.keywords[2] ? `, un expert en ${ville.keywords[2]}` : ''} ou un accompagnement
           complet pour se démarquer en ligne. Je connais les spécificités de ce marché et
           j&apos;adapte chaque stratégie à la taille et au secteur de votre entreprise.
-          {/* /lyon est la page « agence » : renvoi vers la page « consultant ». */}
-          {ville.slug === 'lyon' && (
-            <>
-              {' '}Vous cherchez un consultant plutôt qu&apos;une agence ? Découvrez le{' '}
-              <Link href="/consultant-digital-lyon" className="underline underline-offset-2">
-                consultant digital à Lyon
-              </Link>
-              .
-            </>
-          )}
           {/* Les requêtes SEO de l'Ain vont à la page dédiée (12/10) ; ces deux pages gardent le généraliste. */}
           {(ville.slug === 'bourg-en-bresse' || ville.slug === 'oyonnax') && (
             <>

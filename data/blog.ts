@@ -150,7 +150,7 @@ export const articles: BlogArticle[] = [
       },
       {
         type: 'paragraphe',
-        texte: 'Si vous préférez être accompagné sur ces étapes, un [consultant marketing digital à Lyon](/consultant-digital-lyon) peut prendre en charge l\'audit et le suivi pour votre PME. Dans l\'Ain, où les recherches se partagent entre Bourg-en-Bresse, Oyonnax et Ambérieu-en-Bugey, la page [consultant SEO à Bourg-en-Bresse](/consultant-seo-bourg-en-bresse) détaille la méthode commune par commune.',
+        texte: 'Si vous préférez être accompagné sur ces étapes, un [consultant marketing digital à Lyon](/consultant-digital-lyon) peut prendre en charge l\'audit et le suivi pour votre PME. Dans l\'Ain, où les recherches se partagent entre Bourg-en-Bresse, Oyonnax et Ambérieu-en-Bugey, la page [consultant SEO à Bourg-en-Bresse](/consultant-seo-bourg-en-bresse) détaille la méthode commune par commune. Pour la métropole lyonnaise, la page [consultant SEO à Lyon](/lyon) donne la méthode et les formules. Et si vos clients posent leurs questions à ChatGPT, le [référencement IA](/referencement-ia) prend la suite du SEO local.',
       },
       {
         type: 'resume',
@@ -407,7 +407,7 @@ export const articles: BlogArticle[] = [
     contenu: [
       {
         type: 'intro',
-        texte: 'L\'automatisation marketing, ça semble réservé aux grandes entreprises avec des équipes tech. Faux. Aujourd\'hui, un artisan, un cabinet médical ou un restaurateur peut automatiser ses rappels clients, ses emails de suivi et sa relance devis en moins d\'une journée de mise en place, et économiser 5 à 10h par semaine.',
+        texte: 'L\'automatisation marketing, ça semble réservé aux grandes entreprises avec des équipes tech. Faux. Aujourd\'hui, un artisan, un cabinet médical ou un restaurateur peut automatiser ses rappels clients, ses emails de suivi et sa relance devis et récupérer du temps chaque semaine.',
       },
       {
         type: 'h2',
@@ -419,7 +419,7 @@ export const articles: BlogArticle[] = [
         titre: 'Les 5 automations les plus utiles pour une PME :',
         items: [
           '1. Email de bienvenue automatique après une première prise de contact',
-          '2. Rappel de rendez-vous par SMS 24h avant (réduit les no-shows de 70%)',
+          '2. Rappel de rendez-vous par SMS 24h avant, pour limiter les oublis',
           '3. Relance devis automatique si pas de réponse après 5 jours',
           '4. Email d\'anniversaire avec une offre exclusive pour fidéliser',
           '5. Séquence de nurturing pour les prospects qui ne sont "pas encore prêts"',
@@ -441,6 +441,10 @@ export const articles: BlogArticle[] = [
             reponse: 'La mise en place d\'un système d\'automatisation de base (email de bienvenue + rappels + relance devis) coûte entre 500 et 1 500 € en one-shot, avec des outils dont les abonnements vont de gratuit à 100 €/mois selon le volume d\'emails. C\'est un investissement rentabilisé en moins de 3 mois.',
           },
         ],
+      },
+      {
+        type: 'paragraphe',
+        texte: 'Certaines tâches demandent plus qu\'un enchaînement d\'emails : trier des messages, préparer un devis, répondre à une question. C\'est le travail d\'un [consultant IA à Lyon](/consultant-ia-lyon), qui construit l\'outil et forme votre équipe.',
       },
       {
         type: 'resume',

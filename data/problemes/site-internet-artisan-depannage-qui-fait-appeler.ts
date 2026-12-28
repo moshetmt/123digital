@@ -6,7 +6,7 @@ export const page: PageProbleme = {
   requete: 'création site internet artisan',
   title: 'Création site internet artisan : un site qui fait appeler',
   description:
-    'Création de site internet pour artisan : ce qui fait appeler, ce qui ne sert à rien, une page par métier, les pièces à fournir, site vitrine dès 1 500 €.',
+    'Création de site internet pour artisan : ce qui fait appeler, ce qui ne sert à rien, une page par métier, les pièces à fournir avant de lancer votre site vitrine.',
   titre: 'Création de site internet pour artisan : un site qui fait appeler, et ce qui ne sert à rien',
   // source : C:\projet site\ads-os\rag\sources\best-practices\inventaire-creation-site.md (barre d’appel collante, formulaire en position 2, photos réelles, règle de provenance des pages ville)
   // source : C:\projet site\ads-os\clients\depann69\ETAT.md (un site par métier, marque multi-métiers jugée peu crédible)
@@ -146,13 +146,13 @@ export const page: PageProbleme = {
         'Ce qui vous distingue vraiment, en trois points, avec la preuve derrière chacun.',
       ],
     },
-    // source : C:\projet site\ads-os\clients\123digital\00-brief\offering.md (site vitrine à partir de 1 500 €)
+    // source : C:\projet site\ads-os\clients\123digital\00-brief\offering.md (site vitrine)
     // source : C:\projet site\123digital\data\etudes-de-cas.ts (réalisation Clim69 publiée sur /realisations/clim69 : numéro et devis à portée du pouce, pages locales écrites à la main avec deux sources, feuille Google des demandes, aucun prix affiché par choix du client)
     {
       type: 'h2',
       titre: 'Budget, et un exemple que vous pouvez visiter',
       texte:
-        'Un site vitrine commence chez moi à 1 500 €. Pour voir à quoi ressemble ce travail, l’étude de cas Clim69, un artisan climaticien de Villeurbanne, raconte le chantier en entier : le numéro et le devis à portée du pouce sur mobile, des pages locales écrites à la main sur au moins deux sources chacune, une feuille Google qui reçoit chaque demande et trie le spam, et aucun prix affiché, par choix du patron. Les sept versions du site jetées en route y sont aussi.',
+        'Chez moi, le prix d’un site vitrine se donne à l’appel. Pour voir à quoi ressemble ce travail, l’étude de cas Clim69, un artisan climaticien de Villeurbanne, raconte le chantier en entier : le numéro et le devis à portée du pouce sur mobile, des pages locales écrites à la main sur au moins deux sources chacune, une feuille Google qui reçoit chaque demande et trie le spam, et aucun prix affiché, par choix du patron. Les sept versions du site jetées en route y sont aussi.',
     },
     // source : C:\projet site\ads-os\clients\123digital\00-brief\offering.md
     // source : C:\projet site\ads-os\clients\depann69\ETAT.md
@@ -170,7 +170,7 @@ export const page: PageProbleme = {
         {
           question: 'Combien coûte un site internet pour un artisan ?',
           reponse:
-            'Chez moi, un site vitrine commence à 1 500 €. Mon guide sur le prix d’un site détaille les postes.',
+            'Chez moi, le prix se donne à l’appel, avant tout engagement. Mon guide sur le prix d’un site détaille les postes.',
         },
         {
           question: 'Faut-il une page par ville pour un artisan ?',
@@ -208,7 +208,7 @@ export const page: PageProbleme = {
         'Numéro toujours visible, formulaire de trois lignes en deuxième position, zone et marques nommées, photos réelles.',
         'Une page par métier, et des pages ville seulement avec de la matière vérifiable.',
         'Ni banque d’images, ni promesse de délai non validée, ni étoiles affichées par le site.',
-        'Site vitrine à partir de 1 500 €, sur la base des pièces que vous seul pouvez fournir.',
+        'Un site vitrine se construit sur la base des pièces que vous seul pouvez fournir.',
       ],
     },
   ],

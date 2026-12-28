@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant digital à Lyon ?',
-    a: 'Les tarifs varient selon les missions. Un audit digital est gratuit chez 123 Digital. Les projets de création de site démarrent à partir de quelques milliers d\'euros. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
+    a: 'Cela varie selon la mission, et le prix se donne à l\'appel. Un audit digital est gratuit chez 123 Digital. Une création de site se chiffre au projet. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
   },
   {
     q: 'Intervenez-vous uniquement à Lyon ?',
@@ -157,7 +157,7 @@ export default function ConsultantDigitalLyonPage() {
               clients à Lyon, une fiche Google entretenue, des annonces Google Ads seulement quand elles rapportent plus
               qu&apos;elles ne coûtent, et un suivi des demandes pour savoir d&apos;où viennent vos clients.
               Pour Google seul, la page{' '}
-              <Link href="/lyon" className="underline">consultant SEO à Lyon</Link> donne la méthode et les prix. Pour être
+              <Link href="/lyon" className="underline">consultant SEO à Lyon</Link> donne la méthode et les formules. Pour être
               cité par ChatGPT et Gemini, voir le{' '}
               <Link href="/referencement-ia" className="underline">référencement IA</Link>.
             </p>

@@ -21,7 +21,7 @@ import { CTA } from '@/components/sections/CTA'
 //   Miribel est une commune de l'Ain voisine de l'agglomération lyonnaise
 // - Oyonnax et la plasturgie : déjà documenté dans data/villes.ts (villeInsights.oyonnax)
 // - Bellegarde-sur-Valserine fait partie de la commune nouvelle de Valserhône (créée le 1er janvier 2019)
-// - Délai « 3 à 6 mois selon la concurrence » et « à partir de 450 €/mois, engagement 3 mois » : /services/seo
+// - Délai « 3 à 6 mois selon la concurrence » et « engagement 3 mois » : /services/seo
 // - Fiche sans local ouvert au public (adresse masquée, zone de service) : consignes Google
 //   https://support.google.com/business/answer/3038177?hl=fr
 
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un accompagnement SEO dans l’Ain ?',
-    a: 'Le premier échange est un audit gratuit de 30 minutes. L’accompagnement mensuel démarre à partir de 450 € par mois, avec un engagement de 3 mois. Le détail des formules figure sur la page du service SEO.',
+    a: 'Le premier échange est un audit gratuit de 30 minutes. L’accompagnement mensuel court sur 3 mois au minimum ; son prix se donne à l’appel, avant tout engagement. Le détail des formules figure sur la page du service SEO.',
   },
   {
     q: 'Je me déplace chez mes clients et je n’ai pas de local ouvert au public : puis-je avoir une fiche Google ?',
@@ -191,7 +191,7 @@ export default function ConsultantSeoBourgEnBressePage() {
             </li>
           </ol>
           <p className={pClass} style={pStyle}>
-            Les premiers effets apparaissent en 3 à 6 mois selon la concurrence. Les formules et tarifs sont sur la
+            Les premiers effets apparaissent en 3 à 6 mois selon la concurrence. Les formules sont détaillées sur la
             page{' '}
             <Link href="/services/seo" className="underline">SEO et référencement</Link>.
           </p>

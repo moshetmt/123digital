@@ -200,12 +200,11 @@ function EtapeCarte({ etape, index, illustre }: { etape: Carte; index: number; i
 
 interface Tarif {
   label: string
-  price: string
   desc: string
   delay: string
 }
 
-/** Formules de prix en cartes : formule, prix en gros, texte, delai avec horloge. */
+/** Formules en cartes : nom, texte, delai avec horloge. Aucun montant (28/12/2026). */
 export function GrilleTarifs({ items, prefixeDelai = '' }: { items: Tarif[]; prefixeDelai?: string }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4">
@@ -217,11 +216,6 @@ export function GrilleTarifs({ items, prefixeDelai = '' }: { items: Tarif[]; pre
         >
           <div style={{ fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--brand-strong)', fontWeight: 800, marginBottom: '0.5rem' }}>
             {t.label}
-          </div>
-          <div
-            style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 'clamp(1.35rem, 5vw, 1.6rem)', lineHeight: 1.15, letterSpacing: '-0.02em', color: 'var(--ink)', marginBottom: '0.7rem' }}
-          >
-            {t.price}
           </div>
           <p style={{ fontSize: 'clamp(0.82rem, 2.8vw, 0.9rem)', color: 'var(--ink-2)', lineHeight: 1.5, flex: 1 }}>{t.desc}</p>
           <div

@@ -1,15 +1,13 @@
 /**
  * Les trois consultations à prix fixe de 123 Digital (décision du 01/12/2026).
- * Source unique : tout prix affiché sur le site (bloc, page /consultation,
- * schéma JSON-LD, llms.txt) vient d'ici. Prix nets, sans mention de TVA.
+ * Source unique du bloc, de la page /consultation, du JSON-LD et de llms.txt.
+ * Aucun montant sur le site : le prix se donne à l’appel (décision du 28/12/2026).
  * Fiche de référence : ads-os/clients/123digital/06-reports/2026-12-01-decision-offre-consultation.md
  */
 
 export interface Consultation {
   slug: 'heure-de-conseil' | 'audit-google-ads' | 'plan-90-jours'
   nom: string
-  /** Prix en euros, nombre entier. */
-  prix: number
   /** Une ligne, pour l'encart. */
   pourQuiCourt: string
   pourQui: string
@@ -26,7 +24,6 @@ export const consultations: Consultation[] = [
   {
     slug: 'heure-de-conseil',
     nom: 'L’heure de conseil',
-    prix: 150,
     pourQuiCourt: 'Vous hésitez : refaire le site, Google Ads ou SEO, téléphone qui ne sonne pas.',
     pourQui:
       'Un patron de PME ou un artisan qui hésite : refaire le site, choisir entre Google Ads et SEO, comprendre pourquoi le téléphone ne sonne pas.',
@@ -44,13 +41,12 @@ export const consultations: Consultation[] = [
       'Ce que vous pouvez faire seul, ce qui demande un professionnel',
     ],
     delai: 'Compte rendu sous 48 h après l’appel.',
-    condition: 'Les 150 € sont déduits si vous commandez une autre formule sous 30 jours.',
-    suite: 'L’audit Google Ads ou le plan digital 90 jours, avec les 150 € déduits.',
+    condition: 'L’heure de conseil est déduite si vous commandez une autre formule sous 30 jours.',
+    suite: 'L’audit Google Ads ou le plan digital 90 jours, heure de conseil déduite.',
   },
   {
     slug: 'audit-google-ads',
     nom: 'L’audit Google Ads',
-    prix: 450,
     pourQuiCourt: 'Votre compte dépense au moins 500 € par mois et vous doutez du résultat.',
     pourQui:
       'Une entreprise qui dépense déjà sur Google Ads et doute du résultat, ou qui veut savoir si son prestataire fait le travail. Le compte doit dépenser au moins 500 € par mois.',
@@ -69,14 +65,13 @@ export const consultations: Consultation[] = [
     ],
     delai: 'Livré sous 5 jours ouvrés.',
     condition:
-      'Pour un compte qui dépense au moins 500 € par mois. En dessous, l’heure de conseil suffit. Les 450 € sont déduits si vous me confiez la gestion sous 30 jours.',
+      'Pour un compte qui dépense au moins 500 € par mois. En dessous, l’heure de conseil suffit. L’audit est déduit si vous me confiez la gestion sous 30 jours.',
     suite:
-      'Vous appliquez les recommandations vous-même, avec votre prestataire, ou avec moi. Si vous me confiez la gestion, les 450 € sont déduits.',
+      'Vous appliquez les recommandations vous-même, avec votre prestataire, ou avec moi. Si vous me confiez la gestion, l’audit est déduit.',
   },
   {
     slug: 'plan-90-jours',
     nom: 'Le plan digital 90 jours',
-    prix: 790,
     pourQuiCourt: 'Vous voulez une feuille de route entière avant d’engager un budget.',
     pourQui:
       'Une PME qui veut une feuille de route complète avant d’engager un budget : site, fiche Google, SEO, publicité.',
@@ -94,15 +89,10 @@ export const consultations: Consultation[] = [
       'Restitution d’1 h en visio',
     ],
     delai: 'Livré sous 10 jours ouvrés.',
-    condition: 'Si vous avez pris l’heure de conseil dans les 30 jours, ses 150 € sont déduits.',
+    condition: 'Si vous avez pris l’heure de conseil dans les 30 jours, elle est déduite.',
     suite: 'Un accompagnement ou l’exécution du plan, chiffrés au cas par cas.',
   },
 ]
-
-/** « 150 € » avec espace insécable. */
-export function formatPrix(prix: number): string {
-  return `${prix} €`
-}
 
 export function consultationParSlug(slug: Consultation['slug']): Consultation {
   const c = consultations.find((x) => x.slug === slug)
@@ -113,7 +103,7 @@ export function consultationParSlug(slug: Consultation['slug']): Consultation {
 /** Règles communes aux trois formules. */
 export const reglesCommunes = [
   'Le paiement avant le rendez-vous réserve la date.',
-  'Les 150 € de l’heure de conseil sont déduits si vous commandez une autre formule sous 30 jours.',
+  'L’heure de conseil est déduite si vous commandez une autre formule sous 30 jours.',
   'Un appel de 15 min offert avant, pour choisir la bonne formule.',
 ]
 

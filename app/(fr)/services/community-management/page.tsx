@@ -52,19 +52,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Pack Essentiel',
-    price: 'À partir de 500 €/mois',
     desc: '2 réseaux sociaux, 12 publications par mois, création des visuels et textes, planning éditorial et rapport mensuel.',
     delay: 'Démarrage en 1 semaine',
   },
   {
     label: 'Pack Performance',
-    price: 'À partir de 850 €/mois',
     desc: '3 réseaux sociaux, 20 publications par mois, stories, engagement actif, coordination avec des campagnes Meta Ads. Pour construire une communauté qui génère des leads.',
     delay: 'Démarrage en 1 semaine',
   },
   {
     label: 'Pack Influence locale',
-    price: 'Sur devis',
     desc: 'Présence complète sur tous vos canaux, personal branding du dirigeant, production vidéo, partenariats avec influenceurs locaux et campagnes sponsorisées intégrées.',
     delay: 'Selon la stratégie',
   },
@@ -174,7 +171,8 @@ export default function CommunityManagementPage() {
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Un community management sérieux, c&apos;est une prestation mensuelle récurrente, pas un one-shot.
             La cohérence dans le temps est ce qui construit la notoriété locale. Les formules
-            ci-dessous incluent la stratégie, la création et la publication.
+            ci-dessous incluent la stratégie, la création et la publication. Leur montant vous est
+            indiqué au téléphone, avant de commencer.
           </p>
           <GrilleTarifs items={pricingTiers} />
         </div>

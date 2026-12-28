@@ -11,15 +11,16 @@ import { NoteGoogle } from '@/components/sections/NoteGoogle'
 import { ProchainCreneau } from '@/components/sections/ProchainCreneau'
 import { ReserverCreneau } from '@/components/sections/ReserverCreneau'
 import { BASE_URL, consultationSchema, faqPageSchema } from '@/lib/schema'
-import { consultations, formatPrix, reglesCommunes, APPEL_OFFERT } from '@/data/consultations'
+import { consultations, reglesCommunes, APPEL_OFFERT } from '@/data/consultations'
 
 // Page « Consultation » (décision du 01/12/2026) : trois formules à prix fixe, lues dans
 // data/consultations.ts. Aucun chiffre de résultat, aucun témoignage, aucune garantie.
 // Fil d'Ariane : le composant Breadcrumb émet déjà son BreadcrumbList, pas de doublon ici.
 
 const PATH = '/consultation'
-const TITLE = 'Consultation digitale à Lyon, prix fixe dès 150 € | 123 Digital'
-const DESCRIPTION = `Consultation digitale à Lyon avec Maurice Timsit : l’heure de conseil (${formatPrix(consultations[0].prix)}), l’audit Google Ads (${formatPrix(consultations[1].prix)}) ou le plan digital 90 jours (${formatPrix(consultations[2].prix)}). Prix fixe, livrable écrit.`
+const TITLE = 'Consultation digitale à Lyon : trois formules | 123 Digital'
+const DESCRIPTION =
+  'Consultation digitale à Lyon avec Maurice Timsit : heure de conseil, audit Google Ads ou plan digital 90 jours. Prix fixe donné à l’appel, livrable écrit.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 
 const etapes = [
   { num: '01', titre: 'Appel de 15 min offert', desc: 'On parle de votre situation. Je vous dis quelle formule convient, ou aucune. Je ne donne pas de conseil de fond pendant cet appel.' },
-  { num: '02', titre: 'Proposition écrite sous 24 h', desc: 'Vous recevez la formule, ce que vous recevez et le prix. Aucun prix négocié au téléphone.' },
+  { num: '02', titre: 'Proposition écrite sous 24 h', desc: 'Vous recevez la formule, ce que vous recevez et le prix, annoncé à l’appel.' },
   { num: '03', titre: 'Paiement qui réserve la date', desc: 'Le rendez-vous existe une fois le paiement fait. Je vous envoie ensuite 5 questions à remplir avant.' },
   { num: '04', titre: 'La consultation', desc: 'Visio ou téléphone, à la date réservée. Le document écrit de l’audit ou du plan est prêt avant la restitution.' },
   { num: '05', titre: 'Le compte rendu', desc: 'Pour l’heure de conseil, il arrive sous 48 h. L’audit et le plan arrivent dans le délai indiqué sur leur fiche.' },
@@ -47,7 +48,7 @@ const faqs = [
   },
   {
     q: 'Et si je veux ensuite vous confier la gestion de mon compte ?',
-    a: 'C’est possible. Les 450 € de l’audit Google Ads sont déduits si vous me confiez la gestion sous 30 jours. Le prix de la gestion se fixe à part, avant tout engagement, à partir de ce que l’audit a trouvé.',
+    a: 'C’est possible. L’audit Google Ads est déduit si vous me confiez la gestion sous 30 jours. Le prix de la gestion se fixe à part, avant tout engagement, à partir de ce que l’audit a trouvé.',
   },
   {
     q: 'Les consultations se font en visio ou sur place ?',
@@ -59,7 +60,7 @@ const faqs = [
   },
   {
     q: 'Comment choisir entre les trois formules ?',
-    a: 'Vous hésitez sur la marche à suivre : l’heure de conseil. Votre compte Google Ads dépense au moins 500 € par mois et vous doutez du résultat : l’audit. Vous voulez une feuille de route complète avant d’engager un budget : le plan 90 jours. Pas sûr : l’appel de 15 min offert sert à ça, et les 150 € de l’heure de conseil sont déduits d’une autre formule commandée sous 30 jours.',
+    a: 'Vous hésitez sur la marche à suivre : l’heure de conseil. Votre compte Google Ads dépense au moins 500 € par mois et vous doutez du résultat : l’audit. Vous voulez une feuille de route complète avant d’engager un budget : le plan 90 jours. Pas sûr : l’appel de 15 min offert sert à ça, et l’heure de conseil est déduite d’une autre formule commandée sous 30 jours.',
   },
 ]
 
@@ -70,7 +71,7 @@ const pStyle = { fontSize: '1rem', color: 'var(--ink-2)', lineHeight: 1.6 } as c
 export default function ConsultationPage() {
   const jsonLd = [
     consultationSchema(
-      consultations.map((c) => ({ slug: c.slug, nom: c.nom, description: c.pourQui, prix: c.prix })),
+      consultations.map((c) => ({ slug: c.slug, nom: c.nom, description: c.pourQui })),
     ),
     faqPageSchema(faqs.map(({ q, a }) => ({ question: q, answer: a }))),
   ]
@@ -92,7 +93,7 @@ export default function ConsultationPage() {
         }
         title="Consultation digitale à Lyon : un avis clair, un prix fixe"
         highlight="un prix fixe"
-        sub="Maurice Timsit, consultant digital indépendant. Trois formules, un prix net affiché, un livrable écrit. Vous parlez à la personne qui vous répond ensuite."
+        sub="Maurice Timsit, consultant digital indépendant. Trois formules, un livrable écrit à chaque fois. Le prix se donne à l’appel, avant tout engagement. Vous parlez à la personne qui vous répond ensuite."
         actions={
           <>
             <BannerCta href="/audit-gratuit">{APPEL_OFFERT}</BannerCta>
@@ -110,7 +111,7 @@ export default function ConsultationPage() {
         <div className="mx-auto max-w-3xl">
           <p style={{ ...pStyle, color: 'var(--ink)', fontWeight: 600 }}>
             Je suis Maurice Timsit, consultant digital à Lyon depuis 2017. Quand vous hésitez sur un site, sur Google
-            Ads ou sur le SEO, je vous donne un avis écrit, classé par ordre d’importance, au prix affiché ci-dessous.
+            Ads ou sur le SEO, je vous donne un avis écrit, classé par ordre d’importance, à un prix fixé avant de commencer.
             Vous décidez ensuite si vous appliquez seul, avec un autre prestataire ou avec moi.
           </p>
         </div>
@@ -139,12 +140,6 @@ export default function ConsultationPage() {
               <h2 id={`${c.slug}-titre`} className="font-display font-extrabold" style={{ ...h2Style, marginBottom: '0.25rem' }}>
                 {c.nom}
               </h2>
-              <p
-                style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 'clamp(2.2rem, 8vw, 3rem)', lineHeight: 1.05, color: 'var(--brand-strong)', margin: '0.25rem 0 0.25rem' }}
-              >
-                <span className="sr-only">Prix : </span>
-                {formatPrix(c.prix)}
-              </p>
               <p style={{ ...pStyle, fontSize: '0.9rem', marginBottom: '1.25rem' }}>{c.duree}</p>
 
               <h3 style={h3Style}>Pour qui</h3>

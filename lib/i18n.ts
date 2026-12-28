@@ -33,7 +33,7 @@ export const dict = {
       // Libelles courts : sur telephone, les deux boutons ne tiennent cote a
       // cote qu a cette longueur. Au-dela de 640 px on revient aux longs.
       ctaCallShort:    'Appeler',
-      ctaQuote:        'Voir les consultations à prix fixe',
+      ctaQuote:        'Voir les consultations',
       ctaQuoteShort:   'Consultations',
       check1:          'Un seul interlocuteur, zéro sous-traitance',
       check2:          'Devis clair avant tout engagement',

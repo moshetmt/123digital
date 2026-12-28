@@ -45,19 +45,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Audit SEO',
-    price: 'À partir de 500 €',
     desc: 'Audit technique complet, rapport de mots-clés prioritaires et plan d\'action détaillé. Idéal avant de lancer un chantier SEO ou une refonte de site.',
     delay: 'Livré en 7 à 10 jours',
   },
   {
     label: 'Accompagnement SEO mensuel',
-    price: 'À partir de 450 €/mois',
     desc: 'Suivi mensuel : optimisations, création de contenu ciblé, netlinking et rapport de performance. Résultats visibles en 3 à 6 mois selon la concurrence.',
     delay: 'Engagement 3 mois minimum',
   },
   {
     label: 'SEO + Création de contenu',
-    price: 'À partir de 700 €/mois',
     desc: 'Tout l\'accompagnement mensuel plus la rédaction de 2 à 4 articles ou pages optimisées par mois. Pour accélérer l\'autorité thématique et le trafic organique.',
     delay: 'Engagement 3 mois minimum',
   },
@@ -177,7 +174,7 @@ export default function SeoPage() {
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Un SEO sérieux ne s&apos;improvise pas en un mois. Les formules ci-dessous reflètent un
             investissement réaliste pour des résultats durables, pas du SEO au rabais qui disparaît
-            à la prochaine mise à jour de Google.
+            à la prochaine mise à jour de Google. Leur prix se donne à l’appel.
           </p>
           <GrilleTarifs items={pricingTiers} />
         </div>

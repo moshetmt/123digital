@@ -45,7 +45,7 @@ export const secteurs: SecteurData[] = [
     faqs: [
       {
         question: 'Combien coûte un site web pour un restaurant ?',
-        reponse: 'Un site vitrine restaurant avec menu en ligne et système de réservation est proposé à partir de 1 500 €. Ce tarif inclut le design, le développement, l\'optimisation SEO et la formation à la mise à jour du menu.',
+        reponse: 'Un site vitrine restaurant avec menu en ligne et système de réservation comprend le design, le développement, l\'optimisation SEO et la formation à la mise à jour du menu. Son prix se donne à l\'appel.',
       },
       {
         question: 'Comment attirer plus de clients dans mon restaurant grâce au digital ?',
@@ -149,7 +149,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien coûte un site web pour un artisan du BTP ?',
-        reponse: 'Un site web artisan avec galerie de réalisations, formulaire de devis et optimisation SEO locale est proposé à partir de 1 200 €. C\'est un investissement rentabilisé dès les 2 premiers chantiers supplémentaires générés.',
+        reponse: 'Un site web artisan avec galerie de réalisations, formulaire de devis et optimisation SEO locale se chiffre selon le nombre de pages et de réalisations à montrer ; je vous donne le prix à l\'appel, avant tout engagement.',
       },
       {
         question: 'Comment obtenir plus d\'avis Google pour mon activité d\'artisan ?',
@@ -191,7 +191,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien coûte une boutique en ligne pour un petit commerce ?',
-        reponse: 'Un site e-commerce simple avec jusqu\'à 100 produits, paiement en ligne et gestion des stocks est proposé à partir de 2 500 €. Pour un site vitrine avec click & collect uniquement, compter à partir de 1 500 €. Ces investissements se rentabilisent généralement en 6 à 12 mois.',
+        reponse: 'Un site e-commerce simple avec jusqu\'à 100 produits, paiement en ligne et gestion des stocks demande plus de travail qu\'un site vitrine avec click & collect. Le prix dépend du catalogue et du mode de vente : il se donne à l\'appel.',
       },
       {
         question: 'Est-ce que les réseaux sociaux sont importants pour un commerce de proximité ?',
@@ -291,7 +291,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien coûte un site web pour une agence immobilière ?',
-        reponse: 'Un site immobilier avec moteur de recherche de biens, connexion aux portails, outil d\'estimation et pages SEO locales est proposé à partir de 3 500 €. C\'est plus complexe qu\'un site vitrine classique, mais le ROI est très rapide dans l\'immobilier.',
+        reponse: 'Un site immobilier avec moteur de recherche de biens, connexion aux portails, outil d\'estimation et pages SEO locales demande plus de travail qu\'un site vitrine classique, mais le ROI est très rapide dans l\'immobilier. Le prix se donne à l\'appel.',
       },
     ],
   },
@@ -337,7 +337,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Quel budget faut-il prévoir pour le marketing d\'un garage automobile ?',
-        reponse: 'Pour un garage qui veut être visible localement : site web (1 200 à 2 000 €) + Google Business Profile optimisé (inclus) + Google Ads (300 à 500 €/mois selon la ville) + rappels automatiques (100 à 200 €/mois). L\'ensemble génère en général 20 à 40 nouveaux clients/mois selon la zone.',
+        reponse: 'Pour un garage qui veut être visible localement : un site web + Google Business Profile optimisé (inclus) + Google Ads (300 à 500 €/mois de budget selon la ville) + rappels automatiques. Le prix du site et des rappels se donne à l\'appel. L\'ensemble génère en général 20 à 40 nouveaux clients/mois selon la zone.',
       },
     ],
   },
@@ -475,7 +475,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien coûte un site web pour une entreprise de transport ?',
-        reponse: 'Un site web transport avec formulaire de devis, présentation des services et zones d\'intervention, et optimisation SEO locale est proposé à partir de 1 800 €. Pour une entreprise avec plusieurs services (messagerie, affrètement, déménagement), compter 2 500 à 4 000 €.',
+        reponse: 'Un site web transport avec formulaire de devis, présentation des services et zones d\'intervention, et optimisation SEO locale se chiffre selon le nombre de services et de zones à présenter (messagerie, affrètement, déménagement). Je vous donne le prix à l\'appel, avant de commencer.',
       },
     ],
   },

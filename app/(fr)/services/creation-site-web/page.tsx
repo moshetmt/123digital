@@ -54,19 +54,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Site vitrine',
-    price: 'À partir de 1 500 €',
     desc: '5 à 8 pages, formulaire de contact, SEO on-page, responsive. Pour les PME qui veulent une présence professionnelle et être trouvées sur Google.',
     delay: '3 à 4 semaines',
   },
   {
     label: 'Site avec fonctionnalités',
-    price: 'À partir de 2 500 €',
     desc: 'Blog, portfolio, espace client, réservation en ligne ou catalogue produits. Pour les entreprises qui ont besoin de plus qu\'un site vitrine.',
     delay: '4 à 6 semaines',
   },
   {
     label: 'E-commerce',
-    price: 'À partir de 3 500 €',
     desc: 'Boutique en ligne complète, gestion des stocks, paiement sécurisé, fiche produit optimisée SEO. Pour vendre directement depuis votre site.',
     delay: '6 à 8 semaines',
   },
@@ -174,9 +171,8 @@ export default function CreationSiteWebPage() {
             Combien coûte la création d&apos;un site web PME ?
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-            Un site web sérieux pour une PME coûte entre 1 500 et 5 000 €. En dessous, vous obtenez
-            un template, pas un outil commercial. Au-dessus de 8 000 €, vous payez des frais de
-            structure d&apos;une grande agence.{' '}
+            Le prix dépend du nombre de pages et des fonctions dont vous avez besoin. Vous le
+            connaissez après l’appel de 15 minutes offert, avant de vous engager.{' '}
             <Link href="/blog/site-web-pme-prix-guide" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>
               Guide complet des prix →
             </Link>

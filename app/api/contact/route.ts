@@ -275,7 +275,7 @@ async function sendEmail(lead: Lead): Promise<boolean> {
 async function sendAccuse(lead: Lead): Promise<boolean | null> {
   const accuse = construireAccuse(
     { prenom: lead.prenom, email: lead.email },
-    consultations.map((c) => ({ nom: c.nom, prix: c.prix })),
+    consultations.map((c) => ({ nom: c.nom })),
   )
   if (!accuse) return null
 

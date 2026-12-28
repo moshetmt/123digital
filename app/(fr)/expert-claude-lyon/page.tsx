@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ChevronDown, Mic, Star } from 'lucide-react'
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
   description:
     'Maurice Timsit installe Claude dans votre entreprise à Lyon : réglage sur vos dossiers, tâches automatisées, prise en main de l’équipe. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/expert-claude-lyon` },
-  openGraph: {
+  ...partage({
     title: 'Expert Claude à Lyon · 123 Digital',
     description: 'Installer Claude, automatiser vos tâches et former votre équipe sur vos vrais dossiers.',
-    url: `${BASE_URL}/expert-claude-lyon`,
-  },
+    path: '/expert-claude-lyon',
+  }),
 }
 
 const gains = [

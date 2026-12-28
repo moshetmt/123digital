@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { Check, ChevronDown, Mic, Star } from 'lucide-react'
@@ -18,11 +19,11 @@ export const metadata: Metadata = {
   description:
     'Un assistant IA répond à vos clients sur WhatsApp, prend leur demande et vous prévient. Installé à Lyon par Maurice Timsit. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/assistant-whatsapp-lyon` },
-  openGraph: {
+  ...partage({
     title: 'Assistant IA WhatsApp pour artisans et PME à Lyon · 123 Digital',
     description: 'Il répond à vos clients pendant que vous travaillez, et vous prévient quand c’est à vous de décider.',
-    url: `${BASE_URL}/assistant-whatsapp-lyon`,
-  },
+    path: '/assistant-whatsapp-lyon',
+  }),
 }
 
 // Conversation inventée, annoncée comme telle sous l'image. Jamais de vrai message de client ici.

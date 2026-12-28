@@ -4,7 +4,7 @@ export const homeFaqsFR: FAQ[] = [
   {
     question: 'Combien coûte un accompagnement digital avec 123 Digital ?',
     answer:
-      "Trois consultations à prix fixe : l'heure de conseil à 150 €, l'audit Google Ads à 450 €, le plan digital 90 jours à 790 €. Un accompagnement mensuel se chiffre ensuite au cas par cas. Le premier appel de 15 minutes est offert et sans engagement.",
+      "Trois consultations à prix fixe : l'heure de conseil, l'audit Google Ads, le plan digital 90 jours. Leur prix se donne à l'appel. Un accompagnement mensuel se chiffre ensuite au cas par cas. Le premier appel de 15 minutes est offert et sans engagement.",
   },
   {
     question: 'En combien de temps voit-on des résultats en SEO ?',
@@ -32,7 +32,7 @@ export const homeFaqsEN: FAQ[] = [
   {
     question: 'How much does working with 123 Digital cost?',
     answer:
-      'Every project is unique and pricing is set during the free audit. Engagements typically start from €500/month for one-off work, up to monthly retainers for ongoing support. The 30-minute audit is completely free with no commitment.',
+      'Every project is unique, so the price is set during the free audit, before any commitment. Work ranges from one-off projects to monthly retainers for ongoing support. The 30-minute audit is completely free with no commitment.',
   },
   {
     question: 'How long before I see SEO results?',

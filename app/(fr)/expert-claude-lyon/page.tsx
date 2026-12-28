@@ -84,7 +84,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un expert Claude à Lyon ?',
-    a: 'Le premier appel de 15 minutes est offert. L’heure de conseil coûte 150 €, déduits si vous commandez une autre formule sous 30 jours. Une installation ou une automatisation est chiffrée par écrit avant de commencer. L’abonnement à Claude se paie à part, directement à Anthropic.',
+    a: 'Le premier appel de 15 minutes est offert. L’heure de conseil est à prix fixe, annoncé pendant cet appel, et déduite si vous commandez une autre formule sous 30 jours. Une installation ou une automatisation est chiffrée par écrit avant de commencer. L’abonnement à Claude se paie à part, directement à Anthropic.',
   },
   {
     q: 'Claude ou ChatGPT pour mon entreprise ?',

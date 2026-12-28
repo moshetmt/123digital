@@ -1,11 +1,10 @@
 import Link from 'next/link'
 import { Check } from 'lucide-react'
-import { consultations, formatPrix, APPEL_OFFERT_PHRASE } from '@/data/consultations'
+import { consultations, APPEL_OFFERT_PHRASE } from '@/data/consultations'
 
 // Bloc « Trois consultations à prix fixe » (décision du 01/12/2026). Mêmes encarts que Services.tsx
-// (blanc ombré, coins --radius sur fond --surface-3), mêmes boutons (.btn-plein). Prix directement
-// sous le nom : visible sans défiler dans l'encart sur téléphone. Les textes viennent de
-// data/consultations.ts, jamais écrits ici.
+// (blanc ombré, coins --radius sur fond --surface-3), mêmes boutons (.btn-plein). Aucun montant :
+// le prix se donne à l'appel (28/12/2026). Les textes viennent de data/consultations.ts.
 
 interface Props {
   titre?: string
@@ -20,7 +19,7 @@ export function Consultations({
   titre = 'Trois consultations à prix fixe',
   niveau = 'h2',
   id = 'consultations',
-  intro = 'Vous savez ce que vous payez avant de réserver : un prix net, un livrable écrit, un rendez-vous daté.',
+  intro = 'Vous savez ce que vous payez avant de réserver : un prix fixe donné à l’appel, un livrable écrit, un rendez-vous daté.',
 }: Props) {
   const Titre = niveau
   const TitreCarte = niveau === 'h2' ? 'h3' : 'h4'
@@ -67,13 +66,7 @@ export function Consultations({
               >
                 {c.nom}
               </TitreCarte>
-              <p
-                style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: 'clamp(2rem, 7vw, 2.6rem)', lineHeight: 1.05, color: 'var(--brand-strong)', margin: '0.5rem 0 0.75rem' }}
-              >
-                <span className="sr-only">Prix : </span>
-                {formatPrix(c.prix)}
-              </p>
-              <p style={{ fontSize: '0.95rem', fontWeight: 500, color: 'var(--ink-2)', lineHeight: 1.4, marginBottom: '0.9rem' }}>
+              <p style={{ fontSize: '0.95rem', fontWeight: 500, color: 'var(--ink-2)', lineHeight: 1.4, margin: '0.6rem 0 0.9rem' }}>
                 {c.pourQuiCourt}
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, flex: 1, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
@@ -86,7 +79,7 @@ export function Consultations({
               </ul>
               <Link
                 href={`/consultation#${c.slug}`}
-                aria-label={`Voir ${c.nom.toLowerCase()}, ${formatPrix(c.prix)}`}
+                aria-label={`Voir le détail : ${c.nom}`}
                 className="btn-plein"
                 style={{ marginTop: '1.1rem' }}
               >

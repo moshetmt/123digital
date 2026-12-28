@@ -167,12 +167,12 @@ export const page: PageProbleme = {
       texte:
         'Mon audit gratuit dure 30 minutes, en appel vidéo, sans engagement. J’analyse votre site, votre secteur et vos campagnes existantes avant l’appel, et vous n’avez rien à préparer : l’accès à vos comptes publicitaires aide sans être obligatoire. Vous repartez avec la cause principale de ce qui ne rapporte pas, l’ordre des corrections, et les trois actions prioritaires à mener. Le livrable tient en un plan court, sans jargon, que vous pouvez appliquer vous-même.',
     },
-    // source : app/(fr)/services/publicite-en-ligne/page.tsx (honoraires de gestion à partir de 350 €/mois pour 1 à 2 campagnes Google Ads, budget médias recommandé de 500 à 1 000 €/mois en sus)
+    // source : app/(fr)/services/publicite-en-ligne/page.tsx (honoraires de gestion annoncés à l’appel, budget médias recommandé de 500 à 1 000 €/mois en sus)
     {
       type: 'h2',
       titre: 'Ce qu’on décide après l’audit',
       texte:
-        'Trois suites sont possibles. Vous appliquez le plan vous-même, avec les rapports décrits plus haut. Vous me confiez la gestion du compte : mes honoraires démarrent à 350 € par mois pour une à deux campagnes Google Ads, et le budget médias, que vous payez à Google, s’ajoute (je recommande 500 à 1 000 € par mois). Ou vous arrêtez les annonces, si l’audit montre que la publicité payante ne se justifie pas dans votre cas. Dans les trois cas, la décision vous revient, et elle se prend sur des chiffres lus dans votre compte.',
+        'Trois suites sont possibles. Vous appliquez le plan vous-même, avec les rapports décrits plus haut. Vous me confiez la gestion du compte : mes honoraires de gestion vous sont annoncés à l’appel, et le budget médias, que vous payez à Google, s’ajoute (je recommande 500 à 1 000 € par mois). Ou vous arrêtez les annonces, si l’audit montre que la publicité payante ne se justifie pas dans votre cas. Dans les trois cas, la décision vous revient, et elle se prend sur des chiffres lus dans votre compte.',
     },
     {
       type: 'h2',
@@ -195,7 +195,7 @@ export const page: PageProbleme = {
         {
           question: 'Combien coûte un audit Google Ads, et combien de temps dure-t-il ?',
           reponse:
-            'Mon audit est gratuit, sans engagement, et tient en un appel vidéo de 30 minutes, après une analyse préalable de votre site, de votre secteur et de vos campagnes. La gestion du compte, si vous me la confiez ensuite, démarre à 350 € par mois d’honoraires pour une à deux campagnes, hors budget médias.',
+            'Mon audit est gratuit, sans engagement, et tient en un appel vidéo de 30 minutes, après une analyse préalable de votre site, de votre secteur et de vos campagnes. La gestion du compte, si vous me la confiez ensuite, se paie en honoraires mensuels, hors budget médias ; je vous en donne le montant avant tout engagement.',
         },
         {
           question: 'Pourquoi Google Ads affiche 0 conversion alors que j’ai reçu des appels ?',

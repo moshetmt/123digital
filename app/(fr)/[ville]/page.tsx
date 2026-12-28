@@ -63,7 +63,7 @@ export default async function VillePage({ params }: PageProps) {
     },
     {
       question: `Combien coûte un consultant digital à ${ville.nom} ?`,
-      answer: `Les tarifs dépendent des missions. Un audit digital est gratuit chez 123 Digital. Les projets de création de site démarrent à partir de quelques milliers d'euros. SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
+      answer: `Les tarifs dépendent des missions et se donnent à l'appel, avant tout engagement. Un audit digital est gratuit chez 123 Digital. La création de site se chiffre au projet ; SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
     },
     {
       question: `Quel est le délai pour voir des résultats en SEO à ${ville.nom} ?`,

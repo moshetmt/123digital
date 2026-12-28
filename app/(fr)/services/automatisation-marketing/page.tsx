@@ -54,19 +54,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Pack Démarrage',
-    price: 'À partir de 600 €',
     desc: 'Mise en place d\'un système d\'automatisation de base : email de bienvenue, relance devis, rappel de rendez-vous. Outils inclus : Brevo ou HubSpot Free.',
     delay: 'Opérationnel en 1 à 2 semaines',
   },
   {
     label: 'Pack Croissance',
-    price: 'À partir de 1 200 €',
     desc: 'Système complet : nurturing multi-étapes, CRM configuré, intégrations entre vos outils, funnels de conversion et tableau de bord GA4. ROI généralement visible en moins de 3 mois.',
     delay: 'Opérationnel en 3 à 4 semaines',
   },
   {
     label: 'Maintenance mensuelle',
-    price: 'À partir de 150 €/mois',
     desc: 'Suivi, optimisation et ajustements de vos automations existantes. Ajout de nouvelles séquences, mise à jour des intégrations et rapport de performance mensuel.',
     delay: 'Continu',
   },
@@ -175,7 +172,8 @@ export default function AutomatisationMarketingPage() {
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Un système d&apos;automatisation de base est généralement rentabilisé en 2 à 3 mois : entre
-            le temps récupéré et les leads supplémentaires générés.{' '}
+            le temps récupéré et les leads supplémentaires générés. Le prix dépend des séquences et des
+            outils à relier ; je vous l’annonce pendant l’appel.{' '}
             <Link href="/blog/automatisation-marketing-pme-debutant" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>
               Guide complet pour démarrer →
             </Link>

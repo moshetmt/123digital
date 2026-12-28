@@ -53,19 +53,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Google Ads local',
-    price: 'Honoraires à partir de 350 €/mois',
     desc: 'Gestion de 1 à 2 campagnes Google Ads pour cibler votre zone géographique. Budget médias recommandé : 500 à 1 000 €/mois en sus des honoraires.',
     delay: 'Premiers leads en moins de 2 semaines',
   },
   {
     label: 'Google Ads + Meta Ads',
-    price: 'Honoraires à partir de 550 €/mois',
     desc: 'Gestion multi-canal : Google pour capter la demande existante, Meta pour créer de la demande. Budget médias recommandé : 800 à 1 500 €/mois.',
     delay: 'Premiers résultats en 1 semaine',
   },
   {
     label: 'Performance max & Shopping',
-    price: 'Sur devis',
     desc: 'Pour les e-commerces et les campagnes à fort volume. Campagnes Performance Max, Google Shopping, remarketing dynamique et optimisation du feed produit.',
     delay: 'Selon la complexité du projet',
   },
@@ -175,8 +172,8 @@ export default function PubliciteEnLignePage() {
             Combien coûte la gestion de publicité en ligne pour une PME ?
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-            Les tarifs ci-dessous correspondent aux honoraires de gestion. Le budget médias (ce que
-            vous payez à Google ou Meta) est en sus et reste entièrement sous votre contrôle.{' '}
+            Les honoraires de gestion dépendent du nombre de campagnes et de canaux ; le prix se donne
+            à l’appel. Le budget médias (ce que vous payez à Google ou Meta) est en sus et reste entièrement sous votre contrôle.{' '}
             <Link href="/blog/google-ads-pme-debuter" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>
               Guide Google Ads pour débutants →
             </Link>

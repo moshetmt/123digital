@@ -39,9 +39,9 @@ const ceQueJanalysee = [
   {
     titre: 'La bonne formule',
     points: [
-      'L’heure de conseil, 150 €',
-      'L’audit Google Ads, 450 €',
-      'Le plan digital 90 jours, 790 €',
+      'L’heure de conseil',
+      'L’audit Google Ads',
+      'Le plan digital 90 jours',
     ],
   },
   {
@@ -100,7 +100,7 @@ const faqs = [
   },
   {
     q: 'Que se passe-t-il après l’appel ?',
-    a: 'Je vous envoie sous 24 h une proposition écrite avec la formule et son prix. Le paiement réserve la date de la consultation. Les 150 € de l’heure de conseil sont déduits si vous commandez une autre formule sous 30 jours.',
+    a: 'Je vous envoie sous 24 h une proposition écrite avec la formule et son prix. Le paiement réserve la date de la consultation. L’heure de conseil est déduite si vous commandez une autre formule sous 30 jours.',
   },
 ]
 
@@ -140,7 +140,7 @@ export default function AuditGratuitPage() {
         title="Un appel de 15 min offert."
         highlight="offert."
         sub="Un appel pour comprendre votre besoin et vous dire quelle consultation convient : heure de conseil, audit Google Ads ou plan 90 jours."
-        actions={<BannerCtaLine href="/consultation">Voir les trois consultations à prix fixe</BannerCtaLine>}
+        actions={<BannerCtaLine href="/consultation">Voir les trois consultations</BannerCtaLine>}
       />
 
       {/* Formulaire d'audit — P0-2 de l'audit UX : la page vers laquelle tous

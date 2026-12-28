@@ -150,7 +150,6 @@ export function localBusinessSchema(): JsonLdObject {
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Automatisation marketing' } },
       ],
     },
-    priceRange: '€€',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'customer service',
@@ -205,13 +204,12 @@ export function serviceSchema({ name, description, path }: ServiceSchemaParams):
 }
 
 // ─── Consultations à prix fixe (page /consultation) ───────────────────────────
-// Un Service, trois Offer. Prix nets en euros, lus dans data/consultations.ts.
+// Un Service, trois Offer sans montant : le prix se donne à l’appel.
 
 export interface OffreConsultation {
   slug: string
   nom: string
   description: string
-  prix: number
 }
 
 export function consultationSchema(offres: OffreConsultation[]): JsonLdObject {
@@ -236,8 +234,6 @@ export function consultationSchema(offres: OffreConsultation[]): JsonLdObject {
       name: o.nom,
       description: o.description,
       url: `${url}#${o.slug}`,
-      price: String(o.prix),
-      priceCurrency: 'EUR',
       availability: 'https://schema.org/InStock',
       seller: { '@id': `${BASE_URL}/#business` },
     })),

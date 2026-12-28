@@ -52,19 +52,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Logo professionnel',
-    price: 'À partir de 800 €',
     desc: 'Logo sur mesure avec 2 directions créatives initiales, 2 rounds de retouches inclus. Livraison dans tous les formats. Vous êtes propriétaire des fichiers sources.',
     delay: '10 à 14 jours',
   },
   {
     label: 'Identité visuelle complète',
-    price: 'À partir de 2 000 €',
     desc: 'Logo + charte graphique complète (couleurs, typos, règles) + brand book + positionnement de marque. La fondation pour une présence cohérente sur tous les canaux.',
     delay: '3 semaines',
   },
   {
     label: 'Identité + supports',
-    price: 'À partir de 2 800 €',
     desc: 'Tout le pack identité complète + application sur les premiers supports : site web, templates réseaux sociaux, carte de visite, signature email.',
     delay: '4 à 5 semaines',
   },
@@ -172,9 +169,8 @@ export default function BrandingPage() {
             Combien coûte un branding professionnel pour une PME ?
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-            Un logo sérieux commence à 800 €. En dessous, vous obtenez un résultat générique issu
-            d&apos;un outil IA ou d&apos;un freelance junior. Ce n&apos;est pas un jugement. C&apos;est
-            ce que vous verrez en comparant les résultats sur le long terme.
+            Le prix dépend du périmètre : un logo seul, une identité complète ou ses supports. Il se
+            donne à l’appel, avant tout engagement.
           </p>
           <GrilleTarifs items={pricingTiers} prefixeDelai={'Délai : '} />
         </div>

@@ -335,12 +335,12 @@ export default async function VilleServicePage({ params }: PageProps) {
         {/* Angle local et promesse : ce sont eux qui distinguent cette page
             des 143 autres croisements ville x service aux yeux de Google. */}
         {insight && (
-          <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', color: 'var(--ink-2)' }}>
+          <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', color: 'oklch(0.985 0.003 150 / 86%)' }}>
             {insight.angle}
           </p>
         )}
         {/* Chiffres sans source retirés le 07/12 (oui de Moshé, charte : chiffre sourcé ou pas de chiffre). */}
-        <p style={{ marginTop: '1.1rem', fontSize: '0.85rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+        <p style={{ marginTop: '1.1rem', fontSize: '0.85rem', fontWeight: 700, color: 'oklch(0.985 0.003 150 / 86%)' }}>
           {content.promise}
         </p>
       </PageBanner>

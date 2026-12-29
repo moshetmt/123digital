@@ -31,7 +31,7 @@ export const projects: PortfolioProject[] = [
     tags: ['Création web', 'SEO', 'Logo', 'Lyon'],
     featured: true,
     url: 'https://mishpachatours.com',
-    screenshot: '/images/realisations/mishpacha-tours-maquette.webp',
+    screenshot: '/images/realisations/mishpacha-tours-2026-12-maquette.webp',
   },
   {
     id: 'clim69',
@@ -48,7 +48,7 @@ export const projects: PortfolioProject[] = [
     tags: ['Google Ads', 'Refonte web', 'SEO local', 'Villeurbanne'],
     featured: true,
     url: 'https://clim69.fr',
-    screenshot: '/images/realisations/clim69-maquette.webp',
+    screenshot: '/images/realisations/clim69-2026-12-maquette.webp',
   },
   // Rhône Déconstruction retiré le 06/10 (décision opérateur) : le site du client
   // est en erreur 500 chez son hébergeur. Entrée et étude de cas dans l'historique git.

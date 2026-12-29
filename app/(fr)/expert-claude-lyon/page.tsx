@@ -50,7 +50,7 @@ const chantiers = [
   {
     nom: 'Clim69, climatisation',
     href: '/realisations/clim69',
-    image: '/images/realisations/clim69-maquette.webp',
+    image: '/images/realisations/clim69-2026-12-maquette.webp',
     alt: 'Site Clim69 sur ordinateur et téléphone',
     texte: 'Chaque demande de devis arrive dans une feuille que le gérant lit sur son téléphone.',
   },

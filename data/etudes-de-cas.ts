@@ -210,7 +210,7 @@ export const etudesDeCas: EtudeDeCas[] = [
     choix: [],
     resultat: [],
     faq: [],
-    maquette: '/images/realisations/mishpacha-tours-maquette.webp',
+    maquette: '/images/realisations/mishpacha-tours-2026-12-maquette.webp',
     court: {
       journal: [
         {
@@ -451,7 +451,7 @@ export const etudesDeCas: EtudeDeCas[] = [
           'Parce que juger un site sur une capture d’écran ne dit rien de l’usage sur téléphone. Chez Clim69, chaque version a été regardée sur un vrai téléphone, puis commentée par le client.',
       },
     ],
-    maquette: '/images/realisations/clim69-maquette.webp',
+    maquette: '/images/realisations/clim69-2026-12-maquette.webp',
     court: {
       journal: [
         {
@@ -483,7 +483,7 @@ export const etudesDeCas: EtudeDeCas[] = [
           repere: 'Mois 2, un vendredi',
           texte:
             'Je code un outil de diagnostic : le visiteur décrit sa panne, reçoit un verdict, laisse son numéro. Ça marche. Je le jette quand même, parce que la variante « estimation en soixante secondes » affiche des prix et que le patron n’en veut aucun. Tout se réorganise autour de l’appel.',
-          image: { src: '/images/realisations/clim69-maquette.webp', alt: 'Clim69 : la maquette du site de dépannage et d’installation de climatisation à Villeurbanne' },
+          image: { src: '/images/realisations/clim69-2026-12-maquette.webp', alt: 'Clim69 : la maquette du site de dépannage et d’installation de climatisation à Villeurbanne' },
         },
         {
           repere: 'Mois 2, fin',
@@ -524,7 +524,7 @@ export const etudesDeCas: EtudeDeCas[] = [
           repere: 'Aujourd’hui',
           texte:
             'Quatre mois après l’ouverture du compte, les demandes arrivent chaque semaine par le téléphone et le formulaire. Le patron sait d’où vient chacune, et il suit tout depuis son téléphone.',
-          image: { src: '/images/realisations/clim69.webp', alt: 'Clim69 : le site en ligne, avec le numéro et le devis à portée du pouce' },
+          image: { src: '/images/realisations/clim69-2026-12.webp', alt: 'Clim69 : le site en ligne, avec le numéro et le devis à portée du pouce' },
         },
       ],
     },

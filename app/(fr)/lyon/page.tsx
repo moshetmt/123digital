@@ -21,13 +21,16 @@ import { secteurs } from '@/data/secteurs'
 // « Consultant SEO à Lyon ». Elle reprend le portrait, le créneau, la note Google et la FAQ de
 // l'ancienne page SEO (301 vers ici) et garde ses liens vers services, secteurs et villes.
 // Route statique : elle prend le pas sur app/(fr)/[ville]/page.tsx, qui sert les autres villes.
+// Mot « agence » repris le 29/12/2026 (réponse de Moshé du 28/12) : retiré du titre le 07/12, la page a perdu
+// les recherches « agence … lyon » (rapport ads-os 06-reports/2026-12-26-baisse-affichages-google.md).
+// Toujours dire que l'agence tient en une personne.
 // Aucun montant (28/12/2026) : le prix se donne à l’appel. Aucun chiffre client, « depuis 2017 » parle de la personne.
 // Le localBusiness est déjà posé par le layout racine : pas de doublon ici.
 
 const PATH = '/lyon'
-const TITLE = 'Consultant SEO à Lyon : référencement, Google Ads | 123 Digital'
+const TITLE = 'Consultant SEO et agence digitale à Lyon | 123 Digital'
 const DESCRIPTION =
-  'Maurice Timsit, consultant SEO indépendant à Lyon : vous parlez à la personne qui fait le travail. Fiche Google, pages, suivi Search Console. Appel de 15 min offert.'
+  '123 Digital, agence digitale d’une seule personne à Lyon : SEO, site web, Google Ads. Vous parlez à Maurice Timsit, qui fait le travail. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -110,7 +113,7 @@ export default function LyonPage() {
 
       <PageBanner
         icone="search"
-        title="Consultant SEO à Lyon"
+        title="Consultant SEO et agence digitale à Lyon"
         highlight="à Lyon"
         // Visage, note Google et créneau daté au premier écran (étude concurrents du 25/10,
         // validée par l'opérateur). Photo entière en vignette 4:5, jamais recadrée.
@@ -155,6 +158,20 @@ export default function LyonPage() {
           <p className={pClass} style={pStyle}>
             Cette page parle du référencement. Pour une stratégie plus large, un site neuf ou de la publicité, voir ma page{' '}
             <Link href="/consultant-digital-lyon" className="underline">consultant marketing digital à Lyon</Link>.
+          </p>
+
+          <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>
+            Une agence digitale à Lyon, en une personne
+          </h2>
+          <p className={pClass} style={pStyle}>
+            Vous cherchez une agence SEO, une agence web ou une agence de marketing digital à Lyon ? 123 Digital
+            couvre ces trois besoins : référencement, création de site et publicité Google. Je suis seul à y
+            travailler, sans chef de projet ni commercial entre nous.
+          </p>
+          <p className={pClass} style={pStyle}>
+            Pour un gros site marchand ou plusieurs marques à gérer en même temps, prenez une agence avec une
+            équipe. Le comparatif complet est dans l’article{' '}
+            <Link href="/blog/consultant-digital-ou-agence-lyon" className="underline">consultant digital ou agence à Lyon</Link>.
           </p>
 
           <h2 className="font-display font-extrabold mt-10 mb-5" style={h2Style}>

@@ -118,7 +118,8 @@ export default function FormationClaudeLyonPage() {
         <p className="mt-8" style={pStyle}>
           Vous préférez que je construise l’outil à votre place ? Voyez{' '}
           <Link href="/expert-claude-lyon" className="underline font-bold">expert Claude à Lyon</Link> ou{' '}
-          <Link href="/agent-ia-lyon" className="underline font-bold">agent IA pour PME</Link>.
+          <Link href="/agent-ia-lyon" className="underline font-bold">agent IA pour PME</Link>. Pour un groupe de seniors, en résidence ou
+          en association, voyez l&apos;<Link href="/atelier-ia-seniors-lyon" className="underline font-bold">atelier IA pour seniors</Link>.
         </p>
       </Bloc>
 

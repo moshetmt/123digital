@@ -359,11 +359,6 @@
 .barre-appel { right: 1rem; bottom: calc(1rem + var(--bandeau-h, 0px)); transition: opacity 0.15s ease; }
 .barre-appel[data-masquee='true'] { opacity: 0; pointer-events: none; visibility: hidden; }
 
-/* Pastilles de /portfolio qui defilent en boucle (liste doublee). */
-@keyframes cv-defile {
-  to { transform: translateX(-50%); }
-}
-
 /* Barre de progression des stories de /portfolio. */
 @keyframes cv-barre {
   from { transform: scaleX(0); }

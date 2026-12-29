@@ -9,7 +9,7 @@ const DUREE_IMAGE = 5 // secondes par story fixe
 
 /**
  * Designs et reels Habad de /portfolio, facon stories Instagram (choix de
- * Moshe du 27/10) : une rangee de bulles, un toucher ouvre le lecteur plein
+ * Moshe du 27/10) : une grille de vignettes, un toucher ouvre le lecteur plein
  * ecran avec les barres de progression. Toucher a droite = suivant, a gauche =
  * precedent ; fleches du clavier et Echap sur ordinateur.
  */
@@ -44,32 +44,23 @@ export function CvStories({ intro, voir, fermer }: { intro: string; voir: string
   return (
     <>
       <p style={{ fontSize: '0.92rem', color: '#8FA497', marginBottom: '1rem' }}>{intro}</p>
-      <ul
-        className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        style={{ listStyle: 'none' }}
-      >
+      <ul className="grid grid-cols-3" style={{ listStyle: 'none', padding: 0, margin: 0, gap: '0.5rem' }}>
         {designs.map((e, i) => (
-          <li key={e.id} className="shrink-0">
+          <li key={e.id}>
             <button
               type="button"
               onClick={() => aller(i)}
               aria-label={e.titre}
-              className="flex flex-col items-center gap-1.5 transition-transform duration-150 active:scale-90"
+              aria-haspopup="dialog"
+              className="relative block w-full overflow-hidden transition-transform duration-150 active:scale-95"
+              style={{ aspectRatio: '4 / 5', borderRadius: '0.9rem', backgroundColor: '#1A211C', border: '1px solid rgba(205, 230, 216, 0.14)' }}
             >
-              <span
-                className="relative block rounded-full"
-                style={{ padding: '3px', background: e.video ? 'linear-gradient(135deg, #E4572E, #F2B33D)' : 'linear-gradient(135deg, #6FB791, #00713D)' }}
-              >
-                <span className="relative block overflow-hidden rounded-full" style={{ width: '4.6rem', height: '4.6rem', border: '3px solid #131814' }}>
-                  <Image src={e.src} alt="" fill sizes="80px" className="object-cover" style={{ objectPosition: '50% 30%' }} />
+              <Image src={e.src} alt="" fill sizes="(min-width: 640px) 190px, 30vw" className="object-cover" style={{ objectPosition: '50% 0%' }} />
+              {e.video && (
+                <span aria-hidden className="absolute bottom-1.5 right-1.5 flex items-center justify-center rounded-full" style={{ width: '1.75rem', height: '1.75rem', backgroundColor: 'rgba(5,6,5,0.72)', color: '#FFFFFF' }}>
+                  <Play size={13} fill="currentColor" />
                 </span>
-                {e.video && (
-                  <span className="absolute bottom-0 right-0 flex items-center justify-center rounded-full" style={{ width: '1.5rem', height: '1.5rem', backgroundColor: '#E4572E', border: '2px solid #131814', color: '#FFFFFF' }}>
-                    <Play size={11} fill="currentColor" aria-hidden />
-                  </span>
-                )}
-              </span>
-              <span style={{ fontSize: '0.74rem', color: '#C9D6CE', maxWidth: '5.2rem' }} className="truncate">{e.court}</span>
+              )}
             </button>
           </li>
         ))}

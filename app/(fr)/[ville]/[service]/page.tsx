@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -48,7 +49,7 @@ const serviceContent: Record<
       {
         q: (v) => `Combien coûte un site web professionnel pour une PME à ${v} ?`,
         a: (v) =>
-          `Un site vitrine professionnel à ${v} est proposé à partir de 1 500 € selon la complexité. Ce tarif inclut le design sur mesure, le développement, l'optimisation SEO on-page et la formation à la mise à jour. Un site e-commerce démarre à partir de 2 500 €.`,
+          `Pour un site à ${v}, le prix dépend du nombre de pages et des fonctions. Un site vitrine comprend le design sur mesure, le développement, l'optimisation SEO on-page et la formation à la mise à jour ; une boutique en ligne demande plus de travail. Le montant se donne à l'appel, avant tout engagement.`,
       },
       {
         q: (v) => `Combien de temps pour créer un site web pour mon entreprise à ${v} ?`,
@@ -141,7 +142,7 @@ const serviceContent: Record<
       {
         q: (v) => `Combien coûte une refonte de logo pour une PME à ${v} ?`,
         a: (v) =>
-          `Un logo professionnel pour une PME à ${v} est proposé à partir de 800 €, incluant 3 concepts initiaux, 2 rounds de retouches et la livraison dans tous les formats (SVG, PNG, PDF). Une identité visuelle complète (logo + charte graphique + brand book) démarre à 2 000 €.`,
+          `Pour une PME à ${v}, cela dépend du périmètre. Un logo professionnel comprend 3 concepts initiaux, 2 rounds de retouches et la livraison dans tous les formats (SVG, PNG, PDF). Une identité visuelle complète ajoute la charte graphique et le brand book. Je vous donne le prix pendant l'appel de 15 minutes offert.`,
       },
       {
         q: (v) => `Est-ce vraiment important d'avoir une identité visuelle cohérente à ${v} ?`,
@@ -254,11 +255,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ...(estIndexable(`/${villeSlug}/${serviceSlug}`)
       ? {}
       : { robots: { index: false, follow: true } }),
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/${villeSlug}/${serviceSlug}`,
-    },
+    ...partage({ title, description, path: `/${villeSlug}/${serviceSlug}` }),
   }
 }
 

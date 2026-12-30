@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import { Phone } from 'lucide-react'
 import { t, type Locale } from '@/lib/i18n'
 
@@ -15,6 +17,10 @@ const WHATSAPP = 'https://wa.me/33652092301'
  * appel et WhatsApp, sans texte.
  *
  * z-index 60, au-dessus de l'en-tete (50), pour ne jamais passer dessous.
+ *
+ * 06/12 : elles couvraient le champ telephone du formulaire. Elles s'effacent
+ * tant que le formulaire ([data-formulaire]) occupe le bas de l'ecran, et
+ * montent au-dessus de la barre cookies (--bandeau-h, classe .barre-appel).
  */
 function WhatsAppIcon({ size = 22 }: { size?: number }) {
   return (
@@ -27,6 +33,20 @@ function WhatsAppIcon({ size = 22 }: { size?: number }) {
 
 export function CallBar({ lang = 'fr' }: { lang?: Locale }) {
   const d = t(lang).callBar
+  const chemin = usePathname()
+  const [masquee, setMasquee] = useState(false)
+
+  useEffect(() => {
+    const formulaire = document.querySelector('[data-formulaire]')
+    if (!formulaire) return
+    // Zone surveillée : le quart bas de l'écran, là où sont les pastilles.
+    const obs = new IntersectionObserver(([e]) => setMasquee(e.isIntersecting), { rootMargin: '-75% 0px 0px 0px' })
+    obs.observe(formulaire)
+    return () => {
+      obs.disconnect()
+      setMasquee(false)
+    }
+  }, [chemin])
 
   const pastille: React.CSSProperties = {
     width: 52,
@@ -36,7 +56,7 @@ export function CallBar({ lang = 'fr' }: { lang?: Locale }) {
   }
 
   return (
-    <div className="sm:hidden fixed flex items-center gap-2.5" style={{ zIndex: 60, right: '1rem', bottom: '1rem' }}>
+    <div className="barre-appel sm:hidden fixed flex items-center gap-2.5" data-masquee={masquee} style={{ zIndex: 60 }}>
       <a
         href={WHATSAPP}
         target="_blank"

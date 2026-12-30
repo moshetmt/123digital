@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Image from 'next/image'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -7,10 +8,13 @@ import { BASE_URL, aboutPageSchema, breadcrumbSchema } from '@/lib/schema'
 import { languesPour } from '@/data/hreflang'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'À propos · Maurice Timsit, expert digital Lyon'
+const DESCRIPTION = "Maurice Timsit, consultant digital Lyon spécialisé PME : SEO, site web, Google Ads. En activité depuis 2017, au service de votre croissance. Échangeons."
+
 export const metadata: Metadata = {
-  title: 'À propos · Maurice Timsit, expert digital Lyon',
-  description:
-    "Maurice Timsit, consultant digital Lyon spécialisé PME : SEO, site web, Google Ads. En activité depuis 2017, au service de votre croissance. Échangeons.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/a-propos' }),
   alternates: { canonical: `${BASE_URL}/a-propos`, ...languesPour('/a-propos') },
 }
 
@@ -52,7 +56,7 @@ export default function AProposPage() {
           </>
         }
       >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', color: 'var(--ink-2)' }}>
+        <p style={{ marginTop: '1rem', fontSize: '0.85rem', lineHeight: 1.65, maxWidth: '62ch', marginInline: 'auto', color: 'oklch(0.985 0.003 150 / 86%)' }}>
           Basé à Lyon, j&apos;accompagne des entreprises de la métropole et de toute la France.
           Mon approche : comprendre votre activité avant de toucher au digital.
         </p>

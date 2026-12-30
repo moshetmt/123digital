@@ -80,9 +80,16 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
     { label: 'Consultant SEO à Lyon', href: '/lyon' },
     { label: 'Référencement IA', href: '/referencement-ia' },
     { label: 'Consultant IA à Lyon', href: '/consultant-ia-lyon' },
+    { label: 'Expert Claude à Lyon', href: '/expert-claude-lyon' },
+    { label: 'Assistant WhatsApp à Lyon', href: '/assistant-whatsapp-lyon' },
+    { label: 'Formation Claude à Lyon', href: '/formation-claude-lyon' },
+    { label: 'Agent IA pour PME à Lyon', href: '/agent-ia-lyon' },
+    { label: 'Atelier IA seniors à Lyon', href: '/atelier-ia-seniors-lyon' },
+    { label: 'Maintenance de site web à Lyon', href: '/maintenance-site-web-lyon' },
     { label: 'Consultant SEO Bourg-en-Bresse', href: '/consultant-seo-bourg-en-bresse' },
     { label: 'Mentions légales',  href: '/mentions-legales' },
     { label: 'Confidentialité',   href: '/confidentialite' },
+    { label: 'Plan du site',      href: '/plan-du-site' },
   ]
 
   return (

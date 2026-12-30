@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { Hero }      from '@/components/sections/Hero'
 import { Services }  from '@/components/sections/Services'
 import { About }     from '@/components/sections/About'
@@ -13,9 +14,13 @@ import { getHomeFaqs } from '@/data/faq'
 import { BASE_URL as BU } from '@/lib/schema'
 import { languesPour } from '@/data/hreflang'
 
+const TITLE = '123 Digital Lyon · Digital Growth Expert for SMEs'
+const DESCRIPTION = 'Maurice Timsit, digital consultant in Lyon: SEO, web design, online advertising and automation for SMEs. Free 30-min audit.'
+
 export const metadata: Metadata = {
-  title: '123 Digital Lyon · Digital Growth Expert for SMEs',
-  description: 'Maurice Timsit, digital consultant in Lyon: SEO, web design, online advertising and automation for SMEs. Free 30-min audit.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/en' }),
   alternates: {
     canonical: `${BU}/en`,
     ...languesPour('/en'),

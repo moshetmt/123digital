@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { BarChart3, FileText, KeyRound, Link2, SearchCheck, SlidersHorizontal } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'SEO pour PME · Référencement naturel 1ère page Google'
+const DESCRIPTION = 'Expert SEO pour PME à Lyon : audit technique, mots-clés locaux, contenu et netlinking. Passez en 1ère page Google durablement. Audit SEO gratuit.'
+
 export const metadata: Metadata = {
-  title: 'SEO pour PME · Référencement naturel 1ère page Google',
-  description:
-    'Expert SEO pour PME à Lyon : audit technique, mots-clés locaux, contenu et netlinking. Passez en 1ère page Google durablement. Audit SEO gratuit.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/seo' }),
   alternates: { canonical: `${BASE_URL}/services/seo` },
 }
 
@@ -41,19 +45,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Audit SEO',
-    price: 'À partir de 500 €',
     desc: 'Audit technique complet, rapport de mots-clés prioritaires et plan d\'action détaillé. Idéal avant de lancer un chantier SEO ou une refonte de site.',
     delay: 'Livré en 7 à 10 jours',
   },
   {
     label: 'Accompagnement SEO mensuel',
-    price: 'À partir de 450 €/mois',
     desc: 'Suivi mensuel : optimisations, création de contenu ciblé, netlinking et rapport de performance. Résultats visibles en 3 à 6 mois selon la concurrence.',
     delay: 'Engagement 3 mois minimum',
   },
   {
     label: 'SEO + Création de contenu',
-    price: 'À partir de 700 €/mois',
     desc: 'Tout l\'accompagnement mensuel plus la rédaction de 2 à 4 articles ou pages optimisées par mois. Pour accélérer l\'autorité thématique et le trafic organique.',
     delay: 'Engagement 3 mois minimum',
   },
@@ -122,18 +123,14 @@ export default function SeoPage() {
         image={{ src: '/images/services/seo.jpg', priority: true }}
         title="SEO & référencement naturel. 1ère page Google pour votre PME."
         highlight="1ère page Google pour votre PME."
-        sub="Le premier résultat Google capte 32 % des clics. Je positionne votre PME en tête des recherches de vos clients : du trafic qualifié, durable, sans dépendre de la publicité."
+        sub="Je positionne votre PME en tête des recherches de vos clients : du trafic qualifié, durable, sans dépendre de la publicité."
         actions={
           <>
             <BannerCta href="/audit-gratuit">Audit SEO gratuit</BannerCta>
             <BannerCtaLine href="/services/creation-site-web">Créer d&apos;abord votre site</BannerCtaLine>
           </>
         }
-      >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-tint)' }}>
-          +150 % de trafic organique en moyenne après 6 mois
-        </p>
-      </PageBanner>
+      />
 
       {/* Méthodologie */}
       <section className="bg-background" style={{ ...sectionStyle, borderTop: 0 }}>
@@ -177,7 +174,7 @@ export default function SeoPage() {
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Un SEO sérieux ne s&apos;improvise pas en un mois. Les formules ci-dessous reflètent un
             investissement réaliste pour des résultats durables, pas du SEO au rabais qui disparaît
-            à la prochaine mise à jour de Google.
+            à la prochaine mise à jour de Google. Leur prix se donne à l’appel.
           </p>
           <GrilleTarifs items={pricingTiers} />
         </div>
@@ -210,6 +207,8 @@ export default function SeoPage() {
                 { label: 'Votre site est optimisé ? Vérifiez', href: '/services/creation-site-web' },
                 { label: 'Demander un audit SEO gratuit', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
+                { label: 'Consultant SEO à Lyon', href: '/lyon' },
+                { label: 'Référencement IA', href: '/referencement-ia' },
                 { label: 'Consultant SEO à Bourg-en-Bresse et dans l’Ain', href: '/consultant-seo-bourg-en-bresse' },
               ]
               return liens.map((link, i) => (

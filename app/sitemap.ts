@@ -26,6 +26,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/consultant-seo-bourg-en-bresse`, lastModified: d('/consultant-seo-bourg-en-bresse'), changeFrequency: 'monthly', priority: 0.85 },
     { url: `${BASE_URL}/referencement-ia`, lastModified: d('/referencement-ia'), changeFrequency: 'monthly', priority: 0.9 },
     { url: `${BASE_URL}/consultant-ia-lyon`, lastModified: d('/consultant-ia-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/expert-claude-lyon`, lastModified: d('/expert-claude-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/assistant-whatsapp-lyon`, lastModified: d('/assistant-whatsapp-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/formation-claude-lyon`, lastModified: d('/formation-claude-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/agent-ia-lyon`, lastModified: d('/agent-ia-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/maintenance-site-web-lyon`, lastModified: d('/maintenance-site-web-lyon'), changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${BASE_URL}/atelier-ia-seniors-lyon`, lastModified: d('/atelier-ia-seniors-lyon'), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/plan-du-site`, lastModified: d('/plan-du-site'), changeFrequency: 'monthly', priority: 0.3 },
     ...etudesDeCas.map((e) => ({
       url: `${BASE_URL}/realisations/${e.slug}`,
       lastModified: d('realisation'),

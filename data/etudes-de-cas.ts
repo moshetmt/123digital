@@ -1,5 +1,5 @@
 export interface EtudeDeCas {
-  slug: 'mishpacha-tours' | 'reels-habad-etudiants-lyon' | 'clim69' | 'aplus-audition' | 'habad-etudiants-lyon' | 'mdj17' | 'cours-anglais-esthetique'
+  slug: 'mishpacha-tours' | 'appli-mivtsaim' | 'reels-habad-etudiants-lyon' | 'clim69' | 'aplus-audition' | 'habad-etudiants-lyon' | 'mdj17' | 'cours-anglais-esthetique'
   titre: string
   accroche: string
   metaTitle: string
@@ -32,6 +32,61 @@ export interface EtudeDeCas {
 }
 
 export const etudesDeCas: EtudeDeCas[] = [
+  // Ne jamais montrer la fiche d'une adresse ni la base des foyers : données religieuses de vraies personnes.
+  // Captures de la démo seulement, adresses inventées.
+  {
+    slug: 'appli-mivtsaim',
+    titre: 'Une appli de tournées à pied, de la feuille de calcul au téléphone',
+    accroche:
+      'Le journal de bord de Maurice Timsit : une feuille Google devenue une appli qui trace la route et garde le résultat de chaque porte.',
+    metaTitle: 'Application web sur mesure à Lyon : Mivtsaïm | 123 Digital',
+    metaDescription:
+      'Une appli de tournées à pied pour les bénévoles d’une association : carte, itinéraire et résultat à chaque porte. Construite sur mesure à Lyon.',
+    client: { nom: 'Appli Mivtsaïm', metier: 'Association', ville: 'Lyon' },
+    services: ['automatisation-marketing'],
+    commande: [],
+    coulisses: [],
+    etapes: [],
+    choix: [],
+    resultat: [],
+    faq: [],
+    maquette: '/images/realisations/appli-tournees-maquette.webp',
+    maquetteAlt: 'L’appli Mivtsaïm sur deux téléphones : choix du prénom et route de dix adresses inventées',
+    court: {
+      journal: [
+        {
+          repere: 'Au début',
+          texte:
+            'Les bénévoles d’une association rendent visite aux familles à pied. Les adresses sont dans une grande feuille Google, les retours arrivent par message. Je veux une liste « autour de moi », lisible sur un téléphone.',
+        },
+        {
+          repere: 'Première version',
+          texte:
+            'L’appli part de votre position et montre les adresses les plus proches. Un bouton ouvre l’itinéraire. À chaque porte, on touche ce qui s’est passé.',
+        },
+        {
+          repere: 'Ensuite',
+          texte:
+            'Une route de dix adresses, dans l’ordre de marche, avec la distance et la durée prévue. Elle se partage en un message : celui qui la reçoit suit le même chemin.',
+        },
+        {
+          repere: 'Quand l’équipe arrive',
+          texte:
+            'Je donne un rôle à chacun. Les responsables gèrent les routes des autres, et l’accès d’un téléphone se coupe à distance.',
+        },
+        {
+          repere: 'Pour la montrer',
+          texte:
+            'Je construis une démo à part, avec des adresses inventées. Elle ne contient aucune donnée réelle, et ce sont ces écrans que vous voyez ici.',
+        },
+        {
+          repere: 'Aujourd’hui',
+          texte:
+            'L’appli sert à Lyon et à Yerres. Elle s’installe sur le téléphone depuis le navigateur, sans magasin d’applis. Je l’ai construite avec Claude Code.',
+        },
+      ],
+    },
+  },
   {
     slug: 'reels-habad-etudiants-lyon',
     titre: 'Un reel de 75 secondes, 10 000 vues, zéro euro de publicité',

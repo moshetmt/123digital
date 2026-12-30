@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import Link from 'next/link'
+import { Check } from 'lucide-react'
 import { readLeadSource } from '@/lib/lead-source'
 
 /**
@@ -114,7 +115,7 @@ export function ReserverCreneau({ children, className, style }: Props) {
   }, [])
 
   useEffect(() => {
-    if (ouvert) panneau.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    if (ouvert) panneau.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' })
   }, [ouvert])
 
   if (!creneaux?.length) {
@@ -176,6 +177,7 @@ export function ReserverCreneau({ children, className, style }: Props) {
         <div id="panneau-rdv" ref={panneau} className="panneau-rdv">
           {fait ? (
             <div role="status">
+              <Check className="pulse-ok" size={22} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.5rem' }} />
               <p style={{ fontWeight: 700, fontSize: '1.05rem', lineHeight: 1.35, margin: 0 }}>
                 C’est noté, {fait.jour} à {fait.heure}, je vous appelle au {fait.tel}.
               </p>

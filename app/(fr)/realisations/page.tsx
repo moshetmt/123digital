@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
@@ -19,11 +20,7 @@ export const metadata: Metadata = {
   description:
     'Résultats concrets pour PME : SEO, site web, Google Ads. Projets de Maurice Timsit et performances mesurées pour ses clients lyonnais.',
   alternates: { canonical: `${BASE_URL}/realisations`, ...languesPour('/realisations') },
-  openGraph: {
-    title: 'Portfolio · 123 Digital',
-    description: 'Réalisations et résultats concrets pour des PME en croissance digitale.',
-    url: `${BASE_URL}/realisations`,
-  },
+  ...partage({ title: 'Portfolio · 123 Digital', description: 'Réalisations et résultats concrets pour des PME en croissance digitale.', path: `/realisations` }),
 }
 
 export default function PortfolioPage() {
@@ -128,10 +125,10 @@ export default function PortfolioPage() {
                         href={project.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 btn-rond rounded-full text-sm font-bold"
+                        className="inline-flex max-w-full items-center gap-1.5 btn-rond rounded-full text-sm font-bold"
                         style={{ color: 'var(--brand-strong)', border: '1px solid var(--brand-strong)', padding: '0.5rem 0.9rem' }}
                       >
-                        {domain} <ArrowUpRight size={14} aria-hidden />
+                        <span className="min-w-0 truncate">{domain}</span> <ArrowUpRight size={14} aria-hidden />
                       </a>
                     ) : <span />}
                     <Link

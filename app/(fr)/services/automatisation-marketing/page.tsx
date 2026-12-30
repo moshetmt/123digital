@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { BellRing, Database, Filter, LayoutDashboard, Mail, Workflow } from 'lucide-react'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -8,10 +9,13 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
+const TITLE = 'Automatisation Marketing PME · Gagnez 5h/semaine'
+const DESCRIPTION = 'Automatisez vos emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon par Maurice Timsit. Audit gratuit.'
+
 export const metadata: Metadata = {
-  title: 'Automatisation Marketing PME · Gagnez 5h/semaine',
-  description:
-    'Automatisez vos emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon par Maurice Timsit. Audit gratuit.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/services/automatisation-marketing' }),
   alternates: { canonical: `${BASE_URL}/services/automatisation-marketing` },
 }
 
@@ -19,7 +23,7 @@ const automations = [
   { title: 'Emailing & séquences', desc: 'Séquences de nurturing qui guident vos prospects vers l\'achat sans action manuelle : bienvenue, relance devis, suivi après devis, fidélisation.' },
   { title: 'CRM setup', desc: 'HubSpot, Brevo ou Notion : pipeline commercial structuré pour ne plus perdre de lead. Vous voyez où en est chaque prospect à tout moment.' },
   { title: 'Funnels de conversion', desc: 'Parcours client complet de la landing page à la prise de RDV, 100% automatisé. Chaque étape est optimisée pour maximiser le taux de conversion.' },
-  { title: 'Rappels & réduction no-shows', desc: 'SMS et emails de rappel automatiques avant les rendez-vous. Réduit les absences de 60 à 70%, mesurable dès la première semaine.' },
+  { title: 'Rappels & réduction no-shows', desc: 'SMS et emails de rappel automatiques avant les rendez-vous. Moins de rendez-vous oubliés, et vous suivez les absences semaine après semaine.' },
   { title: 'Make.com / n8n / Zapier', desc: 'Connexions sur mesure entre vos outils existants : formulaire site → CRM, paiement → notification Slack, avis Google → tableau de bord.' },
   { title: 'GA4 & dashboards', desc: 'Tableau de bord en temps réel pour piloter votre croissance à la donnée, sans passer 2h dans Google Analytics chaque semaine.' },
 ]
@@ -50,19 +54,16 @@ const steps = [
 const pricingTiers = [
   {
     label: 'Pack Démarrage',
-    price: 'À partir de 600 €',
     desc: 'Mise en place d\'un système d\'automatisation de base : email de bienvenue, relance devis, rappel de rendez-vous. Outils inclus : Brevo ou HubSpot Free.',
     delay: 'Opérationnel en 1 à 2 semaines',
   },
   {
     label: 'Pack Croissance',
-    price: 'À partir de 1 200 €',
     desc: 'Système complet : nurturing multi-étapes, CRM configuré, intégrations entre vos outils, funnels de conversion et tableau de bord GA4. ROI généralement visible en moins de 3 mois.',
     delay: 'Opérationnel en 3 à 4 semaines',
   },
   {
     label: 'Maintenance mensuelle',
-    price: 'À partir de 150 €/mois',
     desc: 'Suivi, optimisation et ajustements de vos automations existantes. Ajout de nouvelles séquences, mise à jour des intégrations et rapport de performance mensuel.',
     delay: 'Continu',
   },
@@ -138,11 +139,7 @@ export default function AutomatisationMarketingPage() {
             <BannerCtaLine href="/blog/automatisation-marketing-pme-debutant">Lire le guide</BannerCtaLine>
           </>
         }
-      >
-        <p style={{ marginTop: '1rem', fontSize: '0.85rem', fontWeight: 600, color: 'var(--brand-tint)' }}>
-          10 h gagnées par semaine en moyenne
-        </p>
-      </PageBanner>
+      />
 
       {/* Ce qu'on automatise */}
       <section className="bg-background" style={{ ...sectionStyle, borderTop: 0 }}>
@@ -175,7 +172,8 @@ export default function AutomatisationMarketingPage() {
           </h2>
           <p className="mb-10 max-w-2xl" style={{ color: 'var(--ink-2)', fontSize: '0.95rem', lineHeight: 1.7 }}>
             Un système d&apos;automatisation de base est généralement rentabilisé en 2 à 3 mois : entre
-            le temps récupéré et les leads supplémentaires générés.{' '}
+            le temps récupéré et les leads supplémentaires générés. Le prix dépend des séquences et des
+            outils à relier ; je vous l’annonce pendant l’appel.{' '}
             <Link href="/blog/automatisation-marketing-pme-debutant" style={{ color: 'var(--brand)', textDecoration: 'underline' }}>
               Guide complet pour démarrer →
             </Link>
@@ -209,6 +207,7 @@ export default function AutomatisationMarketingPage() {
                 { label: 'SEO pour un trafic organique durable', href: '/services/seo' },
                 { label: 'Discuter de votre cas', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
+                { label: 'Consultant IA à Lyon', href: '/consultant-ia-lyon' },
               ]
               return liens.map((link, i) => (
                 <span key={link.href}>

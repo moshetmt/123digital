@@ -25,8 +25,9 @@ interface FormState {
 
 const BESOINS_FR = [
   { value: 'visibilite', label: 'Être mieux placé sur Google' },
-  { value: 'site',       label: 'Un site web (création ou refonte)' },
+  { value: 'site',       label: 'Un site web (création, refonte ou entretien)' },
   { value: 'ads',        label: 'De la publicité en ligne' },
+  { value: 'ia',         label: 'L’IA pour mon entreprise' },
   { value: 'autre',      label: 'Autre / je ne sais pas encore' },
 ]
 
@@ -62,7 +63,8 @@ const inputBase: React.CSSProperties = {
   borderRadius: 'var(--radius)',
   padding: '0.75rem 0.9rem',
   color: 'var(--ink)',
-  fontSize: '0.92rem',
+  // 16 px : en dessous, Safari sur iPhone zoome dès qu'on touche un champ (06/12).
+  fontSize: '1rem',
   fontFamily: 'inherit',
   transition: 'border-color 0.15s ease',
 }
@@ -354,6 +356,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 transition={{ duration: 0.2, ease: EASE }}
                 onSubmit={handleSubmit}
                 noValidate
+                data-formulaire
                 className="flex flex-col gap-2.5"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: 'clamp(1.1rem, 4vw, 1.6rem)' }}
               >
@@ -391,7 +394,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.email}
                         onChange={set('email')}
-                        placeholder={isEN ? 'you@company.com' : 'vous@entreprise.fr'}
+                        placeholder="Email"
                         hasError={Boolean(errors.email)}
                         aria-describedby={errors.email ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.email)}
@@ -408,7 +411,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                         spellCheck={false}
                         value={form.tel}
                         onChange={set('tel')}
-                        placeholder="06 12 34 56 78"
+                        placeholder={d.phoneLabel}
                         hasError={Boolean(errors.tel)}
                         aria-describedby={errors.tel ? ids.contactErr : undefined}
                         aria-invalid={Boolean(errors.tel)}
@@ -512,7 +515,7 @@ export function CTA({ lang = 'fr', compact = false }: { lang?: Locale; compact?:
                 className="flex flex-col"
                 style={{ backgroundColor: 'var(--surface)', borderRadius: 'var(--radius)', boxShadow: 'var(--ombre-carte)', padding: '2rem' }}
               >
-                <Check size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
+                <Check className="pulse-ok" size={26} strokeWidth={1.5} aria-hidden style={{ color: 'var(--brand)', marginBottom: '0.75rem' }} />
                 <h3 style={{ fontFamily: 'var(--font-sans)', fontWeight: 800, fontSize: '1.3rem', color: 'var(--ink)', marginBottom: '0.5rem' }}>
                   {d.successTitle}
                 </h3>

@@ -1,14 +1,18 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { BASE_URL } from '@/lib/schema'
 import { Services } from '@/components/sections/Services'
 import { CTA } from '@/components/sections/CTA'
 import { languesPour } from '@/data/hreflang'
 import { PageHeroEn } from '@/components/sections/PageHeroEn'
 
+const TITLE = 'Digital Services for SMEs · SEO, Web Design, Google Ads | 123 Digital Lyon'
+const DESCRIPTION = 'All digital services to grow your business: website creation, SEO, online advertising, branding, community management and marketing automation. Measurable results.'
+
 export const metadata: Metadata = {
-  title: 'Digital Services for SMEs · SEO, Web Design, Google Ads | 123 Digital Lyon',
-  description:
-    'All digital services to grow your business: website creation, SEO, online advertising, branding, community management and marketing automation. Measurable results.',
+  title: TITLE,
+  description: DESCRIPTION,
+  ...partage({ title: TITLE, description: DESCRIPTION, path: '/en/services' }),
   alternates: {
     canonical: `${BASE_URL}/en/services`,
     ...languesPour('/en/services'),

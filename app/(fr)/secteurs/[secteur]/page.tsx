@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowRight, Check, X } from 'lucide-react'
@@ -34,11 +35,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title,
     description,
     alternates: { canonical: `${BASE_URL}/secteurs/${secteurSlug}` },
-    openGraph: {
-      title,
-      description,
-      url: `${BASE_URL}/secteurs/${secteurSlug}`,
-    },
+    ...partage({ title, description, path: `/secteurs/${secteurSlug}` }),
   }
 }
 

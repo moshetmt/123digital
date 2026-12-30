@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       images: [{ url: `${BASE_URL}${etude.maquette}`, width: 1600, height: 1000, alt: etude.titre }],
     },
+    twitter: partage({ title: etude.metaTitle, description: etude.metaDescription, path: `/realisations/${etude.slug}`, image: etude.maquette }).twitter,
   }
 }
 

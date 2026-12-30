@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import Image from 'next/image'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -17,11 +18,10 @@ import { secteurs } from '@/data/secteurs'
 
 // Fusion Lyon du 07/12/2026 (décision de Moshé, rapport ads-os 06-reports/2026-12-02-search-console-cannibalisation.md).
 // /lyon est la page que Google montre sur « consultant seo lyon » (17e place) : elle devient LA page
-// « Consultant SEO à Lyon ». Elle reprend le portrait, le créneau, la note Google, les prix et la FAQ de
+// « Consultant SEO à Lyon ». Elle reprend le portrait, le créneau, la note Google et la FAQ de
 // l'ancienne page SEO (301 vers ici) et garde ses liens vers services, secteurs et villes.
 // Route statique : elle prend le pas sur app/(fr)/[ville]/page.tsx, qui sert les autres villes.
-// Prix : le bloc « Trois consultations » (150, 450, 790 €) vient de data/consultations.ts, source unique ;
-// 500 € l'audit et 450 €/mois restent ceux de /services/seo. Aucun chiffre client, « depuis 2017 » parle de la personne.
+// Aucun montant (28/12/2026) : le prix se donne à l’appel. Aucun chiffre client, « depuis 2017 » parle de la personne.
 // Le localBusiness est déjà posé par le layout racine : pas de doublon ici.
 
 const PATH = '/lyon'
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${BASE_URL}${PATH}` },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: `${BASE_URL}${PATH}` },
+  ...partage({ title: TITLE, description: DESCRIPTION, path: PATH }),
 }
 
 const faqs = [
@@ -43,7 +43,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant SEO à Lyon ?',
-    a: 'Le premier appel de 15 minutes est offert. Une heure de conseil coûte 150 €. Un audit SEO complet démarre à 500 €, l’accompagnement mensuel à 450 € par mois avec un engagement de 3 mois. Le détail est sur la page du service SEO.',
+    a: 'Le premier appel de 15 minutes est offert. Le prix de l’heure de conseil, de l’audit SEO ou de l’accompagnement mensuel (engagement de 3 mois) se donne pendant cet appel, avant tout engagement. Les formules sont sur la page du service SEO.',
   },
   {
     q: 'En combien de temps mon entreprise apparaît-elle sur Google à Lyon ?',
@@ -135,7 +135,7 @@ export default function LyonPage() {
         actions={
           <>
             <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
-            <BannerCtaLine href="/services/seo">Formules et tarifs</BannerCtaLine>
+            <BannerCtaLine href="/services/seo">Les formules SEO</BannerCtaLine>
           </>
         }
       >
@@ -217,8 +217,8 @@ export default function LyonPage() {
             Prix et engagement
           </h2>
           <p className={pClass} style={pStyle}>
-            Le premier échange est un appel de 15 minutes, offert. Un audit SEO complet démarre à 500 €.
-            L’accompagnement mensuel démarre à 450 € par mois, avec un engagement de 3 mois. Chaque
+            Le premier échange est un appel de 15 minutes, offert. Je vous y donne le prix d’un audit SEO complet
+            ou de l’accompagnement mensuel, qui court sur 3 mois au minimum. Chaque
             mois vous recevez un rapport tiré de Search Console : positions, clics, demandes reçues, et ce que je
             fais le mois suivant. Les formules sont détaillées sur la page{' '}
             <Link href="/services/seo" className="underline">SEO et référencement</Link>.

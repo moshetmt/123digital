@@ -156,6 +156,7 @@ export const page: PageProbleme = {
     { label: 'Votre site est neuf et n’apparaît pas encore ? Comment apparaître sur Google', href: '/problemes/nouveau-site-invisible-sur-google' },
     { label: 'Mon site est lent sur mobile', href: '/problemes/mon-site-est-lent-sur-mobile' },
     { label: 'Référencement naturel (SEO)', href: '/services/seo' },
+    { label: 'Consultant SEO à Lyon', href: '/lyon' },
     { label: 'Appel de 15 min offert', href: '/audit-gratuit' },
   ],
 }

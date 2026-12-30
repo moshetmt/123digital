@@ -4,9 +4,9 @@ import assert from 'node:assert/strict'
 import { construireAccuse, emailValide, type FormuleAccuse } from '../lib/lead-email.ts'
 
 const FORMULES: FormuleAccuse[] = [
-  { nom: 'L’heure de conseil', prix: 150 },
-  { nom: 'L’audit Google Ads', prix: 450 },
-  { nom: 'Le plan digital 90 jours', prix: 790 },
+  { nom: 'L’heure de conseil' },
+  { nom: 'L’audit Google Ads' },
+  { nom: 'Le plan digital 90 jours' },
 ]
 
 test('emailValide accepte une adresse correcte et refuse le reste', () => {
@@ -35,12 +35,11 @@ test('l’accusé reprend le prénom s’il est donné et reste correct sans', (
   assert.ok(sans?.texte.startsWith('Bonjour,'))
 })
 
-test('l’accusé affiche les trois formules avec leur prix, signé Maurice Timsit', () => {
+test('l’accusé affiche les trois formules sans aucun montant, signé Maurice Timsit', () => {
   const a = construireAccuse({ prenom: 'Jérôme', email: 'jerome@entreprise.fr' }, FORMULES)
   assert.ok(a)
-  assert.match(a.texte, /150\s€/)
-  assert.match(a.texte, /450\s€/)
-  assert.match(a.texte, /790\s€/)
+  for (const { nom } of FORMULES) assert.ok(a.texte.includes(nom))
+  for (const champ of [a.texte, a.html]) assert.doesNotMatch(champ, /€|\b(150|450|790)\b(?!px)/)
   assert.match(a.texte, /Maurice Timsit/)
 })
 

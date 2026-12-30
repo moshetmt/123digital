@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import {
   UtensilsCrossed, Stethoscope, Hammer, ShoppingBag, Scale,
@@ -28,12 +29,7 @@ export const metadata: Metadata = {
   description:
     'Stratégies digitales sur mesure pour chaque secteur : restaurant, artisan BTP, cabinet médical, commerce, agence immobilière et plus. Expert consultant digital Lyon.',
   alternates: { canonical: `${BASE_URL}/secteurs` },
-  openGraph: {
-    title: 'Croissance digitale par secteur d\'activité | 123 Digital',
-    description:
-      'Stratégies digitales adaptées à chaque métier. Maurice Timsit, consultant digital à Lyon, accompagne les PME de tous secteurs.',
-    url: `${BASE_URL}/secteurs`,
-  },
+  ...partage({ title: 'Croissance digitale par secteur d\'activité | 123 Digital', description: 'Stratégies digitales adaptées à chaque métier. Maurice Timsit, consultant digital à Lyon, accompagne les PME de tous secteurs.', path: `/secteurs` }),
 }
 
 export default function SecteursPage() {

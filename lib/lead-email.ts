@@ -174,12 +174,11 @@ export function leadEmailText(lead: LeadEmail): string {
 }
 
 // ── Accusé de réception au visiteur (décision du 01/12/2026) ──────────────────
-// Fonction pure : aucun accès réseau. Les formules et leurs prix sont passés en
-// paramètre (data/consultations.ts) pour qu'il n'existe qu'une source de prix.
+// Fonction pure : aucun accès réseau. Les formules sont passées en
+// paramètre (data/consultations.ts) pour qu’il n’existe qu’une liste.
 
 export interface FormuleAccuse {
   nom: string
-  prix: number
 }
 
 export interface AccuseReception {
@@ -204,8 +203,7 @@ export function construireAccuse(
 
   const prenom = visiteur.prenom.trim()
   const bonjour = prenom ? `Bonjour ${prenom},` : 'Bonjour,'
-  const prix = (n: number) => `${n} €`
-  const lignesFormules = formules.map((f) => `${f.nom} : ${prix(f.prix)}`)
+  const lignesFormules = formules.map((f) => f.nom)
 
   const paragraphes = [
     bonjour,
@@ -213,7 +211,7 @@ export function construireAccuse(
     'En attendant, voici comment je travaille : trois consultations à prix fixe, un livrable écrit à chaque fois.',
     ...(lignesFormules.length ? [lignesFormules.join('\n')] : []),
     `Le détail est ici : ${URL_CONSULTATION}`,
-    `Vous pouvez aussi réserver 15 min offertes pour choisir la bonne formule : ${URL_APPEL}`,
+    `Vous pouvez aussi réserver 15 min offertes pour choisir la bonne formule et connaître son prix : ${URL_APPEL}`,
     'Maurice Timsit\n123digital, Lyon',
   ]
 
@@ -229,7 +227,7 @@ ${p('Bien reçu. Je vous réponds sous 24 h.')}
 ${p('En attendant, voici comment je travaille : trois consultations à prix fixe, un livrable écrit à chaque fois.')}
 ${lignesFormules.length ? p(lignesFormules.map(esc).join('<br>')) : ''}
 ${p(`${lien(URL_CONSULTATION, 'Voir les trois consultations')}`)}
-${p(`Vous pouvez aussi ${lien(URL_APPEL, 'réserver 15 min offertes')} pour choisir la bonne formule.`)}
+${p(`Vous pouvez aussi ${lien(URL_APPEL, 'réserver 15 min offertes')} pour choisir la bonne formule et connaître son prix.`)}
 ${p('Maurice Timsit<br>123digital, Lyon')}
 </div></div>`
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { partage } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
@@ -11,11 +12,7 @@ export const metadata: Metadata = {
   description:
     'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur. Appel de 15 min offert.',
   alternates: { canonical: `${BASE_URL}/consultant-digital-lyon` },
-  openGraph: {
-    title: 'Consultant marketing digital à Lyon | 123 Digital',
-    description: 'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur.',
-    url: `${BASE_URL}/consultant-digital-lyon`,
-  },
+  ...partage({ title: 'Consultant marketing digital à Lyon | 123 Digital', description: 'Maurice Timsit, consultant marketing digital à Lyon : SEO, site web, Google Ads pour PME. Un seul interlocuteur.', path: `/consultant-digital-lyon` }),
 }
 
 const services = [
@@ -44,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant digital à Lyon ?',
-    a: 'Les tarifs varient selon les missions. Un audit digital est gratuit chez 123 Digital. Les projets de création de site démarrent à partir de quelques milliers d\'euros. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
+    a: 'Cela varie selon la mission, et le prix se donne à l\'appel. Un audit digital est gratuit chez 123 Digital. Une création de site se chiffre au projet. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
   },
   {
     q: 'Intervenez-vous uniquement à Lyon ?',
@@ -159,6 +156,10 @@ export default function ConsultantDigitalLyonPage() {
               De là sort une stratégie digitale à votre taille : quelques pages qui répondent aux vraies recherches de vos
               clients à Lyon, une fiche Google entretenue, des annonces Google Ads seulement quand elles rapportent plus
               qu&apos;elles ne coûtent, et un suivi des demandes pour savoir d&apos;où viennent vos clients.
+              Pour Google seul, la page{' '}
+              <Link href="/lyon" className="underline">consultant SEO à Lyon</Link> donne la méthode et les formules. Pour être
+              cité par ChatGPT et Gemini, voir le{' '}
+              <Link href="/referencement-ia" className="underline">référencement IA</Link>.
             </p>
             <p>
               Ce travail de consulting digital s&apos;adresse aux artisans, commerces et PME de la métropole lyonnaise qui

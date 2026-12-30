@@ -1,16 +1,21 @@
 """Maquettes des réalisations (cadre navigateur + téléphone sur fond pâle, 1600x1000) à partir des sites EN LIGNE.
 
-    python scripts/maquettes-sites.py        -> public/images/realisations/<id>-maquette.webp
+    python scripts/maquettes-sites.py [id ...]   -> public/images/realisations/<id><suffixe>-maquette.webp
+
+Le suffixe daté évite que le cache d'images (30 jours) serve l'ancienne version : quand on le change,
+mettre à jour data/portfolio.ts, data/etudes-de-cas.ts, expert-claude-lyon et referencement-ia.
 
 À relancer dès qu'un site client change (Moshé, 27/10 : « je vois encore l'image de Clim69 d'avant »).
 """
-import asyncio, io, os
+import asyncio, io, os, sys
 from playwright.async_api import async_playwright
 from PIL import Image, ImageDraw, ImageFilter
 
 RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SORTIE = os.path.join(RACINE, 'public', 'images', 'realisations')
 SITES = {'clim69': 'https://clim69.fr', 'mishpacha-tours': 'https://mishpachatours.com', 'aplusaudition': 'https://aplusaudition.fr'}
+SUFFIXES = {'clim69': '-2026-12', 'mishpacha-tours': '-2026-12'}
+INSTANT_VIDEO = 3.0  # seconde figée des vidéos de fond, sinon chaque capture diffère
 CACHE_COOKIES = """
 [id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i],[aria-label*=cookie i],#axeptio_overlay,.cky-consent-container{display:none!important}
 """
@@ -35,6 +40,12 @@ async def capture(pg, url, w, h, scale):
       const cs = getComputedStyle(el);
       if ((cs.position === 'fixed' || cs.position === 'sticky') && /cookie|consent|audience|accepter|accord/i.test(el.innerText || '') && el.innerText.length < 600) el.style.display = 'none' } }""")
     await pg.wait_for_timeout(300)
+    await pg.evaluate("""async t => { for (const v of document.querySelectorAll('video')) {
+      if (!v.offsetWidth) continue
+      v.pause()
+      if (v.readyState < 1) await new Promise(ok => v.addEventListener('loadedmetadata', ok, {once: true}))
+      await new Promise(ok => { v.addEventListener('seeked', ok, {once: true}); v.currentTime = t }) } }""", INSTANT_VIDEO)
+    await pg.wait_for_timeout(800)
     return Image.open(io.BytesIO(await pg.screenshot())).convert('RGB')
 
 
@@ -72,7 +83,8 @@ def composer(bureau, tel):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for nom, url in SITES.items():
+        for nom in sys.argv[1:] or SITES:
+            url, suffixe = SITES[nom], SUFFIXES.get(nom, '')
             pg = await b.new_page()
             bureau = await capture(pg, url, 1440, 900, 1)
             await pg.close()
@@ -80,10 +92,10 @@ async def main():
             pt = await c.new_page()
             tel = await capture(pt, url, 390, 844, 2)
             await c.close()
-            out = os.path.join(SORTIE, f'{nom}-maquette.webp')
+            out = os.path.join(SORTIE, f'{nom}{suffixe}-maquette.webp')
             composer(bureau, tel).save(out, quality=84)
             if nom == 'clim69':  # étape « Aujourd'hui » du journal de l'étude de cas : le site tel qu'il est
-                bureau.save(os.path.join(SORTIE, 'clim69.webp'), quality=84)
+                bureau.save(os.path.join(SORTIE, f'clim69{suffixe}.webp'), quality=84)
             print(out)
         await b.close()
 

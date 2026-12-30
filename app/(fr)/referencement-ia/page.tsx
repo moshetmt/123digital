@@ -110,7 +110,7 @@ const ETAPES = [
 
 // Vrais sites en ligne. Mishpacha n'y figure pas : la preuve ChatGPT de cette page est anonyme.
 const SITES = [
-  { nom: 'Clim69', slug: 'clim69' },
+  { nom: 'Clim69', slug: 'clim69', image: 'clim69-2026-12' },
   { nom: 'A+ Audition', slug: 'aplus-audition', image: 'aplusaudition' },
 ]
 

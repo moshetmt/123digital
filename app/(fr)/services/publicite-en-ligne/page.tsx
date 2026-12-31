@@ -11,7 +11,7 @@ import { Consultations } from '@/components/sections/Consultations'
 import { CTA } from '@/components/sections/CTA'
 
 const TITLE = 'Publicité en Ligne PME · Google Ads & Meta Ads | 123 Digital'
-const DESCRIPTION = 'Gestion Google Ads et Meta Ads pour PME : campagnes ciblées, ROI mesurable dès la 1ère semaine. Budget maîtrisé, reporting hebdomadaire, sans frais cachés.'
+const DESCRIPTION = 'Gestion Google Ads et Meta Ads pour PME : campagnes ciblées, conversions suivies. Budget maîtrisé, reporting hebdomadaire, sans frais cachés.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -54,12 +54,12 @@ const pricingTiers = [
   {
     label: 'Google Ads local',
     desc: 'Gestion de 1 à 2 campagnes Google Ads pour cibler votre zone géographique. Budget médias recommandé : 500 à 1 000 €/mois en sus des honoraires.',
-    delay: 'Premiers leads en moins de 2 semaines',
+    delay: 'Rapport chaque semaine',
   },
   {
     label: 'Google Ads + Meta Ads',
     desc: 'Gestion multi-canal : Google pour capter la demande existante, Meta pour créer de la demande. Budget médias recommandé : 800 à 1 500 €/mois.',
-    delay: 'Premiers résultats en 1 semaine',
+    delay: 'Rapport chaque semaine',
   },
   {
     label: 'Performance max & Shopping',
@@ -120,7 +120,7 @@ export default function PubliciteEnLignePage() {
   return (
     <>
       <JsonLd schema={[
-        serviceSchema({ name: 'Publicité en ligne PME · Google Ads & Meta Ads', description: 'Gestion de campagnes Google Ads et Meta Ads pour PME avec ROI mesurable.', path: '/services/publicite-en-ligne' }),
+        serviceSchema({ name: 'Publicité en ligne PME · Google Ads & Meta Ads', description: 'Gestion de campagnes Google Ads et Meta Ads pour PME avec suivi des conversions.', path: '/services/publicite-en-ligne' }),
         breadcrumbSchema([{ name: 'Accueil', path: '/' }, { name: 'Services', path: '/services' }, { name: 'Publicité en ligne', path: '/services/publicite-en-ligne' }]),
         faqSchema,
       ]} />
@@ -129,8 +129,8 @@ export default function PubliciteEnLignePage() {
         illustration={{ src: "/images/illustrations/service-publicite-en-ligne.webp", width: 800, height: 800 }}
         icone="megaphone"
         image={{ src: '/images/services/publicite-en-ligne.jpg', priority: true }}
-        title="Publicité en ligne pour PME. ROI mesurable dès la 1ère semaine."
-        highlight="ROI mesurable dès la 1ère semaine."
+        title="Publicité en ligne pour PME. Des campagnes suivies et mesurées."
+        highlight="Des campagnes suivies et mesurées."
         sub="Google Ads et Meta Ads pilotés par la donnée. Chaque euro investi est tracé, optimisé et justifié. Fini les campagnes qui brûlent le budget sans résultat."
         actions={
           <>
@@ -207,7 +207,7 @@ export default function PubliciteEnLignePage() {
                 { label: 'Réalisation : les annonces de Clim69', href: '/realisations/clim69' },
                 { label: 'Combiner avec le SEO pour durer', href: '/services/seo' },
                 { label: 'Un site qui convertit vos clics', href: '/services/creation-site-web' },
-                { label: 'Audit de vos campagnes existantes', href: '/audit-gratuit' },
+                { label: 'Réserver 15 min offertes', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
               ]
               return liens.map((link, i) => (

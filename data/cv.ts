@@ -14,6 +14,8 @@
  * 12+ est supprime). Trois preuves seulement, chacune ouvre sa source.
  */
 
+import { projetsEN } from './portfolio'
+
 export type CvLocale = 'fr' | 'en'
 
 export interface CvExperience {
@@ -316,63 +318,7 @@ const en: CvContent = {
     openInstagram: 'See on Instagram',
     openCase: 'Read the case study',
     resultLabel: 'Result:',
-    projects: {
-      'mishpacha-tours': {
-        sector: 'Tourism · Lyon',
-        description:
-          'Name, logo and a four-language website for a guide who shows Jewish Lyon to families visiting from abroad.',
-        results: 'A first tour request from Google the day after launch, with no advertising',
-        tags: ['Web build', 'SEO', 'Logo', 'Lyon'],
-      },
-      clim69: {
-        sector: 'Air conditioning · Villeurbanne',
-        description: 'Google Ads account built from scratch, site rebuild, 19 local pages, call and quote tracking.',
-        results: 'Every euro of advertising returns several, calls and quotes tracked every day',
-        tags: ['Google Ads', 'Site rebuild', 'Local SEO', 'Villeurbanne'],
-      },
-      'aplus-audition': {
-        sector: 'Healthcare and hearing aids · Cannes',
-        description:
-          'Site rebuild and local SEO for a hearing aid practice in Cannes, highlighting reimbursed hearing aids and hearing tests.',
-        results: 'Site rebuilt, local SEO structure in place for hearing aid searches in Cannes.',
-        tags: ['Local SEO', 'Web build', 'Healthcare', 'Cannes'],
-      },
-      'habad-etudiants-lyon': {
-        sector: 'Student association · Lyon',
-        description:
-          'Brand guidelines, Instagram carousels and stories, WhatsApp statuses, event sign-up forms and attendee tracking.',
-        results: 'A recognizable identity, posts every week, sign-ups tracked',
-        tags: ['Instagram', 'Brand guidelines', 'Sign-ups', 'Lyon'],
-      },
-      mdj17: {
-        sector: 'Youth association · Paris 17th',
-        description:
-          'A logo where the 17 hides in a menorah, Latin and Hebrew typefaces, colors, a compass-drawn flame, stories and a guidelines deck.',
-        results: 'An identity kit a designer can read and defend, and stories you recognize at first glance',
-        tags: ['Brand guidelines', 'Logo', 'Instagram', 'Paris 17th'],
-      },
-      'appli-mivtsaim': {
-        sector: 'Nonprofit · Lyon',
-        description:
-          'A walking-route app for the volunteers of a nonprofit: map, directions, and the outcome noted at every door. It installs on the phone without an app store.',
-        results: 'A route of ten addresses in walking order, shared in one message',
-        tags: ['Web app', 'Custom tool', 'Map', 'Lyon'],
-      },
-      'cours-anglais-esthetique': {
-        sector: 'Teaching · Vocational high school',
-        description:
-          'A tool that produces a teacher’s English worksheets for four beauty-care classes: student sheet, teacher notes and test, ready to photocopy in grayscale.',
-        results: 'A worksheet requested in one sentence, a PDF ready for the school photocopier',
-        tags: ['Custom tool', 'Teaching material', 'English', 'Beauty care'],
-      },
-      'reels-habad-etudiants-lyon': {
-        sector: 'Student association · Lyon',
-        description:
-          'Filming, editing, subtitles, sound and framing of a student association’s Instagram reels: back-to-school BBQ and a Sukkot street interview.',
-        results: 'A 75-second reel at 10,000 views for an account of about 1,000 followers, with no advertising',
-        tags: ['Reels', 'Instagram', 'Editing', 'Lyon'],
-      },
-    },
+    projects: projetsEN,
   },
   experience: {
     heading: 'Experience',

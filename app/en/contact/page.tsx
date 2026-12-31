@@ -6,7 +6,7 @@ import { languesPour } from '@/data/hreflang'
 import { PageHeroEn } from '@/components/sections/PageHeroEn'
 
 const TITLE = 'Contact · 123 Digital Lyon'
-const DESCRIPTION = 'Get in touch with Maurice Timsit, digital consultant in Lyon. Free 30-min audit, no commitment.'
+const DESCRIPTION = 'Get in touch with Maurice Timsit, digital consultant in Lyon. Free 15-minute call.'
 
 export const metadata: Metadata = {
   title: TITLE,

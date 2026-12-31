@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const services = [
   { title: 'Création de site web', desc: 'Sites performants qui convertissent vos visiteurs en clients.', href: '/services/creation-site-web' },
   { title: 'SEO & Référencement', desc: 'Apparaissez en premier sur Google quand vos clients cherchent.', href: '/services/seo' },
-  { title: 'Publicité en ligne', desc: 'Google Ads et Meta Ads avec ROI mesurable dès la première semaine.', href: '/services/publicite-en-ligne' },
+  { title: 'Publicité en ligne', desc: 'Google Ads et Meta Ads, avec des résultats suivis.', href: '/services/publicite-en-ligne' },
   { title: 'Branding & Identité', desc: 'Une identité visuelle qui inspire confiance et se souvient.', href: '/services/branding' },
   { title: 'Community Management', desc: 'Réseaux sociaux gérés pour bâtir une audience qui achète.', href: '/services/community-management' },
   { title: 'Automatisation Marketing', desc: 'Prospects qualifiés en continu, même quand vous dormez.', href: '/services/automatisation-marketing' },
@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un consultant digital à Lyon ?',
-    a: 'Cela varie selon la mission, et le prix se donne à l\'appel. Un audit digital est gratuit chez 123 Digital. Une création de site se chiffre au projet. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
+    a: 'Cela varie selon la mission, et le prix se donne à l\'appel. Un appel de 15 min est offert chez 123 Digital. Une création de site se chiffre au projet. Le SEO et la gestion de campagnes sont proposés sous forme d\'accompagnement mensuel. Contactez-moi pour un devis personnalisé.',
   },
   {
     q: 'Intervenez-vous uniquement à Lyon ?',

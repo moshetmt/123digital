@@ -24,7 +24,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['avis-google-negatif-ou-faux-que-faire', 'fiche-google-suspendue-ou-invisible', 'mon-site-est-lent-sur-mobile'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne'],
     seoTitle: "Site internet restaurant et référencement local",
-    seoDescription: "Site internet pour restaurant : menu en ligne, réservation directe, fiche Google et référencement local pour remplir vos tables. Audit gratuit de 30 min.",
+    seoDescription: "Site internet pour restaurant : menu en ligne, réservation directe, fiche Google et référencement local pour remplir vos tables. Appel de 15 min offert.",
     nom: 'Restaurant',
     nomPluriel: 'Restaurants',
     icon: 'UtensilsCrossed',
@@ -70,7 +70,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['avis-google-negatif-ou-faux-que-faire', 'fiche-google-suspendue-ou-invisible', 'nouveau-site-invisible-sur-google'],
     services: ['creation-site-web', 'seo'],
     seoTitle: "Site internet médecin et cabinet médical",
-    seoDescription: "Site internet pour médecins et cabinets médicaux : prise de rendez-vous en ligne, fiche Google à jour, informations claires pour vos patients. Audit gratuit.",
+    seoDescription: "Site internet pour médecins et cabinets médicaux : prise de rendez-vous en ligne, fiche Google à jour, infos claires. Appel de 15 min offert.",
     nom: 'Cabinet médical',
     nomPluriel: 'Cabinets médicaux',
     icon: 'Stethoscope',
@@ -116,7 +116,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['site-internet-artisan-depannage-qui-fait-appeler', 'mes-google-ads-ne-rapportent-rien', 'je-ne-recois-plus-les-demandes-de-mon-site'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne'],
     seoTitle: "Artisan BTP : trouver des chantiers en direct",
-    seoDescription: "Artisans BTP : trouvez des chantiers sans dépendre des plateformes. Site avec vos réalisations, référencement local et Google Ads. Audit gratuit de 30 min.",
+    seoDescription: "Artisans BTP : trouvez des chantiers sans dépendre des plateformes. Site avec vos réalisations, SEO local et Google Ads. Appel de 15 min offert.",
     nom: 'Artisan BTP',
     nomPluriel: 'Artisans BTP',
     icon: 'Hammer',
@@ -162,7 +162,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['fiche-google-suspendue-ou-invisible', 'avis-google-negatif-ou-faux-que-faire', 'mon-site-n-apparait-plus-sur-google'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne', 'automatisation-marketing'],
     seoTitle: "Marketing digital pour commerce de proximité",
-    seoDescription: "Marketing digital pour commerces de proximité : site vitrine ou boutique en ligne, fiche Google à jour, clients qui reviennent. Audit gratuit de 30 min.",
+    seoDescription: "Marketing digital pour commerces de proximité : site vitrine ou boutique en ligne, fiche Google à jour, clients qui reviennent. Appel de 15 min offert.",
     nom: 'Commerce de proximité',
     nomPluriel: 'Commerces de proximité',
     icon: 'ShoppingBag',
@@ -183,7 +183,7 @@ export const secteurs: SecteurData[] = [
     faqs: [
       {
         question: 'Est-ce que ça vaut le coup d\'ouvrir une boutique en ligne pour un petit commerce ?',
-        reponse: 'Absolument, et c\'est même urgent. Les Français cherchent en ligne avant d\'aller en boutique. Un site simple avec votre catalogue, vos horaires et la possibilité de commander en click & collect peut représenter 15 à 30% de chiffre d\'affaires supplémentaire en moins d\'un an.',
+        reponse: 'Absolument, et c\'est même urgent. Les Français cherchent en ligne avant d\'aller en boutique. Un site simple avec votre catalogue, vos horaires et la possibilité de commander en click & collect permet à vos clients de vous trouver et de commander.',
       },
       {
         question: 'Comment rivaliser avec Amazon en tant que petit commerce ?',
@@ -208,7 +208,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['un-concurrent-apparait-sur-mon-nom', 'nouveau-site-invisible-sur-google', 'je-paie-une-agence-sans-resultat'],
     services: ['creation-site-web', 'seo'],
     seoTitle: "Site internet et référencement avocat",
-    seoDescription: "Site internet et référencement pour cabinets d'avocats : un site sobre, des pages par domaine de droit, des demandes qualifiées. Audit gratuit de 30 min.",
+    seoDescription: "Site internet et référencement pour cabinets d'avocats : un site sobre, des pages par domaine de droit, des demandes qualifiées. Appel de 15 min offert.",
     nom: 'Cabinet juridique',
     nomPluriel: 'Cabinets juridiques',
     icon: 'Scale',
@@ -241,7 +241,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien de temps pour voir des résultats SEO pour un cabinet juridique ?',
-        reponse: 'Le SEO pour un cabinet juridique est modérément concurrentiel selon les spécialités. En 4 à 6 mois de travail régulier (optimisation du site + articles de blog + netlinking), vous pouvez atteindre la première page Google pour vos mots-clés cibles dans votre ville.',
+        reponse: 'Le SEO pour un cabinet juridique est modérément concurrentiel selon les spécialités. Il demande un travail régulier (optimisation du site, articles de blog, netlinking). Je ne garantis ni la première place ni un nombre de visites.',
       },
       {
         question: 'Comment protéger la confidentialité des échanges sur mon site ?',
@@ -254,7 +254,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['un-concurrent-apparait-sur-mon-nom', 'mes-google-ads-ne-rapportent-rien', 'mon-site-est-lent-sur-mobile'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne'],
     seoTitle: "Site internet et marketing digital immobilier",
-    seoDescription: "Site internet et marketing digital pour agences immobilières : recherche de biens, pages d'estimation, référencement local. Audit gratuit de 30 min.",
+    seoDescription: "Site internet et marketing digital pour agences immobilières : recherche de biens, pages d'estimation, référencement local. Appel de 15 min offert.",
     nom: 'Agence immobilière',
     nomPluriel: 'Agences immobilières',
     icon: 'Home',
@@ -300,7 +300,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['avis-google-negatif-ou-faux-que-faire', 'fiche-google-suspendue-ou-invisible', 'je-ne-recois-plus-les-demandes-de-mon-site'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne', 'automatisation-marketing'],
     seoTitle: "Marketing et publicité garage automobile",
-    seoDescription: "Marketing et publicité pour garages automobiles : site avec prise de rendez-vous, référencement local, rappels d'entretien. Audit gratuit de 30 min.",
+    seoDescription: "Marketing et publicité pour garages automobiles : site avec prise de rendez-vous, référencement local, rappels d'entretien. Appel de 15 min offert.",
     nom: 'Garage automobile',
     nomPluriel: 'Garages automobiles',
     icon: 'Wrench',
@@ -325,11 +325,11 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Est-ce que la prise de rendez-vous en ligne est vraiment utile pour un garage ?',
-        reponse: 'Oui, 35% des prises de rendez-vous se font désormais en dehors des heures d\'ouverture. Un système de réservation en ligne disponible 24h/24 capte ces clients qui, autrement, iraient chez un concurrent plus accessible. C\'est aussi un gain de temps pour votre secrétariat.',
+        reponse: 'Oui, des clients veulent réserver en dehors des heures d\'ouverture. Un système de réservation en ligne disponible 24h/24 capte ces clients qui, autrement, iraient chez un concurrent plus accessible. C\'est aussi un gain de temps pour votre secrétariat.',
       },
       {
         question: 'Comment fidéliser mes clients pour l\'entretien annuel ?',
-        reponse: 'Je mets en place des rappels automatiques par email ou SMS : "Il y a un an, vous avez fait votre révision chez nous. Votre prochain contrôle technique est dans 3 mois." Ces rappels automatisés ont un taux d\'ouverture de 40%+ et génèrent des réservations sans effort de votre part.',
+        reponse: 'Je mets en place des rappels automatiques par email ou SMS : "Il y a un an, vous avez fait votre révision chez nous. Votre prochain contrôle technique est dans 3 mois." Ces rappels partent tout seuls, au bon moment, sans effort de votre part.',
       },
       {
         question: 'Comment me différencier des grandes chaînes comme Norauto ou Midas ?',
@@ -346,7 +346,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['avis-google-negatif-ou-faux-que-faire', 'fiche-google-suspendue-ou-invisible', 'mon-site-est-lent-sur-mobile'],
     services: ['creation-site-web', 'seo', 'community-management', 'automatisation-marketing'],
     seoTitle: "Site internet coiffeur et institut de beauté",
-    seoDescription: "Site internet pour coiffeurs et instituts de beauté : réservation en ligne, fiche Google soignée, réseaux sociaux qui remplissent l'agenda. Audit gratuit.",
+    seoDescription: "Site internet pour coiffeurs et instituts de beauté : réservation en ligne, fiche Google soignée, réseaux sociaux actifs. Appel de 15 min offert.",
     nom: 'Salon de beauté',
     nomPluriel: 'Salons de beauté',
     icon: 'Sparkles',
@@ -367,7 +367,7 @@ export const secteurs: SecteurData[] = [
     faqs: [
       {
         question: 'Comment réduire les no-shows dans mon salon ?',
-        reponse: 'La combinaison la plus efficace est : confirmation automatique par email à la réservation + SMS de rappel 24h avant + SMS de rappel 2h avant. Cette séquence réduit les no-shows de 70 à 80% selon les salons. Je mets en place ce système automatisé qui ne nécessite aucune action de votre part.',
+        reponse: 'La combinaison la plus efficace est : confirmation automatique par email à la réservation + SMS de rappel 24h avant + SMS de rappel 2h avant. Cette séquence aide à limiter les no-shows. Je mets en place ce système automatisé qui ne nécessite aucune action de votre part.',
       },
       {
         question: 'Quelle plateforme de réservation en ligne choisir pour un salon de beauté ?',
@@ -375,7 +375,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Instagram est-il vraiment indispensable pour un salon de beauté ?',
-        reponse: 'Oui, Instagram est le canal numéro 1 pour les salons de beauté. 80% des décisions de réservation sont influencées par des photos de réalisations vues sur Instagram. Je vous aide à créer un feed cohérent et attractif, et à utiliser les Reels pour toucher de nouveaux clients.',
+        reponse: 'Oui, Instagram compte pour les salons de beauté : les photos de réalisations aident vos clients à choisir. Je vous aide à créer un feed cohérent et attractif, et à utiliser les Reels pour toucher de nouveaux clients.',
       },
       {
         question: 'Comment attirer de nouveaux clients dans mon salon grâce au digital ?',
@@ -392,7 +392,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['nouveau-site-invisible-sur-google', 'je-paie-une-agence-sans-resultat', 'un-concurrent-apparait-sur-mon-nom'],
     services: ['creation-site-web', 'seo'],
     seoTitle: "Site internet et marketing expert-comptable",
-    seoDescription: "Site internet et marketing pour experts-comptables : présentation des missions, référencement local, demandes d'entrepreneurs qualifiées. Audit gratuit.",
+    seoDescription: "Site internet et marketing pour experts-comptables : vos missions, référencement local, demandes d'entrepreneurs. Appel de 15 min offert.",
     nom: 'Cabinet comptable',
     nomPluriel: 'Cabinets comptables',
     icon: 'BarChart3',
@@ -425,7 +425,7 @@ export const secteurs: SecteurData[] = [
       },
       {
         question: 'Combien de temps pour avoir les premiers résultats SEO pour un cabinet comptable ?',
-        reponse: 'Le SEO pour un cabinet comptable est modérément concurrentiel selon les villes. En 4 à 6 mois de travail régulier, vous pouvez atteindre la première page pour "expert-comptable [votre ville]". Les mots-clés de niche (secteurs spécifiques) sont souvent plus rapides à positionner.',
+        reponse: 'Le SEO pour un cabinet comptable est modérément concurrentiel selon les villes. Il demande un travail régulier sur des requêtes comme "expert-comptable [votre ville]", et je ne garantis ni la première place ni un nombre de visites. Les mots-clés de niche (secteurs spécifiques) sont souvent plus rapides à positionner.',
       },
       {
         question: 'Est-ce que le digital peut remplacer le réseau pour trouver des clients ?',
@@ -438,7 +438,7 @@ export const secteurs: SecteurData[] = [
     problemesLies: ['je-ne-recois-plus-les-demandes-de-mon-site', 'mes-google-ads-ne-rapportent-rien', 'mon-site-n-apparait-plus-sur-google'],
     services: ['creation-site-web', 'seo', 'publicite-en-ligne'],
     seoTitle: "Marketing digital pour entreprise de transport",
-    seoDescription: "Marketing digital pour entreprises de transport : site professionnel, formulaire de devis détaillé, référencement B2B. Audit gratuit de 30 min.",
+    seoDescription: "Marketing digital pour entreprises de transport : site professionnel, formulaire de devis détaillé, référencement B2B. Appel de 15 min offert.",
     nom: 'Entreprise de transport',
     nomPluriel: 'Entreprises de transport',
     icon: 'Truck',

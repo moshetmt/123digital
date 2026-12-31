@@ -99,7 +99,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Votre fiche a disparu ?',
       texte:
-        'Pendant l’audit gratuit de 30 minutes, je regarde l’état de votre fiche, ce qui sort des consignes et l’ordre dans lequel corriger avant tout appel.',
+        'Pendant un appel de 15 min offert, vous me décrivez l’état de votre fiche et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : https://support.google.com/business/answer/7091?hl=fr (pertinence, distance, proéminence ; avis ; aucun classement contre rémunération)
     // source : https://support.google.com/business/answer/3038177?hl=fr (catégories : le moins possible, le plus précis, ce que l’établissement EST)

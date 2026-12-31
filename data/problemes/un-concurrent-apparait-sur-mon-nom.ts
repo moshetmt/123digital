@@ -79,7 +79,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Savoir ce qui sort vraiment sur votre nom',
       texte:
-        'Lors d’un audit gratuit de 30 minutes, je regarde avec vous ce que Google affiche sur votre nom, d’où vient ce qui vous gêne, et si une action vaut son coût.',
+        'Lors d’un appel de 15 min offert, vous me décrivez ce que Google affiche sur votre nom et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : C:\projet site\ads-os\clients\123digital\06-reports\2026-08-28-bilan-situation.md (section 2 : requête de marque « 123 digital » en position 11, site pas premier sur son propre nom)
     // source : C:\projet site\ads-os\clients\123digital\ETAT.md (fiche Google existante mais vide au relevé du 20/08)

@@ -1,10 +1,10 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { projects, type PortfolioProject } from '@/data/portfolio'
+import { getProjects, type PortfolioProject } from '@/data/portfolio'
 import { t, type Locale } from '@/lib/i18n'
 
-function ProjectCard({ project, stepsLabel }: { project: PortfolioProject; stepsLabel: string }) {
+function ProjectCard({ project, stepsLabel, lang }: { project: PortfolioProject; stepsLabel: string; lang: Locale }) {
   const raw = project.url ? project.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') : null
   // Un compte Instagram s'affiche en @pseudo, pas en URL complète.
   const domain = raw?.startsWith('instagram.com/') ? `@${raw.split('/')[1]}` : raw
@@ -21,7 +21,7 @@ function ProjectCard({ project, stepsLabel }: { project: PortfolioProject; steps
           <div className="relative" style={{ aspectRatio: '16 / 10' }}>
             <Image
               src={project.screenshot}
-              alt={`${project.title} : ${project.category}, réalisé par 123 Digital`}
+              alt={lang === 'en' ? `${project.title}: ${project.category}, by 123 Digital` : `${project.title} : ${project.category}, réalisé par 123 Digital`}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
               style={{ objectFit: 'cover', objectPosition: 'top center' }}
@@ -112,8 +112,8 @@ export function Portfolio({ lang = 'fr' }: { lang?: Locale }) {
         {/* Sur téléphone : carrousel horizontal (4 cartes empilées = 5 écrans).
             À partir de sm : grille. */}
         <div className="carrousel-masque flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-px-6 -mx-6 px-6 pb-10 -mb-8 sm:grid sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 sm:gap-4 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 sm:mb-0">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} stepsLabel={d.steps} />
+          {getProjects(lang).map((project) => (
+            <ProjectCard key={project.id} project={project} stepsLabel={d.steps} lang={lang} />
           ))}
         </div>
       </div>

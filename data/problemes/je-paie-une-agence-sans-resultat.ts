@@ -86,7 +86,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Faire lire vos comptes par quelqu’un qui n’a rien à vous vendre dessus',
       texte:
-        'Lors d’un audit gratuit de 30 minutes, je regarde avec vous les accès, l’historique et le dernier rapport reçu. Vous repartez avec ce qui est fait, ce qui ne l’est pas, et les questions à poser.',
+        'Lors d’un appel de 15 min offert, vous me décrivez la situation et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : questions construites à partir des vérifications sourcées plus haut (niveaux d'accès Google Ads, rôles Business Profile, propriétaires Search Console, titulaire Afnic, historique des modifications, application automatique, ordre CPA > conv > CTR > CPC)
     {

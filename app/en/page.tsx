@@ -15,7 +15,7 @@ import { BASE_URL as BU } from '@/lib/schema'
 import { languesPour } from '@/data/hreflang'
 
 const TITLE = '123 Digital Lyon · Digital Growth Expert for SMEs'
-const DESCRIPTION = 'Maurice Timsit, digital consultant in Lyon: SEO, web design, online advertising and automation for SMEs. Free 30-min audit.'
+const DESCRIPTION = 'Maurice Timsit, digital consultant in Lyon: SEO, web design, online advertising and automation for SMEs. Free 15-minute call.'
 
 export const metadata: Metadata = {
   title: TITLE,

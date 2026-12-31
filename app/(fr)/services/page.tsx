@@ -34,8 +34,8 @@ const serviceDetails = [
   },
   {
     id: 'publicite-en-ligne',
-    tagline: 'Clients qualifiés dès la première semaine',
-    pour: 'PME qui veulent des résultats rapides et mesurables, avec un ROI clair',
+    tagline: 'Des campagnes ciblées et mesurées',
+    pour: 'PME qui veulent lancer des campagnes et en mesurer les résultats',
     inclus: ['Google Ads Search et Display', 'Meta Ads (Facebook + Instagram)', 'Ciblage géolocalisé', 'A/B testing créatifs', 'Reporting hebdomadaire'],
   },
   {

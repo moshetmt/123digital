@@ -17,7 +17,7 @@ const cardCopyFR: Record<string, CardCopy> = {
 }
 
 const cardCopyEN: Record<string, CardCopy> = {
-  'seo':                      { shortDesc: "Customers find you at the top of Google.", chips: ['Google', 'Local pages', 'Reviews'] },
+  'seo':                      { shortDesc: "Customers find you on Google.", chips: ['Google', 'Local pages', 'Reviews'] },
   'publicite-en-ligne':       { shortDesc: "Every ad euro is measured in calls.", chips: ['Google Ads', 'Meta Ads', 'ROI tracked'] },
   'community-management':     { shortDesc: "Your social channels stay alive every week.", chips: ['Instagram', 'Facebook', 'LinkedIn'] },
   'creation-site-web':        { shortDesc: "Your website makes the phone ring.", chips: ['Online quote', 'Mobile first', 'Fast'] },

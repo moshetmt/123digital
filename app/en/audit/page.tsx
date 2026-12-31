@@ -5,8 +5,8 @@ import { CTA } from '@/components/sections/CTA'
 import { languesPour } from '@/data/hreflang'
 import { PageHeroEn } from '@/components/sections/PageHeroEn'
 
-const TITLE = 'Free Digital Audit · 123 Digital Lyon'
-const DESCRIPTION = 'Request your free 30-minute digital audit with Maurice Timsit. No commitment, just a concrete action plan.'
+const TITLE = 'Free 15-Minute Call · 123 Digital Lyon'
+const DESCRIPTION = 'Book a free 15-minute call with Maurice Timsit, digital consultant in Lyon. No commitment.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,13 +22,13 @@ export default function AuditPageEN() {
   return (
     <>
       <PageHeroEn
-        kicker='Free audit'
-        title='A free 30-minute audit of your digital presence'
-        intro='A structured look at where your business stands online: what people search for, what your site answers today, and where the gap between the two is costing you customers. You leave with the three changes worth making first, in writing, whether or not you work with me afterwards.'
+        kicker='Free call'
+        title='A free 15-minute call about your digital presence'
+        intro='Tell me where your business stands online and where you are stuck. In 15 minutes I tell you which next step makes sense, including none at all.'
         points={[
-          'Leave your details in the form: I call you back within 24 hours and we set a time for the 30 minutes.',
+          'Leave your details in the form: I call you back within 24 hours and we set a time for the 15 minutes.',
           'No commitment and no sales script.',
-          'A written summary you can hand to anyone, including another agency.',
+          'You leave knowing which next step fits your case.',
         ]}
       />
       <CTA lang="en" />

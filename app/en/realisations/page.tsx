@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { PageBanner, BannerCta, BannerCtaLine } from '@/components/sections/PageBanner'
 import { Breadcrumb } from '@/components/layout/Breadcrumb'
 import { BASE_URL, breadcrumbSchema, localBusinessSchema } from '@/lib/schema'
-import { projects } from '@/data/portfolio'
+import { getProjects } from '@/data/portfolio'
 import { t } from '@/lib/i18n'
 import { languesPour } from '@/data/hreflang'
 import { CTA } from '@/components/sections/CTA'
@@ -79,7 +79,7 @@ export default function CaseStudiesPage() {
           <p className="mb-8" style={{ color: 'var(--ink-2)', maxWidth: '55ch' }}>{d.caseStudiesPage.sectionSub}</p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5 gap-4">
-            {projects.map((project) => {
+            {getProjects('en').map((project) => {
               const domain = project.url ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : null
               return (
                 <article

@@ -30,7 +30,7 @@ export default function BlogPageEN() {
       <PageHeroEn
         kicker="Blog"
         title="Guides and articles, in French for now"
-        intro="The articles are written in French and translated one by one. In the meantime, the free 30-minute audit answers the same questions, live."
+        intro="The articles are written in French and translated one by one. In the meantime, bring your questions to a free 15-minute call."
       />
       {/* Formulaire — composant unique CTA.tsx, partage par tout le site */}
       <CTA lang="en" />

@@ -32,7 +32,7 @@ export const homeFaqsEN: FAQ[] = [
   {
     question: 'How much does working with 123 Digital cost?',
     answer:
-      'Every project is unique, so the price is set during the free audit, before any commitment. Work ranges from one-off projects to monthly retainers for ongoing support. The 30-minute audit is completely free with no commitment.',
+      'Every project is unique, so you get the price on a call, before any commitment. Work ranges from one-off projects to monthly retainers for ongoing support. The first 15-minute call is free, with no commitment.',
   },
   {
     question: 'How long before I see SEO results?',
@@ -45,9 +45,9 @@ export const homeFaqsEN: FAQ[] = [
       'No, and that is actually a strength. I have worked with clients across more than 12 different sectors (trades, B2B, e-commerce, self-employed professionals, hospitality…). Each sector has its own specifics, which I factor in from the audit to tailor the strategy to your actual market.',
   },
   {
-    question: 'What happens during the free digital audit?',
+    question: 'What happens during the free 15-minute call?',
     answer:
-      'The audit takes place over video call, lasts 30 minutes and covers the key pillars of your digital presence: website (performance, SEO, UX), Google visibility, social media, and quick-win growth opportunities. You leave with a concrete action plan, whether you work with me afterwards or not.',
+      'We talk about your business and what you need. I tell you which kind of help fits your situation, or none at all. No commitment.',
   },
   {
     question: 'Do you work with businesses outside of Lyon?',

@@ -10,7 +10,7 @@ import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
 const TITLE = 'Automatisation Marketing PME · Gagnez 5h/semaine'
-const DESCRIPTION = 'Automatisez vos emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon par Maurice Timsit. Audit gratuit.'
+const DESCRIPTION = 'Automatisez emails, CRM et relances clients pour générer des leads 24h/24. Automatisation marketing pour PME à Lyon. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -59,7 +59,7 @@ const pricingTiers = [
   },
   {
     label: 'Pack Croissance',
-    desc: 'Système complet : nurturing multi-étapes, CRM configuré, intégrations entre vos outils, funnels de conversion et tableau de bord GA4. ROI généralement visible en moins de 3 mois.',
+    desc: 'Système complet : nurturing multi-étapes, CRM configuré, intégrations entre vos outils, funnels de conversion et tableau de bord GA4.',
     delay: 'Opérationnel en 3 à 4 semaines',
   },
   {

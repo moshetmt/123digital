@@ -142,7 +142,7 @@ export const projetsEN: Record<string, Pick<PortfolioProject, 'category' | 'sect
     category: 'Web build + SEO + Logo',
     sector: 'Tourism · Lyon',
     description: 'Name, logo and a four-language website for a guide who shows Jewish Lyon to families visiting from abroad.',
-    results: 'A first request for a stay from Google the day after launch, with no advertising',
+    results: 'A first trip enquiry through Google the day after launch, with no advertising',
     metric: 'Enquiry the very next day',
     tags: ['Web build', 'SEO', 'Logo', 'Lyon'],
   },

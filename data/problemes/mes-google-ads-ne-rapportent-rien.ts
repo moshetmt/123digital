@@ -160,12 +160,12 @@ export const page: PageProbleme = {
       texte:
         'Les enchères automatiques de Google apprennent à partir des conversions. En dessous d’environ 30 conversions par mois et par campagne, elles n’ont pas assez de signal. Découper un petit budget en une campagne par ville ou par prestation divise ce signal d’autant. Pour un budget d’artisan, sous 3 000 € par mois, je construis une campagne par ligne de service, sur une zone unique. Sur le compte du chauffagiste, 3 annonces sur 20 produisaient 31 des 33 conversions du mois, et 43 % de la dépense n’avait ramené que 2 conversions. Le compte tenait sur trois annonces : le reste diluait le budget. Dernier réflexe de lecture : je lis la veille le lendemain, jamais la journée en cours, et je tire le détail jour par jour. Sur ce compte, une perte d’affichage pour budget de 1,56 % en moyenne sur quatre jours cachait 51,5 % sur la seule journée décisive.',
     },
-    // source : app/(fr)/audit-gratuit/page.tsx (appel de 15 min offert, sans engagement, pour choisir la consultation)
+    // source : app/(fr)/audit-gratuit/page.tsx (appel de 15 min offert) et data/consultations.ts (audit Google Ads : livrables et délai)
     {
       type: 'h2',
       titre: 'Ce que vous recevez d’un audit Google Ads',
       texte:
-        'L’appel de 15 min est offert et sans engagement. Vous n’avez rien à préparer : vous me décrivez vos campagnes et ce qui ne rapporte pas, et je vous dis quelle consultation convient, ou aucune.',
+        'Mon audit Google Ads est une consultation à prix fixe : un document écrit, classé par argent perdu, la liste des changements dans l’ordre et une restitution de 45 min en visio. J’ai un accès en lecture seule, je ne modifie rien dans votre compte. Un appel de 15 min offert permet de vérifier que c’est la bonne formule, et d’en connaître le prix.',
     },
     // source : app/(fr)/services/publicite-en-ligne/page.tsx (honoraires de gestion annoncés à l’appel, budget médias recommandé de 500 à 1 000 €/mois en sus)
     {
@@ -195,7 +195,7 @@ export const page: PageProbleme = {
         {
           question: 'Combien coûte un audit Google Ads, et combien de temps dure-t-il ?',
           reponse:
-            'L’appel de 15 min est offert et sans engagement. Il sert à comprendre votre besoin et à choisir la bonne consultation, à prix fixe. La gestion du compte, si vous me la confiez ensuite, se paie en honoraires mensuels, hors budget médias ; je vous en donne le montant avant tout engagement.',
+            'L’audit Google Ads est une consultation à prix fixe, livrée sous 5 jours ouvrés, avec une restitution de 45 min en visio. Son prix se donne à l’appel : 15 minutes offertes, sans engagement, servent à vérifier que c’est la bonne formule. La gestion du compte, si vous me la confiez ensuite, se paie en honoraires mensuels, hors budget médias ; je vous en donne le montant avant tout engagement.',
         },
         {
           question: 'Pourquoi Google Ads affiche 0 conversion alors que j’ai reçu des appels ?',

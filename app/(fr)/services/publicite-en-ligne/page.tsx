@@ -207,7 +207,7 @@ export default function PubliciteEnLignePage() {
                 { label: 'Réalisation : les annonces de Clim69', href: '/realisations/clim69' },
                 { label: 'Combiner avec le SEO pour durer', href: '/services/seo' },
                 { label: 'Un site qui convertit vos clics', href: '/services/creation-site-web' },
-                { label: 'Audit de vos campagnes existantes', href: '/audit-gratuit' },
+                { label: 'Réserver 15 min offertes', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
               ]
               return liens.map((link, i) => (

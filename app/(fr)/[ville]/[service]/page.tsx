@@ -230,10 +230,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 123 Digital » depassait 60 caracteres et Google coupait la marque. On garde
   // le service et la ville, qui sont ce que la requete contient.
   const title = `${service.title} à ${ville.nom} | 123 Digital`
-  // 155 caractères au plus : la description du service saute quand elle ne tient pas.
-  const debut = `Maurice Timsit, expert en ${service.title.toLowerCase()} à ${ville.nom}.`
-  const complete = `${debut} ${service.description} Appel de 15 min offert.`
-  const description = complete.length <= 155 ? complete : `${debut} Appel de 15 min offert, sans engagement.`
+  const description = `Maurice Timsit, expert en ${service.title.toLowerCase()} à ${ville.nom}. ${service.shortDesc} Appel de 15 min offert.`
 
   return {
     title,

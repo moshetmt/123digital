@@ -164,6 +164,10 @@ export default function ConsultantIaLyonPage() {
               </div>
             ))}
           </div>
+          <p className="text-base leading-relaxed mt-8 max-w-3xl" style={{ color: 'var(--ink-2)' }}>
+            Vous dirigez l&apos;entreprise et vous voulez apprendre vous-même&nbsp;? Voyez la{' '}
+            <Link href="/formation-claude-lyon" className="underline font-bold">formation Claude pour dirigeants</Link>.
+          </p>
         </div>
       </section>
 

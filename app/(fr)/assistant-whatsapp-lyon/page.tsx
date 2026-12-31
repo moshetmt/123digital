@@ -287,7 +287,8 @@ export default function AssistantWhatsappLyonPage() {
           ))}
         </div>
         <p className="mt-8" style={pStyle}>
-          Un autre besoin ? Voyez <Link href="/consultant-ia-lyon" className="underline font-bold">consultant IA à Lyon</Link>.
+          Un autre besoin ? Voyez <Link href="/consultant-ia-lyon" className="underline font-bold">consultant IA à Lyon</Link>. Vos demandes
+          arrivent plutôt par mail ? Voyez <Link href="/agent-ia-lyon" className="underline font-bold">agent IA pour PME</Link>.
         </p>
       </Bloc>
 

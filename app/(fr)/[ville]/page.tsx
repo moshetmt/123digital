@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // Ici on garde ce que la requete contient vraiment, « consultant digital »
   // plus le nom de la ville, et rien de plus.
   const title = `Consultant digital à ${ville.nom} | 123 Digital`
-  const description = `Maurice Timsit, expert en croissance digitale à ${ville.nom} : création de site web, SEO, Google Ads et automatisation pour PME. Audit gratuit 30 min, sans engagement.`
+  const description = `Maurice Timsit, expert en croissance digitale à ${ville.nom} : site web, SEO, Google Ads et automatisation pour PME. Appel de 15 min offert.`
 
   return {
     title,
@@ -63,7 +63,7 @@ export default async function VillePage({ params }: PageProps) {
     },
     {
       question: `Combien coûte un consultant digital à ${ville.nom} ?`,
-      answer: `Les tarifs dépendent des missions et se donnent à l'appel, avant tout engagement. Un audit digital est gratuit chez 123 Digital. La création de site se chiffre au projet ; SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
+      answer: `Les tarifs dépendent des missions et se donnent à l'appel, avant tout engagement. Un appel de 15 min est offert chez 123 Digital. La création de site se chiffre au projet ; SEO et gestion de campagnes sont proposés en accompagnement mensuel. Contactez-moi pour un devis personnalisé.`,
     },
     {
       question: `Quel est le délai pour voir des résultats en SEO à ${ville.nom} ?`,

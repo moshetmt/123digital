@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { t, type Locale } from '@/lib/i18n'
 import { getServices } from '@/data/services'
-import { projects } from '@/data/portfolio'
+import { getProjects } from '@/data/portfolio'
 import { villesARA, villesFrance } from '@/data/villes'
 import { estIndexable } from '@/data/indexation'
 import { CHIP_VILLES } from '@/components/sections/Zones'
@@ -103,7 +103,7 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
     >
       <div className="mx-auto footer-grid" style={{ maxWidth: '1280px' }}>
         {/* Brand + signature + tagline */}
-        <div className="flex flex-col gap-3" style={{ gridColumn: 'span 2' }}>
+        <div className="footer-marque flex flex-col gap-3">
           <Link href={lang === 'en' ? '/en' : '/'} aria-label="123digital" className="w-fit">
             <Image src="/logo/logotype-nuit.svg" alt="123digital" width={140} height={29} style={{ height: 28, width: 'auto' }} unoptimized />
           </Link>
@@ -156,8 +156,8 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
           <h3 style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--vert-1)', marginBottom: '0.7rem' }}>
             {d.resultsTitle}
           </h3>
-          <ul className="flex flex-col gap-2">
-            {projects.map((project) => (
+          <ul className="footer-resultats">
+            {getProjects(lang).map((project) => (
               <li key={project.id}>
                 <Link href={`${base}/realisations`} className="footer-link" style={{ color: 'var(--vert-1)', fontSize: '0.85rem' }}>
                   {project.title}
@@ -220,9 +220,12 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
       <style>{`
         .footer-grid {
           display: grid;
-          grid-template-columns: 2fr 1fr 1fr 1fr;
+          grid-template-columns: 1.6fr 1fr 2fr 1fr;
           gap: 2.25rem;
         }
+        /* La colonne la plus longue passe sur deux colonnes : sinon un grand vide à côté. */
+        .footer-resultats { columns: 2; column-gap: 1.5rem; }
+        .footer-resultats li { break-inside: avoid; margin-bottom: 0.5rem; }
         .footer-link { display: inline-flex; align-items: center; min-height: 28px; transition: color 0.15s ease; }
         .footer-link:hover { color: var(--cream) !important; }
         .social-icon {
@@ -233,6 +236,8 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
         .social-icon:hover { color: var(--cream) !important; }
         @media (max-width: 900px) {
           .footer-grid { grid-template-columns: 1fr 1fr; }
+          .footer-marque { grid-column: 1 / -1; }
+          .footer-resultats { columns: 1; }
         }
         @media (max-width: 560px) {
           .footer-grid { grid-template-columns: 1fr; }

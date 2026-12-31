@@ -133,7 +133,7 @@ export default function CommunityManagementPage() {
         sub="Vos réseaux sociaux gérés par un expert. Contenu régulier, stratégie orientée conversion plutôt que likes. Une communauté locale qui vous reconnaît et vous recommande."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit réseaux gratuit</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/publicite-en-ligne">Ajouter Meta Ads</BannerCtaLine>
           </>
         }
@@ -201,7 +201,7 @@ export default function CommunityManagementPage() {
                 { label: 'Booster vos posts avec Meta Ads', href: '/services/publicite-en-ligne' },
                 { label: 'Créer une identité visuelle cohérente', href: '/services/branding' },
                 { label: 'Automatiser vos séquences de suivi', href: '/services/automatisation-marketing' },
-                { label: 'Demander un audit de vos réseaux', href: '/audit-gratuit' },
+                { label: 'Réserver 15 min offertes', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
               ]
               return liens.map((link, i) => (

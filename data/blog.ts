@@ -39,7 +39,7 @@ export const articles: BlogArticle[] = [
     contenu: [
       {
         type: 'intro',
-        texte: 'Quand un client cherche "plombier Lyon" ou "restaurant Annecy" sur Google, il choisit l\'un des 3 premiers résultats dans 75% des cas. Si votre entreprise n\'apparaît pas là, vous perdez des clients chaque jour sans le savoir. Ce guide vous explique comment changer ça, étape par étape, sans jargon technique.',
+        texte: 'Quand un client cherche "plombier Lyon" ou "restaurant Annecy" sur Google, il choisit souvent parmi les premiers résultats. Si votre entreprise n\'apparaît pas là, vous perdez des clients chaque jour sans le savoir. Ce guide vous explique comment changer ça, étape par étape, sans jargon technique.',
       },
       {
         type: 'h2',
@@ -140,7 +140,7 @@ export const articles: BlogArticle[] = [
           },
           {
             question: 'Le SEO local fonctionne-t-il sur mobile ?',
-            reponse: 'Oui, et c\'est même là où il est le plus important. 70% des recherches locales se font sur mobile, et les "recherches de proximité" (avec les mots "près de moi" ou basées sur la géolocalisation) explosent chaque année. Votre site doit être parfaitement mobile-first.',
+            reponse: 'Oui, et c\'est même là où il est le plus important. Les recherches locales se font souvent sur mobile, et les "recherches de proximité" (avec les mots "près de moi" ou basées sur la géolocalisation) en font partie. Votre site doit être parfaitement mobile-first.',
           },
           {
             question: 'Ai-je besoin d\'un site web pour le SEO local ?',
@@ -540,7 +540,7 @@ export const articles: BlogArticle[] = [
       {
         type: 'h2',
         titre: 'Pourquoi Google Business Profile est indispensable pour une PME locale',
-        texte: 'Google Business Profile (GBP, anciennement Google My Business) est un outil gratuit de Google qui permet à votre entreprise d\'apparaître dans le Pack Local (les 3 résultats avec carte), sur Google Maps et dans les résultats de recherche classiques. 46% des recherches Google ont une intention locale, et 78% des recherches locales sur mobile aboutissent à un achat dans les 24 heures. Pour une PME qui vit de sa clientèle de proximité, c\'est le levier le plus rentable qui existe.',
+        texte: 'Google Business Profile (GBP, anciennement Google My Business) est un outil gratuit de Google qui permet à votre entreprise d\'apparaître dans le Pack Local (les 3 résultats avec carte), sur Google Maps et dans les résultats de recherche classiques. Vos clients y cherchent une adresse près de chez eux. Pour une PME qui vit de sa clientèle de proximité, c\'est un levier à travailler en priorité.',
       },
       {
         type: 'liste',
@@ -579,7 +579,7 @@ export const articles: BlogArticle[] = [
         items: [
           'Description de l\'entreprise (750 caractères max) : décrivez vos services, votre zone et votre spécialité. Intégrez naturellement vos mots-clés sans forcer.',
           'Horaires d\'ouverture : à jour, y compris les jours fériés et horaires exceptionnels. Les fiches avec horaires incorrects perdent la confiance des utilisateurs et de Google.',
-          'Photos : minimum 10 photos de qualité (façade, intérieur, équipe, réalisations). Les fiches avec plus de 10 photos reçoivent 42% de demandes d\'itinéraire en plus.',
+          'Photos : minimum 10 photos de qualité (façade, intérieur, équipe, réalisations). Elles aident le client à se décider avant de venir.',
           'Services et produits : listez chaque service avec un prix indicatif si possible. Google utilise ces informations pour afficher votre fiche sur des recherches spécifiques.',
           'Attributs : accessibilité, Wi-Fi, parking, paiement, etc. En 2026, Google a ajouté des attributs de durabilité et d\'accessibilité qui renforcent la confiance.',
           'Lien de prise de rendez-vous : si vous avez un formulaire en ligne, ajoutez le lien. Ça réduit la friction entre découverte et conversion.',
@@ -681,7 +681,7 @@ export const articles: BlogArticle[] = [
       },
       {
         type: 'cta',
-        texte: 'Vous voulez optimiser votre fiche Google Business Profile ou améliorer votre visibilité locale ? Je vous propose un audit gratuit de 30 minutes pour identifier vos opportunités.',
+        texte: 'Vous voulez optimiser votre fiche Google Business Profile ou améliorer votre visibilité locale ? Je vous propose un appel de 15 min offert pour en parler.',
       },
       {
         type: 'resume',
@@ -799,7 +799,7 @@ export const articles: BlogArticle[] = [
       },
       {
         type: 'cta',
-        texte: 'Vous hésitez entre agence, freelance et consultant indépendant pour votre projet à Lyon ? Un audit gratuit de 30 minutes pour clarifier votre besoin réel, sans engagement.',
+        texte: 'Vous hésitez entre agence, freelance et consultant indépendant pour votre projet à Lyon ? Un appel de 15 min offert pour clarifier votre besoin, sans engagement.',
       },
       {
         type: 'resume',

@@ -118,7 +118,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Un regard extérieur sur votre compte',
       texte:
-        'Si vous voulez savoir laquelle de ces causes pèse chez vous, je regarde votre compte lors d’un audit gratuit de 30 minutes, sans engagement. Vous repartez avec la cause principale et l’ordre des corrections.',
+        'Si vous voulez savoir laquelle de ces causes pèse chez vous, parlons-en lors d’un appel de 15 min offert, sans engagement : je vous dis quelle consultation convient, ou aucune.',
     },
     // source : C:\projet site\ads-os\clients\msds18\06-reports\2026-07-21-rapport-annonces.md (C2 : CTR 23,36 %, conversion 0,37 %, campagne A 5,51 % sur 30 jours ; benchmark installation 3-7 % ; URLs vers /#formulaire)
     {
@@ -160,12 +160,12 @@ export const page: PageProbleme = {
       texte:
         'Les enchères automatiques de Google apprennent à partir des conversions. En dessous d’environ 30 conversions par mois et par campagne, elles n’ont pas assez de signal. Découper un petit budget en une campagne par ville ou par prestation divise ce signal d’autant. Pour un budget d’artisan, sous 3 000 € par mois, je construis une campagne par ligne de service, sur une zone unique. Sur le compte du chauffagiste, 3 annonces sur 20 produisaient 31 des 33 conversions du mois, et 43 % de la dépense n’avait ramené que 2 conversions. Le compte tenait sur trois annonces : le reste diluait le budget. Dernier réflexe de lecture : je lis la veille le lendemain, jamais la journée en cours, et je tire le détail jour par jour. Sur ce compte, une perte d’affichage pour budget de 1,56 % en moyenne sur quatre jours cachait 51,5 % sur la seule journée décisive.',
     },
-    // source : app/(fr)/audit-gratuit/page.tsx (audit gratuit de 30 minutes, sans engagement, appel vidéo, analyse préalable du site et du secteur, campagnes existantes analysées, trois actions prioritaires, accès aux comptes publicitaires utile mais non obligatoire)
+    // source : app/(fr)/audit-gratuit/page.tsx (appel de 15 min offert, sans engagement, pour choisir la consultation)
     {
       type: 'h2',
       titre: 'Ce que vous recevez d’un audit Google Ads',
       texte:
-        'Mon audit gratuit dure 30 minutes, en appel vidéo, sans engagement. J’analyse votre site, votre secteur et vos campagnes existantes avant l’appel, et vous n’avez rien à préparer : l’accès à vos comptes publicitaires aide sans être obligatoire. Vous repartez avec la cause principale de ce qui ne rapporte pas, l’ordre des corrections, et les trois actions prioritaires à mener. Le livrable tient en un plan court, sans jargon, que vous pouvez appliquer vous-même.',
+        'L’appel de 15 min est offert et sans engagement. Vous n’avez rien à préparer : vous me décrivez vos campagnes et ce qui ne rapporte pas, et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : app/(fr)/services/publicite-en-ligne/page.tsx (honoraires de gestion annoncés à l’appel, budget médias recommandé de 500 à 1 000 €/mois en sus)
     {
@@ -195,7 +195,7 @@ export const page: PageProbleme = {
         {
           question: 'Combien coûte un audit Google Ads, et combien de temps dure-t-il ?',
           reponse:
-            'Mon audit est gratuit, sans engagement, et tient en un appel vidéo de 30 minutes, après une analyse préalable de votre site, de votre secteur et de vos campagnes. La gestion du compte, si vous me la confiez ensuite, se paie en honoraires mensuels, hors budget médias ; je vous en donne le montant avant tout engagement.',
+            'L’appel de 15 min est offert et sans engagement. Il sert à comprendre votre besoin et à choisir la bonne consultation, à prix fixe. La gestion du compte, si vous me la confiez ensuite, se paie en honoraires mensuels, hors budget médias ; je vous en donne le montant avant tout engagement.',
         },
         {
           question: 'Pourquoi Google Ads affiche 0 conversion alors que j’ai reçu des appels ?',

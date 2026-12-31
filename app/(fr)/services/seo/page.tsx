@@ -9,8 +9,8 @@ import { FaqListe } from '@/components/sections/FaqListe'
 import { BASE_URL, serviceSchema, breadcrumbSchema } from '@/lib/schema'
 import { CTA } from '@/components/sections/CTA'
 
-const TITLE = 'SEO pour PME · Référencement naturel 1ère page Google'
-const DESCRIPTION = 'Expert SEO pour PME à Lyon : audit technique, mots-clés locaux, contenu et netlinking. Passez en 1ère page Google durablement. Audit SEO gratuit.'
+const TITLE = 'SEO pour PME · Référencement naturel sur Google'
+const DESCRIPTION = 'Expert SEO pour PME à Lyon : audit technique, mots-clés locaux, contenu et netlinking. Un travail de fond sur Google. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -121,12 +121,12 @@ export default function SeoPage() {
         illustration={{ src: "/images/illustrations/service-seo.webp", width: 800, height: 800 }}
         icone="search"
         image={{ src: '/images/services/seo.jpg', priority: true }}
-        title="SEO & référencement naturel. 1ère page Google pour votre PME."
-        highlight="1ère page Google pour votre PME."
+        title="SEO & référencement naturel. Être trouvé sur Google par vos clients."
+        highlight="Être trouvé sur Google par vos clients."
         sub="Je positionne votre PME en tête des recherches de vos clients : du trafic qualifié, durable, sans dépendre de la publicité."
         actions={
           <>
-            <BannerCta href="/audit-gratuit">Audit SEO gratuit</BannerCta>
+            <BannerCta href="/audit-gratuit">Appel de 15 min offert</BannerCta>
             <BannerCtaLine href="/services/creation-site-web">Créer d&apos;abord votre site</BannerCtaLine>
           </>
         }
@@ -205,7 +205,7 @@ export default function SeoPage() {
                 { label: 'Réalisation : le site de Mishpacha Tours', href: '/realisations/mishpacha-tours' },
                 { label: 'Compléter avec la publicité en ligne', href: '/services/publicite-en-ligne' },
                 { label: 'Votre site est optimisé ? Vérifiez', href: '/services/creation-site-web' },
-                { label: 'Demander un audit SEO gratuit', href: '/audit-gratuit' },
+                { label: 'Réserver 15 min offertes', href: '/audit-gratuit' },
                 { label: 'Consultant marketing digital à Lyon', href: '/consultant-digital-lyon' },
                 { label: 'Consultant SEO à Lyon', href: '/lyon' },
                 { label: 'Référencement IA', href: '/referencement-ia' },

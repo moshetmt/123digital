@@ -52,21 +52,21 @@ const recommendations: Record<string, Record<string, { titre: string; action: st
   visibilite: {
     default: {
       titre: 'SEO local prioritaire',
-      action: 'Audit SEO gratuit',
-      description: 'Votre principal levier est le référencement local. Je vais analyser votre positionnement actuel et identifier les 3 opportunités les plus rapides à saisir.',
+      action: 'Appel de 15 min offert',
+      description: 'Votre principal levier est le référencement local. On en parle en 15 minutes pour choisir par où commencer.',
     },
   },
   site: {
     default: {
       titre: 'Refonte & conversion',
-      action: 'Audit site gratuit',
-      description: 'Un site qui ne convertit pas est un frein à votre croissance. Je vais analyser votre site actuel et vous donner un plan de refonte priorisé.',
+      action: 'Appel de 15 min offert',
+      description: 'Un site qui ne convertit pas est un frein à votre croissance. On en parle en 15 minutes pour choisir par où commencer.',
     },
   },
   leads: {
     small: {
       titre: 'SEO + Google Business',
-      action: 'Audit gratuit',
+      action: 'Appel de 15 min offert',
       description: 'Avec un budget maîtrisé, le SEO local et l\'optimisation de votre fiche Google Business vous apporteront le meilleur ROI.',
     },
     medium: {
@@ -77,7 +77,7 @@ const recommendations: Record<string, Record<string, { titre: string; action: st
     large: {
       titre: 'Stratégie multicanale',
       action: 'Plan complet',
-      description: 'Avec ce budget, on peut déployer une stratégie complète : SEO, Ads, contenu et automatisation. Audit gratuit pour définir les priorités.',
+      description: 'Avec ce budget, on peut déployer une stratégie complète : SEO, Ads, contenu et automatisation. Appel de 15 min offert pour en parler.',
     },
     xl: {
       titre: 'Croissance accélérée',

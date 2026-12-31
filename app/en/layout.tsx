@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s',
   },
   description:
-    'Maurice Timsit, digital consultant based in Lyon: SEO, web design, online advertising and automation for SMEs. Free 30-min audit, no commitment.',
+    'Maurice Timsit, digital consultant based in Lyon: SEO, web design, online advertising and automation for SMEs. Free 15-minute call.',
   alternates: {
     canonical: `${BASE_URL}/en`,
     ...languesPour('/en'),

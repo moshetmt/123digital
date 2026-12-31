@@ -121,7 +121,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Un site de dépannage à lancer ?',
       texte:
-        'Pendant l’audit gratuit de 30 minutes, je regarde votre métier, votre zone et vos concurrents, et je vous dis quelles pages valent la peine d’être écrites.',
+        'Pendant un appel de 15 min offert, vous me décrivez votre métier et votre zone, et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : C:\projet site\ads-os\rag\sources\best-practices\elements-a-fournir-nouveau-site.md (sections 1, 2, 3, 9 et « les 4 manques qui ont réellement coûté du temps »)
     {

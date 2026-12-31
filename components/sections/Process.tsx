@@ -7,7 +7,7 @@ interface Step { title: string; desc: string }
 
 function getSteps(lang: 'fr' | 'en'): Step[] {
   if (lang === 'en') return [
-    { title: 'Discovery call',       desc: '30 minutes, free. We talk about your business, your customers, what is holding you back.' },
+    { title: 'Discovery call',       desc: '15 minutes, free. We talk about your business, your customers, what is holding you back.' },
     { title: 'Costed action plan',   desc: 'A clear quote: what, how much, when, and what it should bring in.' },
     { title: 'Implementation',       desc: 'I build, I launch, I steer. You keep running your business.' },
     { title: 'Results every month',  desc: 'A monthly update in plain language: what was done, what it brought in.' },

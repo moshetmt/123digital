@@ -135,3 +135,77 @@ export const projects: PortfolioProject[] = [
     screenshot: '/images/realisations/cours-anglais-esthetique-maquette.webp',
   },
 ]
+
+/** Textes anglais, clé = `id`. Mêmes faits et mêmes chiffres que le français ci-dessus. */
+export const projetsEN: Record<string, Pick<PortfolioProject, 'category' | 'sector' | 'description' | 'results' | 'tags'> & { title?: string; metric?: string }> = {
+  'mishpacha-tours': {
+    category: 'Web build + SEO + Logo',
+    sector: 'Tourism · Lyon',
+    description: 'Name, logo and a four-language website for a guide who shows Jewish Lyon to families visiting from abroad.',
+    results: 'A first request for a stay from Google the day after launch, with no advertising',
+    metric: 'Enquiry the very next day',
+    tags: ['Web build', 'SEO', 'Logo', 'Lyon'],
+  },
+  'clim69': {
+    category: 'Search ads + Website rebuild',
+    sector: 'Air conditioning · Villeurbanne',
+    description: 'Google Ads account built from scratch, site rebuild, 19 local pages, call and quote tracking.',
+    results: 'Calls and quote requests tracked every day, campaigns tuned to those requests',
+    metric: 'Calls and quotes tracked',
+    tags: ['Google Ads', 'Site rebuild', 'Local SEO', 'Villeurbanne'],
+  },
+  'appli-mivtsaim': {
+    title: 'Mivtsaim app',
+    category: 'Custom web app',
+    sector: 'Nonprofit · Lyon',
+    description: 'A walking-route app for the volunteers of a nonprofit: map, directions, and the outcome noted at every door. It installs on the phone without an app store.',
+    results: 'A route of ten addresses in walking order, shared in one message',
+    metric: 'Ten addresses, one route',
+    tags: ['Web app', 'Custom tool', 'Map', 'Lyon'],
+  },
+  'aplus-audition': {
+    category: 'Web build + Local SEO',
+    sector: 'Healthcare & hearing aids',
+    description: 'Site rebuild and local SEO for a hearing aid practice in Cannes, highlighting reimbursed hearing aids and hearing tests.',
+    results: 'Site rebuilt, local SEO structure in place for hearing aid searches in Cannes.',
+    tags: ['Local SEO', 'Web build', 'Healthcare', 'Cannes'],
+  },
+  'habad-etudiants-lyon': {
+    category: 'Social media + Brand guidelines',
+    sector: 'Student association · Lyon',
+    description: 'Brand guidelines, Instagram carousels and stories, WhatsApp statuses, event sign-up forms and attendee tracking.',
+    results: 'A recognizable identity, posts every week, sign-ups tracked',
+    metric: 'Posts every week',
+    tags: ['Instagram', 'Brand guidelines', 'Sign-ups', 'Lyon'],
+  },
+  'mdj17': {
+    category: 'Brand guidelines + Social media',
+    sector: 'Youth association · Paris 17th',
+    description: 'A logo where the 17 hides in a menorah, Latin and Hebrew typefaces, colors, a compass-drawn flame, stories and a guidelines deck.',
+    results: 'An identity kit a designer can read and defend, and stories you recognize at first glance',
+    metric: 'An identity of its own',
+    tags: ['Brand guidelines', 'Logo', 'Instagram', 'Paris 17th'],
+  },
+  'reels-habad-etudiants-lyon': {
+    title: 'Habad Étudiants Lyon reels',
+    category: 'Video + Social media',
+    sector: 'Student association · Lyon',
+    description: 'Filming, editing, subtitles, sound and framing of a student association’s Instagram reels: back-to-school BBQ and a Sukkot street interview.',
+    results: 'A 75-second reel at 10,000 views for an account of about 1,000 followers, with no advertising',
+    metric: '10,000 views, zero ad spend',
+    tags: ['Reels', 'Instagram', 'Editing', 'Lyon'],
+  },
+  'cours-anglais-esthetique': {
+    category: 'Custom tool + Teaching material',
+    sector: 'Teaching · Vocational high school',
+    description: 'A tool that produces a teacher’s English worksheets for four beauty-care classes: student sheet, teacher notes and test, ready to photocopy in grayscale.',
+    results: 'A worksheet requested in one sentence, a PDF ready for the school photocopier',
+    metric: 'One sentence, one PDF',
+    tags: ['Custom tool', 'Teaching material', 'English', 'Beauty care'],
+  },
+}
+
+export function getProjects(lang: 'fr' | 'en' = 'fr'): PortfolioProject[] {
+  if (lang === 'fr') return projects
+  return projects.map((p) => ({ ...p, ...projetsEN[p.id] }))
+}

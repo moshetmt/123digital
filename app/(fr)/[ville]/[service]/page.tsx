@@ -60,7 +60,7 @@ const serviceContent: Record<
     ],
   },
   seo: {
-    tagline: (v) => `Soyez en première page de Google pour vos clients à ${v}.`,
+    tagline: (v) => `Soyez trouvé sur Google par vos clients à ${v}.`,
     intro: (v) =>
       `J'aide les PME de ${v} à se positionner durablement sur les requêtes de leurs clients, sans dépendre de la publicité. SEO technique, contenu local et netlinking adaptés au marché de ${v}.`,
     promise: 'Résultats visibles en 3 à 6 mois',
@@ -72,7 +72,7 @@ const serviceContent: Record<
     ],
     faqs: [
       {
-        q: (v) => `Combien de temps pour apparaître en première page sur Google à ${v} ?`,
+        q: (v) => `En combien de temps le SEO produit-il ses effets à ${v} ?`,
         a: (v) =>
           `En SEO local à ${v}, les premiers effets se font sentir en 3 à 6 mois selon la concurrence dans votre secteur. Certains mots-clés de niche peuvent se positionner en 6 à 8 semaines. Le SEO est un investissement long terme qui génère du trafic durable sans frais publicitaires.`,
       },
@@ -92,7 +92,7 @@ const serviceContent: Record<
     tagline: (v) => `Des campagnes Google Ads et Meta Ads qui génèrent des clients à ${v}.`,
     intro: (v) =>
       `La publicité en ligne bien gérée est le moyen le plus rapide d'obtenir des clients qualifiés à ${v}. Je conçois et pilote vos campagnes Google Ads et Meta Ads pour maximiser votre retour sur investissement, pas juste des clics.`,
-    promise: 'Premiers résultats en moins de 2 semaines',
+    promise: 'Résultats suivis chaque semaine',
     steps: [
       { num: '01', title: 'Audit & stratégie', desc: 'Analyse de votre marché local, de la concurrence et définition des objectifs de campagne.' },
       { num: '02', title: 'Création des campagnes', desc: 'Paramétrage des comptes, rédaction des annonces, définition des audiences et des budgets.' },
@@ -230,7 +230,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 123 Digital » depassait 60 caracteres et Google coupait la marque. On garde
   // le service et la ville, qui sont ce que la requete contient.
   const title = `${service.title} à ${ville.nom} | 123 Digital`
-  const description = `Maurice Timsit, expert en ${service.title.toLowerCase()} à ${ville.nom}. ${service.description} Audit gratuit 30 min, sans engagement.`
+  // 155 caractères au plus : la description du service saute quand elle ne tient pas.
+  const debut = `Maurice Timsit, expert en ${service.title.toLowerCase()} à ${ville.nom}.`
+  const complete = `${debut} ${service.description} Appel de 15 min offert.`
+  const description = complete.length <= 155 ? complete : `${debut} Appel de 15 min offert, sans engagement.`
 
   return {
     title,

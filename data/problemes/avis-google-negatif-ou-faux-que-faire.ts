@@ -108,7 +108,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Une fiche à remettre d’aplomb ?',
       texte:
-        'Je relis votre fiche, vos avis et vos réponses pendant l’audit gratuit de 30 minutes, et je vous dis ce qui se signale, ce qui se répond et ce qui se laisse.',
+        'Pendant un appel de 15 min offert, vous me décrivez le problème et je vous dis quelle consultation convient, ou aucune.',
     },
     // source : https://support.google.com/business/answer/4596773?hl=fr (ne pas signaler par simple désaccord)
     // source : https://support.google.com/business/answer/7091?hl=fr (aucun moyen d’obtenir un meilleur classement contre rémunération)

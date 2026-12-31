@@ -27,7 +27,7 @@ import { CTA } from '@/components/sections/CTA'
 
 const TITLE = 'Consultant SEO Bourg-en-Bresse et Ain | 123 Digital'
 const DESCRIPTION =
-  'Consultant SEO indépendant basé à Lyon, j’aide les artisans et PME de Bourg-en-Bresse et de l’Ain à être trouvés sur Google. Audit gratuit de 30 minutes.'
+  'Consultant SEO indépendant basé à Lyon, j’aide les artisans et PME de Bourg-en-Bresse et de l’Ain à être trouvés sur Google. Appel de 15 min offert.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'Combien coûte un accompagnement SEO dans l’Ain ?',
-    a: 'Le premier échange est un audit gratuit de 30 minutes. L’accompagnement mensuel court sur 3 mois au minimum ; son prix se donne à l’appel, avant tout engagement. Le détail des formules figure sur la page du service SEO.',
+    a: 'Le premier échange est un appel de 15 min offert. L’accompagnement mensuel court sur 3 mois au minimum ; son prix se donne à l’appel, avant tout engagement. Le détail des formules figure sur la page du service SEO.',
   },
   {
     q: 'Je me déplace chez mes clients et je n’ai pas de local ouvert au public : puis-je avoir une fiche Google ?',
@@ -106,8 +106,8 @@ export default function ConsultantSeoBourgEnBressePage() {
           <p className={pClass} style={{ ...pStyle, color: 'var(--ink)', fontWeight: 600 }}>
             Je suis Maurice Timsit, consultant SEO indépendant basé à Lyon. J’aide les artisans, commerces et PME de
             Bourg-en-Bresse et de l’Ain à apparaître sur Google quand un client cherche leur métier dans leur commune.
-            Je travaille à distance et sur rendez-vous dans l’Ain. Pour me contacter, réservez l’audit gratuit de
-            30 minutes ou utilisez le formulaire en bas de page.
+            Je travaille à distance et sur rendez-vous dans l’Ain. Pour me contacter, réservez l’appel de
+            15 min offert ou utilisez le formulaire en bas de page.
           </p>
           <p className={pClass} style={pStyle}>
             Cette page décrit mon travail de référencement dans l’Ain. Pour le reste de ce que je fais à
@@ -167,7 +167,7 @@ export default function ConsultantSeoBourgEnBressePage() {
             <li>
               <strong>Audit.</strong> Je regarde votre site, votre fiche Google et vos positions actuelles, en
               commençant par les requêtes qui vous apportent déjà des affichages. L’
-              <Link href="/audit-gratuit" className="underline">audit gratuit de 30 minutes</Link> sert de point de
+              <Link href="/audit-gratuit" className="underline">appel de 15 min offert</Link> sert de point de
               départ.
             </li>
             <li>

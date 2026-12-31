@@ -86,7 +86,7 @@ export const page: PageProbleme = {
       type: 'cta',
       titre: 'Vous avez un doute sur votre formulaire ?',
       texte:
-        'Pendant l’audit gratuit de 30 minutes, je fais le test avec vous, je regarde où partent les demandes et ce qui se passe quand l’envoi échoue.',
+        'Pendant un appel de 15 min offert, vous me décrivez la panne et je vous dis quoi tester en premier.',
     },
     // source : C:\projet site\ads-os\clients\msds18\ETAT.md (bug du 04/08 au 02/09/2026 : champs envoyés sous des noms que le script ne lisait pas, perdus sur 24 fiches, irrécupérables)
     {

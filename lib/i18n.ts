@@ -173,7 +173,7 @@ export const dict = {
       blog:         'Blog',
       contact:      'Contact',
       home:         'Home',
-      cta:          'Free Audit',
+      cta:          'Free 15-min call',
       lang:         'FR',
       langHref:     '/',
     },
@@ -287,9 +287,9 @@ export const dict = {
       results:     'Results',
       tags:        'Tags',
       yourProject: 'Your project here',
-      auditCta:    'Free 30-min audit →',
+      auditCta:    'Free 15-minute call →',
       ctaHeading:  'Your business could be on this list.',
-      ctaBody:     "A free 30-minute audit to get started. No jargon, no unrealistic promises: just an action plan tailored to your situation.",
+      ctaBody:     "A free 15-minute call to get started. No jargon, no unrealistic promises: I tell you which next step fits your situation.",
       ctaBtn:      'Start my project',
       stats: [
         { chiffre: '60+',  label: 'Projects delivered' },
@@ -307,8 +307,8 @@ export const dict = {
     },
     // ── Audit ──
     audit: {
-      badge:   'Free Audit',
-      heading: "Let's analyse your digital presence.",
+      badge:   'Free 15-minute call',
+      heading: "Let's talk about your digital presence.",
       callBtn: 'Call now',
     },
     // ── Case studies (rebuild 18/08, density + conversion) ──
@@ -317,7 +317,7 @@ export const dict = {
       sectionSub: 'Websites, apps, brand identities and videos.',
       sameResultCta:  'Get the same result',
       finalHeading:   'Your business could be next.',
-      finalBody:      'A free 30 minute audit to get started. No jargon, no unrealistic promises, just an action plan tailored to your situation.',
+      finalBody:      'A free 15-minute call to get started. No jargon, no unrealistic promises: I tell you which next step fits your situation.',
       finalCtaBtn:    'Start my project',
     },
     // ── Portfolio / Founder (rebuild 18/08) ──

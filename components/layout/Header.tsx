@@ -193,8 +193,8 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                 <Link
                   href={link.href}
                   className={cn(
-                    'relative block text-sm font-bold transition-colors duration-150 rounded',
-                    link.href.includes('audit') ? 'ml-1 px-3.5 py-1.5' : 'px-3 py-2',
+                    'relative block text-sm font-bold transition-colors duration-150',
+                    link.href.includes('audit') ? 'rounded-full ml-1 px-3.5 py-1.5' : 'rounded px-3 py-2',
                   )}
                   style={
                     link.href.includes('audit')

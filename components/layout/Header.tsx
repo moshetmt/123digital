@@ -119,7 +119,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                     ref={boutonServices}
                     type="button"
                     onClick={() => setServicesOpen((o) => !o)}
-                    className="relative flex items-center gap-1 px-3 py-2 rounded text-sm font-bold transition-colors duration-150"
+                    className="relative flex items-center gap-1 px-1.5 xl:px-3 py-2 rounded text-sm font-bold transition-colors duration-150"
                     style={{
                       color: isActive(link.href) ? 'var(--brand)' : INK,
                     }}
@@ -194,7 +194,7 @@ export function Header({ lang = 'fr' }: { lang?: Locale }) {
                   href={link.href}
                   className={cn(
                     'relative block text-sm font-bold transition-colors duration-150',
-                    link.href.includes('audit') ? 'rounded-full ml-1 px-3.5 py-1.5' : 'rounded px-3 py-2',
+                    link.href.includes('audit') ? 'rounded-full ml-1 px-3.5 py-1.5' : 'rounded px-1.5 xl:px-3 py-2',
                   )}
                   style={
                     link.href.includes('audit')

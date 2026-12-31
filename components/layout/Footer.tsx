@@ -241,6 +241,7 @@ export function Footer({ lang = 'fr' }: { lang?: Locale }) {
         }
         @media (max-width: 560px) {
           .footer-grid { grid-template-columns: 1fr; }
+          .footer-resultats { columns: 2; }
         }
       `}</style>
     </footer>
